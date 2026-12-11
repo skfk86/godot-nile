@@ -1,6 +1,6 @@
 {
   "name": "godot-nile",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "جودو نايل — تعلّم صناعة الألعاب بمحرك Godot 4 بالعربي",
   "dependencies": {
