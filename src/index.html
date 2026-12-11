@@ -3657,18 +3657,396 @@ func _spawn_sparks(at: Vector2) -> void:
     }
   },
 
-  /* ================= الوحدات القادمة ================= */
-  { id:'u11', icon:'brain', color:'#4fc28a', soon:true, lvl:3,
-    title:'ذكاء الأعداء',
-    desc:'التنقل الذكي بـ NavigationAgent2D، آلة حالات الأعداء، الرؤية بـ RayCast2D، وتجنّب الزحام.',
-    lessons:[
-      {id:'u11l1', title:'التنقل بـ NavigationRegion2D وNavigationAgent2D'},
-      {id:'u11l2', title:'عدو بحالات: حراسة، مطاردة، هجوم'},
-      {id:'u11l3', title:'الرؤية بـ RayCast2D'},
-      {id:'u11l4', title:'تجنّب الزحام Avoidance'},
-      {id:'u11l5', title:'موازنة الصعوبة'}
-    ], project:{title:'لعبة لمعرض أعمالك: تسلل وحراس أذكياء', steps:[]}
+  /* ================= الوحدة 11 ================= */
+  {
+    id: 'u11', icon: 'brain', color: '#4fc28a', lvl: 3,
+    title: 'ذكاء الأعداء',
+    desc: 'التنقل الذكي بـ NavigationAgent2D، عدو بحالات حراسة ومطاردة وهجوم، الرؤية بـ RayCast2D، تجنّب الزحام، وموازنة الصعوبة.',
+    lessons: [
+    {
+      id: 'u11l1', title: 'التنقل بـ NavigationRegion2D وNavigationAgent2D', mins: 13,
+      blocks: [
+        {t:'p', h:'عدو يمشي نحو اللاعب في خط مستقيم سيصطدم بأول جدار ويقف كالأحمق. نحتاج أن <b>يجد الطريق</b> حول العوائق. Godot يفعل ذلك بعقدتين: منطقة تقول "أين يمكن المشي"، ووكيل يقول "كيف أصل".'},
+        {t:'h', h:'1. أين يمكن المشي؟'},
+        {t:'p', h:'إذا كانت مرحلتك من بلاطات <code>TileMapLayer</code>: افتح TileSet، أضف <b>Navigation Layer</b>، ثم في تبويب Paint ارسم مضلع التنقل على بلاطات الأرض مرة واحدة. كل أرض ترسمها تصبح قابلة للمشي تلقائياً، والجدران بلا مضلع.'},
+        {t:'p', h:'إذا لم تكن بلاطات: أضف <b>NavigationRegion2D</b>، وفي Navigation Polygon اختر جديداً، ارسم حدود المنطقة، ثم اضغط <b>Bake NavigationPolygon</b> فيطرح العوائق (الأجسام الثابتة الأبناء) من المنطقة.'},
+        {t:'h', h:'2. الوكيل'},
+        {t:'tree', nodes:[
+          ['Zombie','CharacterBody2D',0],
+          ['Sprite2D','Sprite2D',1],
+          ['CollisionShape2D','CollisionShape2D',1],
+          ['NavigationAgent2D','NavigationAgent2D',1],
+          ['RepathTimer','Timer',1]
+        ]},
+        {t:'code', cap:'zombie.gd', c:
+`extends CharacterBody2D
+
+@export var speed := 120.0
+
+var target: Node2D
+
+@onready var agent: NavigationAgent2D = $NavigationAgent2D
+@onready var repath_timer: Timer = $RepathTimer
+
+func _ready() -> void:
+    target = get_tree().get_first_node_in_group("player")
+    agent.path_desired_distance = 4.0
+    agent.target_desired_distance = 12.0
+    repath_timer.timeout.connect(_update_target)
+    # خريطة التنقل تجهز بعد أول إطار فيزياء
+    await get_tree().physics_frame
+    _update_target()
+
+func _update_target() -> void:
+    if is_instance_valid(target):
+        agent.target_position = target.global_position
+
+func _physics_process(_delta: float) -> void:
+    if agent.is_navigation_finished():
+        velocity = Vector2.ZERO
+        return
+    var next := agent.get_next_path_position()
+    velocity = global_position.direction_to(next) * speed
+    move_and_slide()`},
+        {t:'list', items:[
+          '<code>target_position</code>: إلى أين أريد أن أذهب. تغييره يجعل الوكيل يحسب مساراً جديداً.',
+          '<code>get_next_path_position()</code>: النقطة التالية في المسار. نتحرك نحوها، والوكيل ينتقل للتي بعدها تلقائياً عندما نصل.',
+          '<code>is_navigation_finished()</code>: وصلنا.',
+          '<code>path_desired_distance</code> و<code>target_desired_distance</code>: كم يجب أن نقترب لنعتبر أننا وصلنا لنقطة أو للهدف.'
+        ]},
+        {t:'tip', h:'اضبط RepathTimer على 0.25 ثانية مع Autostart. حساب المسار في كل إطار لعشرين زومبي يأكل المعالج، وربع ثانية كافية لأن اللاعب لا يتحرك كثيراً فيها.'},
+        {t:'warn', h:'اجعل حافة منطقة التنقل بعيدة عن الجدران بنصف عرض العدو على الأقل، وإلا ستعلق أكتافه في الزوايا. في NavigationPolygon اضبط <b>Agent Radius</b> قبل الـ Bake.'},
+        {t:'info', h:'فعّل <b>Debug ← Visible Navigation</b> لترى المناطق القابلة للمشي ملونة أثناء اللعب، وفي NavigationAgent2D فعّل <b>Debug Enabled</b> لترى مسار كل عدو.'}
+      ],
+      quiz: [
+        {q:'ما الذي يحدد أين يمكن المشي؟', o:['NavigationAgent2D','NavigationRegion2D أو طبقة تنقل في TileSet','CollisionShape2D'], a:1, e:'المنطقة تحدد الأرض، والوكيل يحسب الطريق عليها.'},
+        {q:'لماذا لا نحدّث target_position كل إطار؟', o:['لأنه ممنوع','لأن كل تحديث يحسب مساراً جديداً وهذا مكلف مع أعداء كثيرين','لأن اللاعب لا يتحرك'], a:1, e:'مؤقت كل ربع ثانية يكفي.'},
+        {type:'fill', q:'أكمل لتعرف النقطة التالية في المسار:', code:'var next := agent.____()', o:['get_next_path_position','next_point','get_target'], a:0, e:'نتحرك نحوها، والوكيل يتقدم في المسار تلقائياً.'}
+      ]
+    },
+    {
+      id: 'u11l2', title: 'عدو بحالات: حراسة، مطاردة، هجوم', mins: 13,
+      blocks: [
+        {t:'p', h:'الحارس الجيد لا يطارد اللاعب من أول ثانية. يتجول في طريقه، يلاحظ شيئاً، يطارد، يهاجم إذا اقترب، وإذا فقد أثره يبحث قليلاً ثم يعود. هذه آلة حالات، ولأن العدو أبسط من اللاعب يكفيه <code>enum</code> و<code>match</code> من الوحدة 8.'},
+        {t:'code', cap:'guard.gd', c:
+`class_name Guard
+extends CharacterBody2D
+
+enum State { PATROL, CHASE, ATTACK, SEARCH }
+
+@export var patrol_points: Array[Marker2D] = []
+@export var walk_speed := 70.0
+@export var run_speed := 150.0
+@export var attack_range := 28.0
+
+var state := State.PATROL
+var player: Node2D
+var _patrol_index := 0
+var _last_seen := Vector2.ZERO
+var _search_time := 0.0
+
+@onready var agent: NavigationAgent2D = $NavigationAgent2D
+
+func _ready() -> void:
+    player = get_tree().get_first_node_in_group("player")
+    await get_tree().physics_frame
+    _go_to_next_point()
+
+func _physics_process(delta: float) -> void:
+    match state:
+        State.PATROL:
+            _move_along_path(walk_speed)
+            if agent.is_navigation_finished():
+                _go_to_next_point()
+            if can_see_player():
+                _change_state(State.CHASE)
+        State.CHASE:
+            if can_see_player():
+                _last_seen = player.global_position
+                agent.target_position = _last_seen
+            _move_along_path(run_speed)
+            if global_position.distance_to(player.global_position) < attack_range:
+                _change_state(State.ATTACK)
+            elif agent.is_navigation_finished():
+                _change_state(State.SEARCH)
+        State.ATTACK:
+            velocity = Vector2.ZERO
+            if global_position.distance_to(player.global_position) > attack_range * 1.5:
+                _change_state(State.CHASE)
+        State.SEARCH:
+            velocity = Vector2.ZERO
+            _search_time -= delta
+            if can_see_player():
+                _change_state(State.CHASE)
+            elif _search_time <= 0.0:
+                _change_state(State.PATROL)
+    move_and_slide()
+
+func _change_state(new_state: State) -> void:
+    state = new_state
+    match state:
+        State.PATROL:
+            _go_to_next_point()
+        State.SEARCH:
+            _search_time = 2.5
+        State.ATTACK:
+            $AnimationPlayer.play("attack")
+
+func _go_to_next_point() -> void:
+    if patrol_points.is_empty():
+        return
+    agent.target_position = patrol_points[_patrol_index].global_position
+    _patrol_index = (_patrol_index + 1) % patrol_points.size()
+
+func _move_along_path(speed: float) -> void:
+    if agent.is_navigation_finished():
+        velocity = Vector2.ZERO
+        return
+    velocity = global_position.direction_to(agent.get_next_path_position()) * speed
+
+func can_see_player() -> bool:
+    return false   # نكتبها في الدرس القادم`},
+        {t:'steps', items:[
+          'ضع عدة عُقد <b>Marker2D</b> في المرحلة كنقاط حراسة.',
+          'حدد الحارس، وفي المفتش افتح Patrol Points وأضف عناصر واسحب كل Marker2D إلى خانته.',
+          'لاحظ أن <code>_change_state</code> هي المكان الوحيد الذي يتغير فيه state، وفيه ما يحدث "مرة واحدة" عند الدخول. الإطار يحتوي فقط على ما يتكرر.'
+        ]},
+        {t:'tip', h:'حالة SEARCH هي ما يجعل الحارس يبدو ذكياً: يذهب لآخر مكان رأى فيه اللاعب وينتظر. اللاعب يختبئ خلف صندوق ويراه يبحث، فيشعر بالتوتر والانتصار معاً.'},
+        {t:'info', h:'أضف علامة <b>!</b> فوق رأس الحارس عند دخول CHASE و<b>?</b> عند دخول SEARCH. ثانية واحدة من التحذير تجعل اللعبة عادلة، لأن اللاعب يفهم ما يحدث.'}
+      ],
+      quiz: [
+        {q:'ماذا يفعل الحارس في حالة SEARCH؟', o:['يهاجم','يقف في آخر مكان رأى فيه اللاعب لفترة، ثم يعود للحراسة','يختفي'], a:1, e:'البحث يعطي اللاعب فرصة للهرب ويجعل الحارس يبدو منطقياً.'},
+        {q:'أين يجب أن يكون الكود الذي يحدث مرة واحدة عند دخول الحالة؟', o:['في _physics_process','في دالة تغيير الحالة','في _ready'], a:1, e:'هكذا لا يتكرر 60 مرة في الثانية.'},
+        {type:'fill', q:'أكمل لتدور على نقاط الحراسة وتعود للأولى:', code:'_patrol_index = (_patrol_index + 1) ____ patrol_points.size()', o:['/','%','*'], a:1, e:'باقي القسمة يعيد العدّاد للصفر بعد آخر نقطة.'}
+      ]
+    },
+    {
+      id: 'u11l3', title: 'الرؤية بـ RayCast2D', mins: 12,
+      blocks: [
+        {t:'p', h:'الحارس يجب أن يرى اللاعب فقط إذا كان <b>قريباً</b>، و<b>أمامه</b>، و<b>لا يوجد جدار بينهما</b>. ثلاثة شروط، كل واحد أرخص من الذي بعده، فنفحصها بهذا الترتيب.'},
+        {t:'code', cap:'guard.gd', c:
+`@export var view_distance := 220.0
+@export var view_angle := 70.0   # زاوية المخروط كاملة بالدرجات
+
+var facing := Vector2.RIGHT
+
+@onready var eyes: RayCast2D = $Eyes
+
+func can_see_player() -> bool:
+    if not is_instance_valid(player):
+        return false
+    var to_player := player.global_position - global_position
+    # 1. المسافة
+    if to_player.length() > view_distance:
+        return false
+    # 2. الزاوية
+    if absf(facing.angle_to(to_player)) > deg_to_rad(view_angle / 2.0):
+        return false
+    # 3. خط الرؤية
+    eyes.target_position = to_player
+    eyes.force_raycast_update()
+    return eyes.get_collider() == player
+
+func _physics_process(delta: float) -> void:
+    if velocity.length() > 1.0:
+        facing = velocity.normalized()
+    # ... باقي الحالات`},
+        {t:'list', items:[
+          '<code>RayCast2D</code> عقدة ترسل خطاً غير مرئي وتخبرك بأول شيء يلمسه. اجعل <b>Collision Mask</b> فيها يشمل طبقة الجدران وطبقة اللاعب.',
+          '<code>target_position</code> نهاية الخط نسبة للعقدة نفسها، لذلك نعطيه الفرق وليس موقع اللاعب.',
+          '<code>force_raycast_update()</code> تحسب الآن بدل انتظار الإطار القادم.',
+          'إذا كان أول ما لمسه الخط هو اللاعب فلا جدار بينهما.',
+          '<code>angle_to</code> تعطي الزاوية بين اتجاهين، و<code>absf</code> لأنها قد تكون سالبة.'
+        ]},
+        {t:'h', h:'بدون عقدة: استعلام مباشر'},
+        {t:'code', cap:'للفحص من أي مكان', c:
+`func has_line_of_sight(from: Vector2, to: Vector2) -> bool:
+    var query := PhysicsRayQueryParameters2D.create(from, to)
+    query.exclude = [get_rid()]          # تجاهل جسمي أنا
+    query.collision_mask = 0b11          # الطبقتان 1 و2
+    var hit := get_world_2d().direct_space_state.intersect_ray(query)
+    return hit.is_empty() or hit.collider == player`},
+        {t:'tip', h:'ارسم مخروط الرؤية لتراه: أضف <code>Polygon2D</code> شبه شفاف بشكل مثلث أمام الحارس ودوّره مع <code>facing.angle()</code>. في ألعاب التسلل هذا المخروط يصبح جزءاً من اللعبة نفسها، يراه اللاعب ويخطط حوله.'},
+        {t:'challenge', h:'أضف <b>شريط اشتباه</b>: الحارس لا يطارد فوراً، بل يمتلئ شريط من 0 إلى 1 خلال ثانية ما دام يرى اللاعب، ويفرغ ببطء عندما لا يراه. يطارد عند الامتلاء.', hint:'متغير suspicion يزيد بـ delta عندما can_see_player() ويقل بـ delta * 0.5 عندما لا. استخدم clampf. انقل الشرط في PATROL ليفحص suspicion >= 1.0.', sol:
+`var suspicion := 0.0
+
+@onready var alert_bar: ProgressBar = $AlertBar
+
+func _update_suspicion(delta: float) -> void:
+    if can_see_player():
+        # كلما كان أقرب، امتلأ أسرع
+        var closeness := 1.0 - global_position.distance_to(player.global_position) / view_distance
+        suspicion += delta * (1.0 + closeness * 2.0)
+    else:
+        suspicion -= delta * 0.5
+    suspicion = clampf(suspicion, 0.0, 1.0)
+    alert_bar.value = suspicion * 100.0
+    alert_bar.visible = suspicion > 0.0
+
+# في حالة PATROL:
+#     _update_suspicion(delta)
+#     if suspicion >= 1.0:
+#         _change_state(State.CHASE)`}
+      ],
+      quiz: [
+        {q:'لماذا نفحص المسافة قبل الشعاع؟', o:['لأن الشعاع لا يعمل بعيداً','لأن فحص المسافة أرخص، فنتجنب الشعاع غالباً','لا فرق في الترتيب'], a:1, e:'الشروط الرخيصة أولاً توفر الحساب.'},
+        {q:'متى نعرف أنه لا يوجد جدار بين الحارس واللاعب؟', o:['عندما لا يلمس الشعاع شيئاً','عندما يكون أول ما يلمسه الشعاع هو اللاعب','دائماً'], a:1, e:'لو كان هناك جدار لكان هو أول ما يُلمس.'},
+        {type:'fill', q:'أكمل لتحسب الشعاع فوراً:', code:'eyes.____()', o:['update','force_raycast_update','cast'], a:1, e:'بدونها تحصل على نتيجة الإطار السابق.'}
+      ]
+    },
+    {
+      id: 'u11l4', title: 'تجنّب الزحام Avoidance', mins: 10,
+      blocks: [
+        {t:'p', h:'عشرون زومبي يطاردون اللاعب عبر نفس الممر: كلهم يحسبون نفس المسار فيتكدسون في خط واحد ويدفعون بعضهم. الحل: <b>التجنب</b>. كل وكيل يعدّل سرعته قليلاً ليبتعد عن جيرانه مع الحفاظ على وجهته.'},
+        {t:'steps', items:[
+          'في NavigationAgent2D فعّل <b>Avoidance ← Enabled</b>.',
+          'اضبط <b>Radius</b> قريباً من حجم العدو (مثلاً 14)، و<b>Max Speed</b> مثل سرعته.',
+          '<b>Neighbor Distance</b>: كم يبعد الجار ليُحسب. 60 تقريباً.'
+        ]},
+        {t:'code', cap:'zombie.gd', c:
+`func _ready() -> void:
+    agent.velocity_computed.connect(_on_velocity_computed)
+
+func _physics_process(_delta: float) -> void:
+    if agent.is_navigation_finished():
+        agent.velocity = Vector2.ZERO
+        return
+    var desired := global_position.direction_to(agent.get_next_path_position()) * speed
+    agent.velocity = desired   # نخبر الوكيل بما نريد...
+
+func _on_velocity_computed(safe_velocity: Vector2) -> void:
+    velocity = safe_velocity   # ...وهو يعطينا سرعة آمنة لا تصطدم
+    move_and_slide()`},
+        {t:'p', h:'لاحظ التغيير: لم نعد نحرك العدو في <code>_physics_process</code>. نرسل السرعة المطلوبة للوكيل، وهو يحسب التجنب ويطلق <code>velocity_computed</code> بالسرعة الآمنة، وهناك نتحرك.'},
+        {t:'h', h:'بديل خفيف: الانفصال'},
+        {t:'code', cap:'separation', c:
+`func _separation() -> Vector2:
+    var push := Vector2.ZERO
+    for other: Node2D in get_tree().get_nodes_in_group("zombies"):
+        if other == self:
+            continue
+        var diff := global_position - other.global_position
+        var dist := diff.length()
+        if dist > 0.0 and dist < 32.0:
+            push += diff / dist * (32.0 - dist)
+    return push
+
+# velocity = desired + _separation() * 4.0`},
+        {t:'warn', h:'البديل الخفيف يفحص كل زومبي مع كل زومبي آخر: 20 عدواً تعني 400 فحص في الإطار، و100 عدو تعني 10000. للأعداد الكبيرة استخدم تجنب Godot المدمج، أو Area2D صغيرة حول كل عدو تخبرك بالجيران القريبين فقط.'}
+      ],
+      quiz: [
+        {q:'ما وظيفة إشارة velocity_computed؟', o:['تخبرك أن العدو مات','تعطيك سرعة آمنة بعد حساب التجنب','تحسب المسار'], a:1, e:'نتحرك بالسرعة الآمنة وليس بالمطلوبة.'},
+        {q:'ماذا نرسل للوكيل عند تفعيل التجنب؟', o:['agent.velocity = السرعة المطلوبة','agent.target_position فقط','لا شيء'], a:0, e:'نخبره بما نريد، وهو يعدّله.'},
+        {type:'fill', q:'أكمل لتربط إشارة التجنب:', code:'agent.____.connect(_on_velocity_computed)', o:['avoided','velocity_computed','moved'], a:1, e:'velocity_computed تحمل safe_velocity.'}
+      ]
+    },
+    {
+      id: 'u11l5', title: 'موازنة الصعوبة', mins: 11,
+      blocks: [
+        {t:'p', h:'صنع عدو لا يُهزم سهل: يرى خلف الجدران ويصيب كل مرة. الصعب هو عدو <b>يخسر بطريقة مقنعة</b>. اللاعب لا يريد خصماً ذكياً، يريد خصماً يجعله هو يشعر بالذكاء.'},
+        {t:'h', h:'أدوات الموازنة'},
+        {t:'list', items:[
+          '<b>وقت رد الفعل</b>: انتظر 0.3 ثانية بين رؤية اللاعب وبدء المطاردة. الإنسان يحتاج وقتاً، فالعدو كذلك.',
+          '<b>التحذير</b>: قبل كل هجوم حركة تحضير واضحة (ارتداد للخلف، وميض أحمر) نصف ثانية. اللاعب الذي تلقى ضربة بعد تحذير يلوم نفسه، والذي تلقاها بدون تحذير يلوم اللعبة.',
+          '<b>عدم الدقة</b>: الرامي يصوّب نحو اللاعب مع انحراف عشوائي صغير يقل مع الصعوبة الأعلى.',
+          '<b>الدور</b>: من عشرة أعداء حول اللاعب، اثنان فقط يهاجمان في نفس الوقت والبقية تحوم. هكذا تفعل ألعاب القتال الكبيرة.'
+        ]},
+        {t:'h', h:'الصعوبة كملف بيانات'},
+        {t:'code', cap:'difficulty.gd', c:
+`class_name Difficulty
+extends Resource
+
+@export var reaction_time := 0.3
+@export var aim_error_degrees := 8.0
+@export var speed_multiplier := 1.0
+@export var max_attackers := 2`},
+        {t:'p', h:'اصنع ثلاثة ملفات <code>easy.tres</code> و<code>normal.tres</code> و<code>hard.tres</code> بقيم مختلفة، وضع المختار في الـ Autoload.'},
+        {t:'code', cap:'archer.gd', c:
+`func shoot_at(target: Vector2) -> void:
+    var diff: Difficulty = Game.difficulty
+    await get_tree().create_timer(diff.reaction_time).timeout
+    var dir := global_position.direction_to(target)
+    var error := deg_to_rad(randf_range(-diff.aim_error_degrees, diff.aim_error_degrees))
+    _spawn_arrow(dir.rotated(error))`},
+        {t:'h', h:'صعوبة تتكيف وحدها'},
+        {t:'code', cap:'game.gd (Autoload)', c:
+`var deaths_in_a_row := 0
+
+func on_player_died() -> void:
+    deaths_in_a_row += 1
+    if deaths_in_a_row >= 3:
+        difficulty.aim_error_degrees += 3.0   # ساعده بهدوء
+
+func on_level_cleared() -> void:
+    deaths_in_a_row = 0`},
+        {t:'tip', h:'لا تخبر اللاعب أنك سهّلت عليه. الصعوبة المتكيفة تعمل فقط عندما تكون خفية، فهو يظن أنه تحسّن، وهذا شعور رائع.'},
+        {t:'info', h:'أفضل أداة موازنة هي <b>شخص آخر يلعب</b> وأنت تراقب صامتاً. أين علق؟ أين ضحك؟ أين أغلق اللعبة؟ ساعة من المراقبة تعلّمك أكثر من أسبوع من تعديل الأرقام وحدك.'}
+      ],
+      quiz: [
+        {q:'لماذا يحتاج الهجوم إلى حركة تحضير واضحة؟', o:['للجمال فقط','ليتمكن اللاعب من الرد، فيلوم نفسه لا اللعبة عند الإصابة','لإبطاء العدو'], a:1, e:'التحذير يجعل الصعوبة عادلة.'},
+        {q:'لماذا نجعل الصعوبة ملف Resource؟', o:['لنغيّر كل الأرقام دفعة واحدة بتبديل الملف','لأنه أسرع في التشغيل','لا فائدة'], a:0, e:'سهل، متوسط، صعب: ثلاثة ملفات بنفس الكود.'},
+        {type:'fill', q:'أكمل لتدوير اتجاه السهم بخطأ عشوائي:', code:'_spawn_arrow(dir.____(error))', o:['rotate','rotated','turn'], a:1, e:'rotated تعيد متجهاً جديداً مدوّراً.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: تسلل وحراس أذكياء',
+      steps: [
+        'ابنِ مرحلة من غرف وممرات بـ TileMapLayer، مع طبقة تنقل للأرض وحواجب ضوء للجدران.',
+        'اصنع حارساً بالحالات الأربع، ونقاط حراسة مختلفة لكل حارس.',
+        'أضف الرؤية بمخروط مرئي وشريط اشتباه.',
+        'أضف كاميرا مراقبة ثابتة تدور يميناً ويساراً، وتنبّه الحراس القريبين عبر ناقل الأحداث عندما ترى اللاعب.',
+        'الهدف: الوصول للمخرج دون أن يمسك بك أحد. أضف إضاءة خافتة من الوحدة 10.',
+        'ثلاث صعوبات بملفات Resource، واطلب من صديق أن يجربها وأنت تراقب.'
+      ],
+      code:
+`extends Node2D
+# security_camera.gd: كاميرا تدور وتنبّه الحراس
+
+@export var sweep_degrees := 90.0
+@export var sweep_time := 3.0
+@export var alert_radius := 400.0
+
+@onready var eyes: RayCast2D = $Eyes
+@onready var _base_rotation := rotation
+
+var _t := 0.0
+var _alerted := false
+
+func _physics_process(delta: float) -> void:
+    _t += delta
+    var swing := sin(_t * TAU / sweep_time) * deg_to_rad(sweep_degrees / 2.0)
+    rotation = _base_rotation + swing
+    var player := get_tree().get_first_node_in_group("player") as Node2D
+    if player == null:
+        return
+    var sees := _can_see(player)
+    if sees and not _alerted:
+        Events.player_spotted.emit(player.global_position, global_position, alert_radius)
+    _alerted = sees
+
+func _can_see(player: Node2D) -> bool:
+    var to_player := player.global_position - global_position
+    if to_player.length() > 260.0:
+        return false
+    var facing := Vector2.RIGHT.rotated(global_rotation)
+    if absf(facing.angle_to(to_player)) > deg_to_rad(25.0):
+        return false
+    eyes.target_position = to_player.rotated(-global_rotation)
+    eyes.force_raycast_update()
+    return eyes.get_collider() == player
+
+# وفي guard.gd:
+# Events.player_spotted.connect(func(pos, from, radius):
+#     if global_position.distance_to(from) < radius:
+#         _last_seen = pos
+#         agent.target_position = pos
+#         _change_state(State.CHASE))`
+    }
   },
+
+  /* ================= الوحدات القادمة ================= */
   { id:'u12', icon:'flag', color:'#f0c24b', soon:true, final:true, lvl:3,
     title:'مشروع التخرج: لعبة استراتيجية مصغّرة',
     desc:'تحديد الوحدات بالسحب، أوامر الحركة والتنقل، الموارد والبناء، عدو بسيط، ثم التصدير والنشر.',
@@ -4763,6 +5141,26 @@ const FIGS = (() => {
     }).join('') +
     `<circle cx="170" cy="86" r="26" class="fls"><animate attributeName="r" values="26;40;26" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>`};
 
+  F.navpath = {h:190, cap:'المنطقة تحدد أين يمكن المشي، والوكيل يحسب الطريق حول العوائق', svg:
+    `<rect x="14" y="14" width="312" height="150" rx="10" class="fgt"/>` +
+    `<rect x="120" y="14" width="40" height="104" class="fdark"/><rect x="216" y="60" width="40" height="104" class="fdark"/>` +
+    C(48, 130, 10, 'fk') + T(48, 154, 'العدو', 'fm') + C(296, 40, 10, 'fn') + T(296, 66, 'اللاعب', 'fm') +
+    P('M48 130 L102 134 L178 134 L196 40 L272 40', 'fls fd', '') +
+    [[102, 134], [178, 134], [196, 40]].map(([x, y]) => C(x, y, 4, 'fs')).join('') +
+    `<circle r="6" class="fk"><animateMotion dur="5s" repeatCount="indefinite" path="M48 130 L102 134 L178 134 L196 40 L272 40"/></circle>` +
+    L(48, 130, 130, 70, 'flr fd', '') + T(84, 88, 'خط مستقيم', 'fm') +
+    T(170, 182, 'النقاط الذهبية: get_next_path_position', 'fm fc')};
+
+  F.vision = {h:190, cap:'ثلاثة شروط للرؤية: قريب، أمامه، ولا جدار بينهما', svg:
+    `<path d="M50 96 L250 30 A210 210 0 0 1 250 162 Z" class="fst" opacity=".55"/>` +
+    C(50, 96, 12, 'fk') + T(50, 124, 'الحارس', 'fm') + L(50, 96, 96, 96, 'fln', 'fa') +
+    `<rect x="160" y="40" width="22" height="46" class="fdark"/>` +
+    C(220, 66, 9, 'fn') + L(62, 92, 158, 70, 'fls', '') + T(232, 52, 'خلف جدار', 'fm', 'start') +
+    C(210, 132, 9, 'fg') + L(62, 100, 200, 130, 'fls', '') + T(222, 138, 'يراه', 'ft', 'start') +
+    C(310, 96, 9, 'fn') + T(300, 120, 'بعيد', 'fm') +
+    C(40, 40, 9, 'fn') + T(54, 44, 'خلفه', 'fm', 'start') +
+    T(170, 182, 'المسافة ثم الزاوية ثم الشعاع', 'fm')};
+
   return F;
 })();
 
@@ -4777,7 +5175,8 @@ const FIG_AT = {
   u7l1:[['save', 0]], u7l2:[['resource', 0]], u7l3:[['joystick', 5]], u7l4:[['stretch', 0]], u7l5:[['export', 0]],
   u8l2:[['fsm', 0]], u8l3:[['components', 0]], u8l4:[['eventbus', 0]], u8l5:[['inherit', 0]],
   u9l3:[['frame', 0]], u9l4:[['pool', 0]],
-  u10l3:[['uv', 0]], u10l5:[['juice', 0]]
+  u10l3:[['uv', 0]], u10l5:[['juice', 0]],
+  u11l1:[['navpath', 2]], u11l3:[['vision', 0]]
 };
 
 </script>
@@ -4791,7 +5190,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
