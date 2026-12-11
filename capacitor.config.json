@@ -1,6 +1,6 @@
 {
   "appId": "com.godotnile.app",
-  "appName": "جودو نايل",
+  "appName": "جيم نايل",
   "webDir": "src",
   "server": { "androidScheme": "https" },
   "android": { "backgroundColor": "#0B1522" },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1a2b">
-<title>جودو نايل: تعلّم Godot بالعربي</title>
+<title>جيم نايل: تعلّم Godot بالعربي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -641,13 +641,13 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
 <script src="config.js"></script>
 <script>
 /* ======================================================
-   منهج جودو نايل — Godot 4 بالعربي
+   منهج جيم نايل — Godot 4 بالعربي
    كل درس: blocks (محتوى) + quiz (أسئلة)
    أنواع الكتل: p, h, list, code, tip, warn, info, tree, steps
    الكود يُكتب بمسافات (4) ويتحوّل تلقائياً إلى Tab عند العرض والنسخ
    ====================================================== */
 const COURSE = {
-  title: 'جودو نايل',
+  title: 'جيم نايل',
   version: 'Godot 4.3 فأحدث',
   units: [
   /* ================= الوحدة 1 ================= */
@@ -5190,7 +5190,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
@@ -5372,7 +5372,7 @@ function renderAcct(_, el, quiet){
       <div class="glabel">تقدّمك</div>
       <div class="card group">
         <button class="srow" data-act="syncnow"><span class="ic">${icon('restore','i s')}</span><span class="tx"><b>زامن الآن</b><span>دروسك ونقاطك وإنجازاتك ومفضلتك</span></span>${icon('chev','i s')}</button>
-        ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جودو نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح كل المستويات'}</span></span>${icon('chev','i s')}</button>` : ''}
+        ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جيم نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح كل المستويات'}</span></span>${icon('chev','i s')}</button>` : ''}
       </div>
       <div class="glabel">الحساب</div>
       <div class="card group">
@@ -5440,7 +5440,7 @@ function paywall(){
     return;
   }
   openSheet(`<div class="grab"></div><div class="medal pro">${icon('crown')}</div>
-    <h3>جودو نايل برو</h3><p>المستوى المبتدئ مجاني دائماً. اشترك لتكمل الطريق إلى الاحتراف.</p>
+    <h3>جيم نايل برو</h3><p>المستوى المبتدئ مجاني دائماً. اشترك لتكمل الطريق إلى الاحتراف.</p>
     <ul class="perks">
       <li>${icon('check','i s')}<span>المستويان المتوسط والمحترف: ${ar(lv2.length)} وحدات${ready ? `، منها ${ar(ready)} درساً جاهزاً الآن` : ''}</span></li>
       <li>${icon('check','i s')}<span>مشروع التخرج: لعبة استراتيجية كاملة باسمك</span></li>
@@ -5688,14 +5688,14 @@ function renderDrawer(){
   const lv = level(S.xp), inLv = S.xp % 100;
   const active = cur ? (TABS.includes(cur.name) || cur.name === 'about' || cur.name === 'acct' ? cur.name : stackRoot()) : 'home';
   const item = (id, ic, t) => `<button class="ditem ${active === id ? 'on' : ''}" data-${id === 'about' ? 'go' : 'tab'}="${id}">${icon(ic)}${t}</button>`;
-  $('#drawer').innerHTML = `<div class="dhead">${logo('mark')}<h3>جودو نايل</h3><p>من الصفر إلى مطوّر ألعاب محترف</p>
+  $('#drawer').innerHTML = `<div class="dhead">${logo('mark')}<h3>جيم نايل</h3><p>من الصفر إلى مطوّر ألعاب محترف</p>
     <div class="dlvl"><span>المستوى ${ar(lv)}</span><div class="bar"><i style="width:${inLv}%"></i></div><span>${rank(lv)}</span></div></div>
     <nav class="dnav">
       ${item('home','home','الرئيسية')}${item('path','route','مسار التعلّم')}${item('stats','chart','الإحصائيات والإنجازات')}
       ${item('ref','book','المرجع')}${item('set','gear','الإعدادات')}
       <div class="dsep"></div>
       ${AUTH_ON ? `<button class="ditem ${active === 'acct' ? 'on' : ''}" data-go="acct">${icon(user ? 'user' : 'cloud')}${user ? 'حسابي' : 'تسجيل الدخول'}</button>` : ''}
-      ${PREMIUM_ON && !isPro() ? `<button class="ditem" data-act="pro">${icon('crown')}جودو نايل برو</button>` : ''}
+      ${PREMIUM_ON && !isPro() ? `<button class="ditem" data-act="pro">${icon('crown')}جيم نايل برو</button>` : ''}
       ${item('about','info','عن التطبيق')}
       <button class="ditem" data-act="share">${icon('share')}شارك التطبيق</button>
     </nav>
@@ -5712,7 +5712,7 @@ function renderHome(_, el){
   const greet = h < 5 ? 'سهرانة؟ خلّها مثمرة' : h < 12 ? 'صباح الخير' : h < 17 ? 'نهارك سعيد' : 'مساء الخير';
   const todayXP = S.days[dayKey()] || 0, goalPct = todayXP / S.goal;
   const lv = level(S.xp);
-  let out = mainTop('جودو نايل', streakChip());
+  let out = mainTop('جيم نايل', streakChip());
   out += `<div class="greet"><small>${greet}</small><h2>${doneCount ? 'خطوة اليوم تقرّبك من لعبتك الأولى' : 'ابدأ رحلتك لتصبح مطوّر ألعاب'}</h2></div>`;
   if (nx){
     const u = nx.u, done = u.lessons.filter(l => S.done[l.id]).length;
@@ -5747,7 +5747,7 @@ function renderHome(_, el){
   out += `<div class="sect"><h3>إنجازاتك</h3><button data-tab="stats">الكل (${ar(Object.keys(S.ach).length)}/${ar(ACH.length)})</button></div>`;
   out += got.length ? `<div class="badges-row">${got.map(a => achHTML(a, true)).join('')}</div>`
     : `<div class="card" style="margin:0 16px;padding:16px;display:flex;gap:12px;align-items:center">${icon('trophy')}<span class="muted" style="font-size:.9em">أكمل أول درس لتفتح أول إنجاز. أمامك ${ar(ACH.length)} إنجازاً.</span></div>`;
-  out += `<div class="foot">جودو نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
+  out += `<div class="foot">جيم نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
   el.innerHTML = out;
 }
 const achHTML = (a, on) => `<div class="ach ${on ? '' : 'off'}"><div class="ic">${icon(on ? a.ic : 'lock')}</div><b>${a.t}</b><span>${a.d}</span></div>`;
@@ -6055,7 +6055,7 @@ function renderSet(_, el){
   el.innerHTML = mainTop('الإعدادات') + `
   ${AUTH_ON || PREMIUM_ON ? `<div class="glabel">حسابك</div><div class="card group">
     ${AUTH_ON ? `<button class="srow" id="acctrow" data-go="acct">${acctRowInner()}</button>` : ''}
-    ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جودو نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح المستويين المتوسط والمحترف'}</span></span>${icon('chev','i s')}</button>` : ''}
+    ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جيم نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح المستويين المتوسط والمحترف'}</span></span>${icon('chev','i s')}</button>` : ''}
   </div>` : ''}
   <div class="glabel">المظهر</div>
   <div class="card group">
@@ -6077,7 +6077,7 @@ function renderSet(_, el){
   </div>
   <div class="glabel">التطبيق</div>
   <div class="card group">
-    <button class="srow" data-go="about"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>عن جودو نايل</b><span>الإصدار ${VERSION}</span></span>${icon('chev','i s')}</button>
+    <button class="srow" data-go="about"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>عن جيم نايل</b><span>الإصدار ${VERSION}</span></span>${icon('chev','i s')}</button>
     <button class="srow" data-act="share"><span class="ic">${icon('share','i s')}</span><span class="tx"><b>شارك التطبيق</b><span>مع صديق يحب الألعاب</span></span>${icon('chev','i s')}</button>
   </div>
   <div class="foot">${user ? 'تقدّمك محفوظ على هاتفك وفي حسابك' : 'تقدّمك محفوظ على هاتفك'}</div>`;
@@ -6094,21 +6094,21 @@ function privacyText(){
 }
 function renderAbout(_, el){
   const codes = ALL.reduce((n, x) => n + (x.l.blocks ? x.l.blocks.filter(b => b.t === 'code').length : 0), 0);
-  el.innerHTML = subTop('عن التطبيق') + `<div class="about">${logo('mark')}<h2>جودو نايل</h2><div class="ver">الإصدار ${VERSION}</div>
+  el.innerHTML = subTop('عن التطبيق') + `<div class="about">${logo('mark')}<h2>جيم نايل</h2><div class="ver">الإصدار ${VERSION}</div>
     <p class="lead">مسار عربي كامل لتعلّم صناعة الألعاب بمحرك Godot 4، من أول عقدة حتى لعبة استراتيجية تنشرها باسمك.</p></div>
     <div class="nums"><div><b data-count="${UNITS.length}">0</b><span>وحدة</span></div><div><b data-count="${READY.length}">0</b><span>درساً جاهزاً</span></div>
       <div><b data-count="${CHALLENGES.length}">0</b><span>تحدياً</span></div><div><b data-count="${codes}">0</b><span>مثال كود</span></div></div>
     <div class="card abox"><h4>${icon('route','i s')}كيف تتعلّم هنا</h4><p>اقرأ الدرس وجرّب كل كود في محرر Godot على حاسوبك أو هاتفك، ثم أجب الاختبار وحل التحدي. في آخر كل وحدة لعبة صغيرة تبنيها وتضيفها لمعرض أعمالك.</p></div>
     <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>${privacyText()}</p></div>
-    <div class="card abox"><h4>${icon('heart','i s')}شكر</h4><p>محرك Godot مفتوح المصدر بترخيص MIT ويطوّره مجتمع ضخم من المتطوعين. جودو نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</p></div>
+    <div class="card abox"><h4>${icon('heart','i s')}شكر</h4><p>محرك Godot مفتوح المصدر بترخيص MIT ويطوّره مجتمع ضخم من المتطوعين. جيم نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</p></div>
     <div class="pad" style="margin-top:16px"><button class="btn" data-act="share">${icon('share','i s')}شارك التطبيق</button></div>
     <div class="foot">صُنع في السودان بحب للمطورين العرب</div>`;
 }
 
 /* ============ الأحداث ============ */
 async function share(){
-  const text = 'جودو نايل: تعلّم صناعة الألعاب بمحرك Godot بالعربي، من الصفر حتى الاحتراف.';
-  try { if (navigator.share){ await navigator.share({title:'جودو نايل', text}); return; } } catch (e) { return; }
+  const text = 'جيم نايل: تعلّم صناعة الألعاب بمحرك Godot بالعربي، من الصفر حتى الاحتراف.';
+  try { if (navigator.share){ await navigator.share({title:'جيم نايل', text}); return; } } catch (e) { return; }
   copyText(text);
 }
 document.addEventListener('click', e => {

@@ -1,8 +1,8 @@
 {
   "name": "godot-nile",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "private": true,
-  "description": "جودو نايل — تعلّم صناعة الألعاب بمحرك Godot 4 بالعربي",
+  "description": "جيم نايل — تعلّم صناعة الألعاب بمحرك Godot 4 بالعربي",
   "dependencies": {
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
