@@ -1,0 +1,14 @@
+{
+  "appId": "com.godotnile.app",
+  "appName": "جودو نايل",
+  "webDir": "src",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#0B1522" },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1000,
+      "backgroundColor": "#0B1522",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,190 @@
+name: Android
+
+# كل push على main  -> APK تجريبي (Debug) تنزّله من Artifacts وتثبّته على هاتفك
+# وسم v* أو تشغيل يدوي -> APK و AAB موقّعين (يحتاج السر KS_PASS)
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'بناء نسخة موقّعة (APK + AAB)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.release == true }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate files
+        run: |
+          test -f src/index.html
+          grep -q viewport src/index.html
+          node -e "JSON.parse(require('fs').readFileSync('package.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('capacitor.config.json'))"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle Cairo font (works offline)
+        continue-on-error: true
+        run: |
+          T=$(mktemp -d)
+          (cd "$T" && npm pack @fontsource/cairo@5 --silent >/dev/null && tar xzf ./*.tgz)
+          mkdir -p src/fonts
+          cp "$T"/package/files/cairo-{arabic,latin}-{400,600,700,900}-normal.woff2 src/fonts/
+          node <<'JS'
+          const fs = require('fs');
+          const R = {
+            arabic: 'U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC',
+            latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+          };
+          let css = '', n = 0;
+          for (const sub of ['arabic', 'latin']) for (const w of [400, 600, 700, 900]) {
+            const f = 'fonts/cairo-' + sub + '-' + w + '-normal.woff2';
+            if (!fs.existsSync('src/' + f)) continue;
+            css += "@font-face{font-family:'Cairo';font-style:normal;font-weight:" + w + ";font-display:swap;src:url(" + f + ") format('woff2');unicode-range:" + R[sub] + "}\n";
+            n++;
+          }
+          if (!n) throw new Error('no font files found');
+          fs.writeFileSync('src/fonts.css', css);
+          console.log(n + ' font faces');
+          JS
+          sed -i 's#<link href="https://fonts.googleapis.com[^>]*>#<link rel="stylesheet" href="fonts.css">#' src/index.html
+
+      - name: Create Android project
+        run: '[ -d android ] || npx cap add android'
+
+      - name: App icon and splash screen
+        run: >
+          npx --yes @capacitor/assets@3 generate --android
+          --iconBackgroundColor '#0B1522'
+          --splashBackgroundColor '#0B1522'
+          --splashBackgroundColorDark '#0B1522'
+
+      - name: Sync web files
+        run: npx cap sync android
+
+      - name: Set version and API level 36
+        run: |
+          NAME=$(node -p "require('./package.json').version")
+          sed -i -E "s/(versionCode[[:space:]]*=?[[:space:]]*)[0-9]+/\1${{ github.run_number }}/" android/app/build.gradle
+          sed -i -E "s/(versionName[[:space:]]*=?[[:space:]]*)\"[^\"]*\"/\1\"$NAME\"/" android/app/build.gradle
+          sed -i -E "s/(compileSdkVersion|targetSdkVersion)[[:space:]]*=[[:space:]]*[0-9]+/\1 = 36/" android/variables.gradle
+          grep -E "targetSdkVersion[[:space:]]*=[[:space:]]*36" android/variables.gradle
+          grep -E "versionCode" android/app/build.gradle
+
+      # ---------- Debug ----------
+      - name: Build debug APK
+        if: env.IS_RELEASE != 'true'
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        if: env.IS_RELEASE != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-nile-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      # ---------- Release ----------
+      - name: Check KS_PASS secret
+        if: env.IS_RELEASE == 'true'
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          if ! printf '%s' "$KS_PASS" | LC_ALL=C grep -Eq '^[A-Za-z0-9]{16,}$'; then
+            echo "::error::Add the repository secret KS_PASS: 16+ English letters and digits only. Generate one with: openssl rand -hex 24"
+            exit 1
+          fi
+
+      - name: Prepare signing key
+        if: env.IS_RELEASE == 'true'
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          if [ ! -f signing/release.jks.enc ]; then
+            keytool -genkeypair -keystore release.jks -storetype PKCS12 \
+              -alias godotnile -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$KS_PASS" \
+              -dname "CN=Godot Nile, O=Nile, C=SD"
+            mkdir -p signing
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+              -pass env:KS_PASS -in release.jks -out signing/release.jks.enc
+            git config user.name "github-actions"
+            git config user.email "actions@users.noreply.github.com"
+            git add signing/release.jks.enc
+            git commit -m "add encrypted signing key [skip ci]"
+            git push origin HEAD:main
+          else
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+              -pass env:KS_PASS -in signing/release.jks.enc -out release.jks
+          fi
+
+      - name: Build release APK and AAB
+        if: env.IS_RELEASE == 'true'
+        working-directory: android
+        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Sign APK and AAB
+        if: env.IS_RELEASE == 'true'
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          OUT=android/app/build/outputs
+          mkdir -p dist
+          $BT/zipalign -p 4 $OUT/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks release.jks --ks-key-alias godotnile \
+            --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+            --out dist/godot-nile.apk aligned.apk
+          $BT/apksigner verify dist/godot-nile.apk
+          cp $OUT/bundle/release/app-release.aab dist/godot-nile.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore release.jks -storepass "$KS_PASS" -keypass "$KS_PASS" \
+            dist/godot-nile.aab godotnile
+          rm -f release.jks aligned.apk
+          ls -lh dist
+
+      - name: Upload release files
+        if: env.IS_RELEASE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-nile-release
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

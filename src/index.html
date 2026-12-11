@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1522">
+<title>جودو نايل — تعلّم Godot بالعربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1522; --bg2:#0f1d2e; --card:#13243a; --card2:#182c46; --line:#22395a;
+  --text:#e8f0fa; --muted:#93a8c3; --dim:#5f7896;
+  --accent:#4f9bdc; --accent2:#6cc3a0; --warn:#e7a24a; --bad:#e0645f; --good:#4fc28a;
+  --code-bg:#0a1220; --code-line:#1a2b44;
+  --tk-kw:#ff7085; --tk-type:#42ffc2; --tk-str:#ffeda1; --tk-num:#a1ffe0; --tk-com:#6b7f99;
+  --tk-ann:#ffb373; --tk-fn:#57b3ff; --tk-node:#63c259; --tk-sym:#abc9ff;
+  --radius:18px; --fs:1;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+html.light{
+  --bg:#f3f6fb; --bg2:#e9eef6; --card:#ffffff; --card2:#f4f7fc; --line:#dbe3ef;
+  --text:#14233a; --muted:#52657f; --dim:#8a9bb3;
+  --code-bg:#1d2433; --code-line:#2a3448;
+  --shadow:0 8px 24px rgba(20,35,58,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);color:var(--text);
+  font-size:calc(16px * var(--fs));line-height:1.75;
+  overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+code{font-family:'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
+  background:rgba(79,155,220,.14);color:var(--accent);padding:.05em .4em;border-radius:6px;font-size:.88em}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- layout ---------- */
+#app{max-width:720px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + var(--safe-b))}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{padding:16px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + var(--safe-t)) 14px 10px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:1.05em;margin:0;flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.iconbtn:active{transform:scale(.95)}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:center;
+  background:var(--bg2);background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + var(--safe-b))}
+.nav .in{display:flex;max-width:720px;width:100%}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--dim);font-size:.78em;font-weight:600;border-radius:12px}
+.nav button.on{color:var(--accent)}
+.nav button.on svg{filter:drop-shadow(0 0 8px rgba(79,155,220,.6))}
+body.reading .nav{display:none}
+body.reading #app{padding-bottom:20px}
+
+/* ---------- home ---------- */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;margin:16px;
+  background:radial-gradient(120% 140% at 100% 0%,#2a6db0 0%,#173a63 45%,#0f2340 100%);color:#fff;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,195,160,.35),transparent 70%)}
+.hero .hi{font-size:.92em;opacity:.85}
+.hero h2{margin:2px 0 14px;font-size:1.55em;line-height:1.35;font-weight:900}
+.stats{display:flex;gap:10px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px}
+.stat b{display:block;font-size:1.25em;font-weight:900}
+.stat span{font-size:.75em;opacity:.8}
+.xpbar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin:14px 0 6px;overflow:hidden;position:relative;z-index:1}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#6cc3a0,#9ff0cf);border-radius:99px;transition:width .6s}
+.xpmeta{display:flex;justify-content:space-between;font-size:.75em;opacity:.8;position:relative;z-index:1}
+.cta{position:relative;z-index:1;margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;color:#0f2340;font-weight:900;border-radius:14px;padding:12px;font-size:1em}
+.cta:active{transform:scale(.98)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 18px 8px}
+.sec-title h3{margin:0;font-size:1.1em}
+.sec-title span{color:var(--muted);font-size:.85em}
+
+.unit{display:flex;gap:14px;align-items:center;margin:10px 16px;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:right;width:calc(100% - 32px);position:relative}
+.unit:active{transform:scale(.99)}
+.unit .badge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
+.unit .badge svg{width:26px;height:26px}
+.unit .meta{flex:1;min-width:0}
+.unit .num{font-size:.75em;color:var(--muted);font-weight:700}
+.unit h4{margin:0;font-size:1.02em;line-height:1.5}
+.unit p{margin:2px 0 0;color:var(--muted);font-size:.82em;line-height:1.6}
+.unit .prog{height:6px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.unit .prog i{display:block;height:100%;border-radius:99px}
+.unit.soon{opacity:.62}
+.unit .tag{position:absolute;top:12px;left:12px;font-size:.7em;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.unit.final{border-color:rgba(240,194,75,.5)}
+
+/* ---------- unit screen ---------- */
+.unithead{margin:16px;padding:20px;border-radius:24px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.unithead:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 60%)}
+.unithead h2{margin:4px 0;font-size:1.35em;font-weight:900;position:relative}
+.unithead p{margin:0;opacity:.9;font-size:.9em;position:relative}
+.lesson{display:flex;align-items:center;gap:12px;margin:8px 16px;padding:14px;border-radius:16px;background:var(--card);
+  border:1px solid var(--line);width:calc(100% - 32px);text-align:right}
+.lesson .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;flex:none;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.lesson.done .dot{background:var(--good);border-color:var(--good);color:#fff}
+.lesson.next .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px rgba(79,155,220,.2)}
+.lesson.locked{opacity:.5}
+.lesson .lt{flex:1}
+.lesson .lt b{display:block;font-size:.98em;line-height:1.5}
+.lesson .lt span{font-size:.78em;color:var(--muted)}
+.project{margin:18px 16px;padding:18px;border-radius:var(--radius);background:var(--card);border:1px dashed var(--accent2)}
+.project h4{margin:0 0 8px;display:flex;gap:8px;align-items:center;color:var(--accent2)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:right}
+.check:last-of-type{border-bottom:0}
+.check .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--dim);flex:none;margin-top:3px;display:grid;place-items:center}
+.check.on .box{background:var(--accent2);border-color:var(--accent2);color:#06261a}
+.check.on span{color:var(--muted);text-decoration:line-through}
+
+/* ---------- lesson reader ---------- */
+.readbar{height:4px;background:var(--line);position:sticky;top:calc(63px + var(--safe-t));z-index:19}
+.readbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .15s}
+.reader{padding:6px 18px 30px}
+.reader .kicker{color:var(--accent);font-weight:700;font-size:.85em;margin-top:14px}
+.reader h2{font-size:1.5em;line-height:1.45;margin:2px 0 6px;font-weight:900}
+.reader .rmeta{color:var(--muted);font-size:.82em;display:flex;gap:14px;margin-bottom:12px}
+.reader h3{font-size:1.15em;margin:26px 0 6px;display:flex;gap:8px;align-items:center}
+.reader h3:before{content:"";width:6px;height:20px;border-radius:4px;background:var(--accent)}
+.reader p{margin:10px 0}
+.reader ul{padding-right:20px;margin:10px 0}
+.reader li{margin:6px 0}
+.reader li::marker{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:10px 46px 10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.85em}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:14px;margin:14px 0;border:1px solid}
+.callout svg{margin-top:4px}
+.callout.tip{background:rgba(108,195,160,.1);border-color:rgba(108,195,160,.35)} .callout.tip svg{color:var(--accent2)}
+.callout.warn{background:rgba(231,162,74,.1);border-color:rgba(231,162,74,.4)} .callout.warn svg{color:var(--warn)}
+.callout.info{background:rgba(79,155,220,.1);border-color:rgba(79,155,220,.35)} .callout.info svg{color:var(--accent)}
+.callout div{flex:1}
+
+/* code */
+.codebox{margin:14px 0;border-radius:14px;overflow:hidden;background:var(--code-bg);border:1px solid var(--code-line);direction:ltr;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.codehead{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--code-line);color:#8ea3bf;font-size:.78em}
+.codehead .dots{display:flex;gap:5px}
+.codehead .dots i{width:9px;height:9px;border-radius:50%;background:#3a4a63}
+.codehead .dots i:nth-child(1){background:#e0645f}.codehead .dots i:nth-child(2){background:#e7a24a}.codehead .dots i:nth-child(3){background:#4fc28a}
+.codehead .cap{flex:1;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{display:flex;gap:4px;align-items:center;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:#cfe0f5;font-size:1em;font-family:'Cairo',sans-serif}
+.copy svg{width:15px;height:15px}
+pre{margin:0;padding:12px 0;overflow-x:auto;font-family:'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;
+  font-size:calc(13.5px * var(--fs));line-height:1.65;color:#cdd9e8;tab-size:4;-moz-tab-size:4;text-align:left}
+pre .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre .ln:before{content:attr(data-n);display:inline-block;width:2.4em;padding-right:12px;margin-right:4px;text-align:right;color:#4a5d78;user-select:none;-webkit-user-select:none}
+.tk-kw{color:var(--tk-kw)} .tk-type{color:var(--tk-type)} .tk-str{color:var(--tk-str)} .tk-num{color:var(--tk-num)}
+.tk-com{color:var(--tk-com);font-style:italic} .tk-ann{color:var(--tk-ann)} .tk-fn{color:var(--tk-fn)} .tk-node{color:var(--tk-node)}
+.tk-sym{color:var(--tk-sym)} .tk-blank{background:rgba(255,237,161,.18);border-bottom:2px dashed var(--tk-str);color:var(--tk-str);padding:0 2px;border-radius:3px}
+
+/* tree */
+.tree{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.tree .row{display:flex;align-items:center;gap:8px;padding:3px 0;white-space:nowrap}
+.tree .row i{width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none}
+.tree .row.lv1{padding-left:22px;border-left:2px solid var(--line);margin-left:4px}
+.tree .row .ty{color:var(--muted);font-size:.85em;font-family:'Cairo',sans-serif;direction:rtl}
+
+/* quiz */
+.quiz{margin-top:30px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.quiz .qh{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.85em;margin-bottom:6px}
+.quiz .qdots{display:flex;gap:5px}
+.quiz .qdots i{width:22px;height:6px;border-radius:99px;background:var(--line)}
+.quiz .qdots i.ok{background:var(--good)} .quiz .qdots i.no{background:var(--bad)} .quiz .qdots i.cur{background:var(--accent)}
+.quiz .q{font-weight:700;font-size:1.05em;margin:8px 0 12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:12px 14px;margin:8px 0;border-radius:14px;background:var(--card2);border:2px solid var(--line);font-weight:600}
+.opt .k{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg2);font-size:.85em;flex:none}
+.opt.code-opt span{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate}
+.opt.ok{border-color:var(--good);background:rgba(79,194,138,.12)}
+.opt.no{border-color:var(--bad);background:rgba(224,100,95,.12)}
+.opt[disabled]{cursor:default}
+.explain{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:.92em}
+.explain.ok{background:rgba(79,194,138,.12);color:var(--good)}
+.explain.no{background:rgba(224,100,95,.12);color:#f0948f}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;font-weight:900;margin-top:12px;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+
+/* result */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,8,15,.6);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex;animation:fade .2s}
+.sheet{width:100%;max-width:720px;background:var(--bg2);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + var(--safe-b));text-align:center;border-top:1px solid var(--line)}
+.sheet .big{font-size:3em;line-height:1.2}
+.sheet h3{margin:6px 0;font-size:1.4em}
+.sheet p{color:var(--muted);margin:4px 0 10px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:99px;background:rgba(108,195,160,.15);color:var(--accent2);font-weight:900;margin:4px}
+
+/* reference & settings */
+.card{margin:12px 16px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.card h4{margin:0 0 6px;font-size:1em}
+.noderef{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92em}
+.noderef:last-child{border-bottom:0}
+.noderef code{flex:none}
+.noderef span{color:var(--muted);text-align:left}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{padding:5px 14px;border-radius:9px;font-size:.88em;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+input[type=range]{accent-color:var(--accent);width:140px}
+.danger{color:var(--bad)}
+.foot{text-align:center;color:var(--dim);font-size:.78em;margin:20px 0}
+.toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;
+  background:#1f3550;color:#fff;padding:9px 18px;border-radius:99px;font-weight:700;font-size:.9em;transition:.25s;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- الرئيسية -->
+  <section class="screen on" id="s-home"></section>
+  <!-- الوحدة -->
+  <section class="screen" id="s-unit"></section>
+  <!-- الدرس -->
+  <section class="screen" id="s-lesson"></section>
+  <!-- المرجع -->
+  <section class="screen" id="s-ref"></section>
+  <!-- الإعدادات -->
+  <section class="screen" id="s-set"></section>
+</div>
+
+<nav class="nav"><div class="in">
+  <button data-tab="home" class="on"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+  <button data-tab="ref"><svg class="i"><use href="#i-book"/></svg>المرجع</button>
+  <button data-tab="set"><svg class="i"><use href="#i-gear"/></svg>الإعدادات</button>
+</div></nav>
+
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- الأيقونات -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V4.5"/><path d="M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V15M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.4 1.2 1.3 2.4 2.5 2.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+</svg>
+
+<script>
+/* ======================================================
+   منهج جودو نايل — Godot 4 بالعربي
+   كل درس: blocks (محتوى) + quiz (أسئلة)
+   أنواع الكتل: p, h, list, code, tip, warn, info, tree, steps
+   الكود يُكتب بمسافات (4) ويتحوّل تلقائياً إلى Tab عند العرض والنسخ
+   ====================================================== */
+const COURSE = {
+  title: 'جودو نايل',
+  version: 'Godot 4.3 فأحدث',
+  units: [
+  /* ================= الوحدة 1 ================= */
+  {
+    id: 'u1', icon: 'rocket', color: '#4f9bdc',
+    title: 'البداية مع Godot',
+    desc: 'تعرّف على المحرك، ثبّته، وافهم العُقد والمشاهد، واعرض أول مشهد يعمل.',
+    lessons: [
+    {
+      id: 'u1l1', title: 'ما هو Godot ولماذا نتعلمه؟', mins: 5,
+      blocks: [
+        {t:'p', h:'<b>Godot</b> محرك ألعاب مجاني ومفتوح المصدر بترخيص <b>MIT</b>. معنى ذلك أنك لا تدفع رسوماً، ولا يأخذ أحد نسبة من أرباحك، واللعبة التي تصنعها ملكك بالكامل.'},
+        {t:'h', h:'ماذا يستطيع Godot أن يفعل؟'},
+        {t:'list', items:[
+          'يصنع ألعاب <b>2D</b> و<b>3D</b> بمحرّكين منفصلين لكل منهما، فالألعاب ثنائية الأبعاد فيه قوية جداً وليست مجرد 3D مسطّح.',
+          'يصدّر لعبتك إلى <b>أندرويد</b> وiOS وويندوز ولينكس وماك والويب من نفس المشروع.',
+          'لغته الأساسية <b>GDScript</b>، وهي قريبة جداً من بايثون وسهلة على المبتدئ.',
+          'حجمه صغير ويعمل على أجهزة متوسطة، وله نسخة <b>محرر كاملة لأندرويد</b> على Google Play.'
+        ]},
+        {t:'info', h:'تقدر تتعلم وتبني لعبتك كلها من هاتفك عبر تطبيق Godot Editor لأندرويد، ثم تنتقل للحاسوب متى ما توفر لك.'},
+        {t:'h', h:'ماذا ستبني في هذا الكورس؟'},
+        {t:'p', h:'ستبدأ من الصفر: أساسيات GDScript، ثم الحركة والتصادم، ثم الإشارات والواجهات والصوت والحفظ، وتختم بمشروع تخرج: <b>لعبة استراتيجية صغيرة</b> فيها تحديد وحدات وتنقّل ذكي وموارد وعدو بسيط، ثم تصدّرها لأندرويد.'},
+        {t:'tip', h:'لا تكتفِ بالقراءة. افتح Godot بجانب التطبيق وجرّب كل مثال بيدك، فهذا ما يثبّت الفهم.'}
+      ],
+      quiz: [
+        {q:'ما ترخيص Godot؟', o:['ترخيص تجاري مدفوع','MIT مجاني ومفتوح المصدر','مجاني حتى أول 100 ألف دولار أرباح'], a:1, e:'Godot بترخيص MIT: مجاني تماماً ولا يأخذ نسبة من أرباحك.'},
+        {q:'ما اللغة الأساسية للبرمجة في Godot؟', o:['GDScript','Lua','Java'], a:0, e:'GDScript لغة صُممت خصيصاً لـ Godot، وتشبه بايثون.'},
+        {q:'هل يمكن استخدام محرر Godot على هاتف أندرويد؟', o:['لا، يعمل على الحاسوب فقط','نعم، له تطبيق محرر لأندرويد'], a:1, e:'يوجد تطبيق Godot Editor لأندرويد على Google Play.'}
+      ]
+    },
+    {
+      id: 'u1l2', title: 'التثبيت وإنشاء أول مشروع', mins: 7,
+      blocks: [
+        {t:'h', h:'على الحاسوب'},
+        {t:'p', h:'حمّل Godot من موقعه الرسمي <code>godotengine.org</code>. اختر النسخة العادية <b>Standard</b> وليس نسخة .NET (تلك لمن يريد C#). البرنامج ملف واحد لا يحتاج تثبيتاً.'},
+        {t:'code', lang:'sh', cap:'على لينكس', c:
+`# فك الضغط ثم اجعل الملف قابلاً للتشغيل
+unzip Godot_v4.*_linux.x86_64.zip
+chmod +x Godot_v4.*_linux.x86_64
+./Godot_v4.*_linux.x86_64`},
+        {t:'h', h:'على الهاتف'},
+        {t:'p', h:'ابحث في Google Play عن <b>Godot Editor 4</b> وثبّته. الواجهة نفسها تقريباً، مع تحكم باللمس.'},
+        {t:'h', h:'مدير المشاريع Project Manager'},
+        {t:'steps', items:[
+          'اضغط <b>Create</b> (أو <b>+ Create</b>).',
+          'اكتب اسم المشروع، مثلاً <code>my_first_game</code>، واختر مجلداً فارغاً.',
+          'اختر طريقة الرسم <b>Renderer</b> (شرحها تحت).',
+          'اضغط <b>Create & Edit</b> فيفتح المحرر.'
+        ]},
+        {t:'h', h:'أي Renderer أختار؟'},
+        {t:'list', items:[
+          '<b>Forward+</b>: لأفضل رسوم على الحواسيب القوية.',
+          '<b>Mobile</b>: للهواتف الحديثة ورسوم 3D متوسطة.',
+          '<b>Compatibility</b>: يعمل على أضعف الأجهزة وعلى الويب. هذا اختيارنا في الكورس لأنه الأضمن على هواتف كثيرة.'
+        ]},
+        {t:'tip', h:'تقدر تغيّر الـ Renderer لاحقاً من إعدادات المشروع، فلا تقلق من الاختيار الآن.'}
+      ],
+      quiz: [
+        {q:'أي نسخة من Godot تحمّل إذا كنت ستستخدم GDScript؟', o:['Standard','.NET','Mono فقط'], a:0, e:'نسخة .NET لمن يريد C#. للـ GDScript تكفي Standard.'},
+        {q:'أي Renderer يعمل على أضعف الأجهزة وعلى الويب؟', o:['Forward+','Mobile','Compatibility'], a:2, e:'Compatibility يعتمد على OpenGL ويعمل على أوسع مدى من الأجهزة.'}
+      ]
+    },
+    {
+      id: 'u1l3', title: 'جولة في واجهة المحرر', mins: 6,
+      blocks: [
+        {t:'p', h:'عندما يفتح المحرر تجد عدة لوحات. اعرف أسماءها جيداً لأننا سنستخدمها في كل درس.'},
+        {t:'list', items:[
+          '<b>Viewport</b> في الوسط: هنا ترى مشهدك وتحرّك العناصر.',
+          'أعلى الشاشة تبويبات <b>2D</b> و<b>3D</b> و<b>Script</b> (محرر الكود) و<b>AssetLib</b> (مكتبة إضافات مجانية). من Godot 4.4 يوجد أيضاً تبويب <b>Game</b> لعرض اللعبة داخل المحرر.',
+          '<b>Scene</b> يسار أعلى: شجرة العُقد في المشهد الحالي.',
+          '<b>FileSystem</b> يسار أسفل: ملفات المشروع، وكلها تبدأ بالمسار <code>res://</code>.',
+          '<b>Inspector</b> يمين: خصائص العقدة المحددة (الموضع، الصورة، اللون...).',
+          '<b>Node</b> بجانب Inspector: الإشارات والمجموعات (سنحتاجها في الوحدة 4).',
+          'اللوحة السفلية: <b>Output</b> لرسائل <code>print</code> والأخطاء، و<b>Debugger</b>، و<b>Animation</b>.'
+        ]},
+        {t:'h', h:'تشغيل اللعبة'},
+        {t:'list', items:[
+          '<b>F5</b> أو زر التشغيل أعلى اليمين: يشغّل المشروع من المشهد الرئيسي.',
+          '<b>F6</b>: يشغّل المشهد المفتوح حالياً فقط، مفيد للتجربة السريعة.',
+          '<b>F8</b>: يوقف التشغيل.'
+        ]},
+        {t:'info', h:'<code>res://</code> هو مجلد مشروعك (للقراءة في اللعبة المصدّرة). أما <code>user://</code> فمجلد خاص بالمستخدم تحفظ فيه بيانات اللاعب، وسنستخدمه في درس الحفظ.'}
+      ],
+      quiz: [
+        {q:'أين تظهر رسائل print؟', o:['Inspector','Output','FileSystem'], a:1, e:'لوحة Output في الأسفل تعرض الرسائل والأخطاء.'},
+        {q:'ما الفرق بين F5 وF6؟', o:['لا فرق','F5 يشغّل المشروع من المشهد الرئيسي، وF6 يشغّل المشهد الحالي','F6 يصدّر اللعبة'], a:1, e:'F6 مفيد لتجربة مشهد واحد بسرعة.'},
+        {type:'fill', q:'أكمل مسار ملف داخل مشروعك:', code:'var path = "____player.tscn"', o:['res://','user://','C:/'], a:0, e:'ملفات المشروع كلها تحت res://'}
+      ]
+    },
+    {
+      id: 'u1l4', title: 'العُقد والمشاهد: قلب Godot', mins: 8,
+      blocks: [
+        {t:'p', h:'كل شيء في Godot مبني من <b>عُقد Nodes</b>. العقدة قطعة صغيرة لها وظيفة واحدة: <code>Sprite2D</code> تعرض صورة، <code>Camera2D</code> كاميرا، <code>Timer</code> مؤقّت، <code>AudioStreamPlayer</code> يشغّل صوتاً.'},
+        {t:'h', h:'شجرة العُقد'},
+        {t:'p', h:'العُقد تُرتّب في شجرة: لكل عقدة أب، ويمكن أن يكون لها أبناء. إذا حرّكت الأب يتحرك أبناؤه معه. هذه شجرة شخصية لاعب نموذجية:'},
+        {t:'tree', nodes:[
+          ['Player','CharacterBody2D',0],
+          ['Sprite2D','Sprite2D',1],
+          ['CollisionShape2D','CollisionShape2D',1],
+          ['Camera2D','Camera2D',1]
+        ]},
+        {t:'h', h:'المشهد Scene'},
+        {t:'p', h:'المشهد هو شجرة عُقد محفوظة في ملف <code>.tscn</code>. والجميل أنك تقدر تضع مشهداً داخل مشهد آخر: تصنع مشهد <b>اللاعب</b> مرة واحدة، ثم تضعه داخل مشهد <b>المرحلة</b>، وتصنع مشهد <b>العدو</b> وتضع منه عشر نسخ. هذا يسمى <b>Instancing</b>.'},
+        {t:'tree', nodes:[
+          ['Level','Node2D',0],
+          ['TileMapLayer','TileMapLayer',1],
+          ['Player','مشهد player.tscn',1],
+          ['Enemy','مشهد enemy.tscn',1],
+          ['Enemy2','مشهد enemy.tscn',1]
+        ]},
+        {t:'h', h:'عائلات العُقد'},
+        {t:'list', items:[
+          '<code>Node2D</code> وأبناؤها: كل ما يظهر في عالم 2D (لها موضع ودوران وحجم).',
+          '<code>Control</code> وأبناؤها: الواجهات مثل الأزرار والنصوص.',
+          '<code>Node3D</code> وأبناؤها: عالم 3D.',
+          '<code>Node</code> العادية: للمنطق فقط بلا شكل، مثل مدير اللعبة.'
+        ]},
+        {t:'tip', h:'فكّر في المشهد كأنه "قالب" قابل لإعادة الاستخدام، وفي العقدة كأنها "قطعة ليغو".'}
+      ],
+      quiz: [
+        {q:'ماذا يحدث لأبناء العقدة عندما تحرّكها؟', o:['يبقون في مكانهم','يتحركون معها','يُحذفون'], a:1, e:'موضع الأبناء نسبي إلى الأب، فيتحركون معه.'},
+        {q:'بأي امتداد يُحفظ المشهد؟', o:['.gd','.tscn','.png'], a:1, e:'.tscn للمشاهد و.gd للسكربتات.'},
+        {q:'ما اسم وضع نسخ من مشهد داخل مشهد آخر؟', o:['Instancing','Exporting','Importing'], a:0, e:'Instancing يسمح بإعادة استخدام المشهد أكثر من مرة.'}
+      ]
+    },
+    {
+      id: 'u1l5', title: 'أول مشهد يعمل', mins: 8,
+      blocks: [
+        {t:'p', h:'لنصنع مشهداً فيه صورة تدور، وتشغّله كلعبة حقيقية.'},
+        {t:'steps', items:[
+          'من لوحة Scene اختر <b>2D Scene</b>. ستظهر عقدة <code>Node2D</code>، أعد تسميتها <b>Main</b> (انقر مرتين على الاسم).',
+          'حدد Main واضغط <b>+</b> (أو Ctrl+A) وأضف عقدة <code>Sprite2D</code>.',
+          'اسحب الملف <code>icon.svg</code> من FileSystem إلى خانة <b>Texture</b> في Inspector.',
+          'حرّك الصورة إلى وسط الشاشة في الـ Viewport.',
+          'احفظ المشهد بـ Ctrl+S باسم <code>main.tscn</code>.',
+          'اضغط F5. سيسألك عن المشهد الرئيسي، اختر <b>Select Current</b>.'
+        ]},
+        {t:'p', h:'الآن لنجعلها تدور. انقر بالزر الأيمن على Sprite2D واختر <b>Attach Script</b> ثم <b>Create</b>، واكتب:'},
+        {t:'code', cap:'sprite_2d.gd', c:
+`extends Sprite2D
+
+func _process(delta):
+    rotation += 2.0 * delta`},
+        {t:'p', h:'شغّل بـ F5. الصورة تدور! الدالة <code>_process</code> تُستدعى في كل إطار، و<code>delta</code> هو الزمن منذ الإطار السابق بالثواني. ضربنا السرعة في delta حتى تكون الحركة بنفس السرعة على كل الأجهزة، سريعة كانت أو بطيئة.'},
+        {t:'warn', h:'المسافة البادئة (Indentation) في GDScript ليست زينة، بل جزء من اللغة. السطر داخل الدالة يجب أن يبدأ بـ Tab.'}
+      ],
+      quiz: [
+        {q:'متى تُستدعى الدالة _process؟', o:['مرة واحدة عند البداية','في كل إطار','عند الضغط على زر'], a:1, e:'_process تعمل كل إطار، وهي مكان التحديث المستمر.'},
+        {q:'لماذا نضرب الحركة في delta؟', o:['لتصبح أسرع','لتكون السرعة متساوية على كل الأجهزة','لأنها إلزامية وإلا يحدث خطأ'], a:1, e:'delta يجعل الحركة مستقلة عن عدد الإطارات في الثانية.'},
+        {type:'fill', q:'أكمل السطر ليدور الكائن:', code:'func _process(delta):\n    ____ += 2.0 * delta', o:['rotation','position','scale'], a:0, e:'rotation هي زاوية الدوران بالراديان.'}
+      ]
+    }
+    ],
+    project: {
+      title: 'مشروع الوحدة: شعارك المتحرك',
+      steps: [
+        'أنشئ مشروعاً جديداً بـ Renderer: Compatibility.',
+        'أضف Sprite2D لصورة من اختيارك (أو icon.svg).',
+        'اجعلها تدور، ثم جرّب تغيير السرعة إلى 5.0.',
+        'أضف عقدة Label واكتب فيها اسمك.',
+        'احفظ المشهد واجعله المشهد الرئيسي وشغّله بـ F5.'
+      ]
+    }
+  },
+
+  /* ================= الوحدة 2 ================= */
+  {
+    id: 'u2', icon: 'code', color: '#6cc3a0',
+    title: 'أساسيات GDScript',
+    desc: 'المتغيرات والأنواع والشروط والحلقات والدوال والمصفوفات، ودورة حياة العقدة.',
+    lessons: [
+    {
+      id: 'u2l1', title: 'أول سكربت', mins: 6,
+      blocks: [
+        {t:'p', h:'السكربت ملف <code>.gd</code> يُربط بعقدة ليعطيها سلوكاً. انقر بالزر الأيمن على عقدة واختر <b>Attach Script</b>.'},
+        {t:'code', cap:'main.gd', c:
+`extends Node2D
+
+# هذا تعليق: Godot يتجاهله
+
+func _ready():
+    print("مرحباً من Godot!")`},
+        {t:'list', items:[
+          '<code>extends Node2D</code>: هذا السكربت يرث كل قدرات Node2D ويضيف عليها.',
+          '<code>func _ready():</code>: دالة تُستدعى مرة واحدة عندما تدخل العقدة المشهد وتصبح جاهزة.',
+          '<code>print(...)</code>: تكتب في لوحة Output، وهي صديقك الأول لفهم ما يحدث.',
+          'السطر الذي يبدأ بـ <code>#</code> تعليق لا يُنفَّذ.'
+        ]},
+        {t:'tip', h:'في محرر Godot اضغط Ctrl مع النقر على أي كلمة مثل <code>Node2D</code> لتفتح توثيقها مباشرة.'}
+      ],
+      quiz: [
+        {q:'متى تُستدعى _ready؟', o:['كل إطار','مرة واحدة عندما تصبح العقدة جاهزة في المشهد','عند إغلاق اللعبة'], a:1, e:'_ready للتجهيز الأولي، تعمل مرة واحدة.'},
+        {q:'بماذا يبدأ التعليق في GDScript؟', o:['//','#','--'], a:1, e:'GDScript مثل بايثون، التعليق يبدأ بـ #.'}
+      ]
+    },
+    {
+      id: 'u2l2', title: 'المتغيرات والأنواع', mins: 9,
+      blocks: [
+        {t:'p', h:'المتغير صندوق تحفظ فيه قيمة. نعرّفه بالكلمة <code>var</code>، والثابت الذي لا يتغير بـ <code>const</code>.'},
+        {t:'code', c:
+`var player_name = "علي"
+var health: int = 100          # نوع صريح
+var speed := 250.5             # النوع يُستنتج تلقائياً (float)
+var is_alive: bool = true
+var start_pos := Vector2(100, 200)
+const MAX_LEVEL = 10`},
+        {t:'h', h:'الأنواع الأساسية'},
+        {t:'list', items:[
+          '<code>int</code> عدد صحيح: <code>5</code>، <code>-12</code>',
+          '<code>float</code> عدد عشري: <code>3.14</code>',
+          '<code>String</code> نص بين علامتي تنصيص',
+          '<code>bool</code> صح أو خطأ: <code>true</code> / <code>false</code>',
+          '<code>Vector2</code> نقطة أو اتجاه في 2D له <code>x</code> و<code>y</code>',
+          '<code>Color</code> لون، مثل <code>Color(1, 0, 0)</code> للأحمر',
+          '<code>null</code> لا قيمة'
+        ]},
+        {t:'h', h:'لماذا نكتب النوع؟'},
+        {t:'p', h:'الكتابة الصريحة <code>health: int</code> أو الاستنتاج <code>:=</code> تجعل Godot يكشف أخطاءك قبل التشغيل، ويقترح عليك الدوال الصحيحة، ويجعل الكود أسرع قليلاً. عوّد نفسك عليها من الآن.'},
+        {t:'h', h:'العمل مع النصوص والمتجهات'},
+        {t:'code', c:
+`var gold := 25
+print("معك %d قطعة ذهب" % gold)
+print("الاسم: " + player_name)
+print("الصحة: " + str(health))   # str تحوّل الرقم إلى نص
+
+var dir := Vector2(3, 4)
+print(dir.length())        # 5.0
+print(dir.normalized())    # (0.6, 0.8) طوله 1`},
+        {t:'warn', h:'لا تقدر تجمع نصاً مع رقم مباشرة: <code>"الصحة: " + health</code> خطأ. استخدم <code>str(health)</code> أو <code>%d</code>.'}
+      ],
+      quiz: [
+        {q:'ماذا تفعل := ؟', o:['تقارن بين قيمتين','تعرّف متغيراً وتستنتج نوعه تلقائياً','تحذف المتغير'], a:1, e:'speed := 250.5 يجعل نوع speed هو float تلقائياً.'},
+        {q:'أي سطر صحيح؟', o:['print("الصحة: " + health)','print("الصحة: " + str(health))'], a:1, e:'يجب تحويل الرقم إلى نص بـ str قبل الجمع.'},
+        {type:'fill', q:'أكمل لتعريف قيمة لا تتغير أبداً:', code:'____ MAX_SPEED = 600', o:['var','const','let'], a:1, e:'const للثوابت، ومحاولة تغييرها تعطي خطأ.'}
+      ]
+    },
+    {
+      id: 'u2l3', title: 'الشروط والحلقات', mins: 9,
+      blocks: [
+        {t:'h', h:'الشروط if'},
+        {t:'code', c:
+`if health <= 0:
+    print("انتهت اللعبة")
+elif health < 30:
+    print("انتبه! صحتك منخفضة")
+else:
+    print("أنت بخير")`},
+        {t:'p', h:'عوامل المقارنة: <code>==</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code>. والربط بـ <code>and</code> و<code>or</code> و<code>not</code>.'},
+        {t:'h', h:'match بدل سلسلة if طويلة'},
+        {t:'code', c:
+`match weapon:
+    "sword":
+        damage = 10
+    "bow":
+        damage = 6
+    _:
+        damage = 1   # أي قيمة أخرى`},
+        {t:'h', h:'الحلقات'},
+        {t:'code', c:
+`for i in range(3):
+    print(i)          # 0 ثم 1 ثم 2
+
+for enemy in enemies:
+    enemy.take_damage(5)
+
+var ammo := 3
+while ammo > 0:
+    ammo -= 1
+    print("طلقة! باقي ", ammo)`},
+        {t:'list', items:[
+          '<code>range(3)</code> تعطي 0 و1 و2، و<code>range(2, 5)</code> تعطي 2 و3 و4.',
+          '<code>break</code> يخرج من الحلقة، و<code>continue</code> يقفز للدورة التالية.'
+        ]},
+        {t:'warn', h:'احذر من حلقة while لا تنتهي، فهي تجمّد اللعبة بالكامل.'}
+      ],
+      quiz: [
+        {q:'ما الذي يطبعه for i in range(3)؟', o:['1 2 3','0 1 2','0 1 2 3'], a:1, e:'range(3) تبدأ من 0 وتتوقف قبل 3.'},
+        {q:'ما معنى _ داخل match؟', o:['خطأ في الكود','أي قيمة لم تُذكر قبلها','متغير اسمه _'], a:1, e:'_ هي الحالة الافتراضية.'},
+        {type:'fill', q:'أكمل الشرط ليتحقق عندما تكون الصحة صفراً أو أقل:', code:'if health ____ 0:\n    die()', o:['<=','=','=>'], a:0, e:'<= تعني أصغر من أو يساوي. و= للإسناد وليست للمقارنة.'}
+      ]
+    },
+    {
+      id: 'u2l4', title: 'الدوال', mins: 8,
+      blocks: [
+        {t:'p', h:'الدالة مجموعة أوامر لها اسم، تكتبها مرة وتستدعيها متى شئت. تُعرّف بـ <code>func</code>.'},
+        {t:'code', c:
+`const MAX_HEALTH = 100
+var health := 100
+
+func heal(amount: int) -> void:
+    health = min(health + amount, MAX_HEALTH)
+
+func get_damage(base: int, is_critical := false) -> int:
+    if is_critical:
+        return base * 2
+    return base
+
+func _ready() -> void:
+    heal(20)
+    print(get_damage(10))         # 10
+    print(get_damage(10, true))   # 20`},
+        {t:'list', items:[
+          '<code>amount: int</code> معامل له نوع.',
+          '<code>is_critical := false</code> معامل له قيمة افتراضية، فيمكن عدم تمريره.',
+          '<code>-> int</code> نوع القيمة التي ترجعها الدالة، و<code>-> void</code> تعني لا ترجع شيئاً.',
+          '<code>return</code> ترجع القيمة وتنهي الدالة فوراً.'
+        ]},
+        {t:'h', h:'دوال جاهزة مفيدة'},
+        {t:'code', c:
+`min(3, 8)               # 3
+max(3, 8)               # 8
+clamp(150, 0, 100)      # 100
+randi_range(1, 6)       # رقم عشوائي من 1 إلى 6
+randf()                 # عشري عشوائي بين 0 و 1
+lerp(0.0, 10.0, 0.5)    # 5.0`},
+        {t:'h', h:'الدوال المجهولة Lambda'},
+        {t:'code', c:
+`var double := func(x): return x * 2
+print(double.call(4))   # 8`}
+      ],
+      quiz: [
+        {q:'ماذا يعني -> void؟', o:['الدالة ترجع رقماً','الدالة لا ترجع قيمة','الدالة خاصة'], a:1, e:'void تعني لا توجد قيمة راجعة.'},
+        {q:'ماذا ترجع clamp(150, 0, 100)؟', o:['150','0','100'], a:2, e:'clamp تحصر القيمة بين الحدين.'},
+        {type:'fill', q:'أكمل لتُرجع الدالة الناتج:', code:'func add(a: int, b: int) -> int:\n    ____ a + b', o:['return','print','yield'], a:0, e:'return ترجع القيمة لمن استدعى الدالة.'}
+      ]
+    },
+    {
+      id: 'u2l5', title: 'المصفوفات والقواميس', mins: 9,
+      blocks: [
+        {t:'h', h:'المصفوفة Array: قائمة مرتبة'},
+        {t:'code', c:
+`var inventory: Array[String] = ["سيف", "درع"]
+inventory.append("جرعة")
+print(inventory.size())    # 3
+print(inventory[0])        # سيف (العد يبدأ من 0)
+inventory.erase("درع")
+
+if "جرعة" in inventory:
+    print("عندك جرعة")
+
+for item in inventory:
+    print(item)`},
+        {t:'p', h:'<code>Array[String]</code> مصفوفة محددة النوع، لا تقبل إلا نصوصاً. هذا يحميك من أخطاء كثيرة.'},
+        {t:'h', h:'القاموس Dictionary: مفتاح وقيمة'},
+        {t:'code', c:
+`var stats := {"health": 100, "gold": 25}
+stats["gold"] += 10
+print(stats["gold"])             # 35
+print(stats.get("mana", 0))      # 0 لأن المفتاح غير موجود
+print(stats.has("health"))       # true
+
+for key in stats:
+    print(key, ": ", stats[key])`},
+        {t:'info', h:'من Godot 4.4 تقدر تحدد نوع القاموس أيضاً: <code>var prices: Dictionary[String, int] = {}</code>'},
+        {t:'tip', h:'استخدم المصفوفة لقائمة أشياء متشابهة (أعداء، عناصر)، والقاموس لوصف شيء واحد بخصائص لها أسماء (إحصائيات اللاعب).'}
+      ],
+      quiz: [
+        {q:'ما فهرس أول عنصر في المصفوفة؟', o:['0','1','-1'], a:0, e:'العد في المصفوفات يبدأ من 0.'},
+        {q:'ماذا ترجع stats.get("mana", 0) إذا لم يوجد المفتاح mana؟', o:['خطأ','null','0'], a:2, e:'get ترجع القيمة الافتراضية التي مررتها.'},
+        {type:'fill', q:'أكمل لإضافة عنصر في آخر المصفوفة:', code:'inventory.____("مفتاح")', o:['append','push','add'], a:0, e:'append تضيف في النهاية.'}
+      ]
+    },
+    {
+      id: 'u2l6', title: 'دورة حياة العقدة', mins: 9,
+      blocks: [
+        {t:'p', h:'Godot يستدعي دوالاً خاصة في سكربتك في أوقات معينة. أسماؤها تبدأ بشرطة سفلية <code>_</code>.'},
+        {t:'list', items:[
+          '<code>_ready()</code>: مرة واحدة عندما تصبح العقدة وأبناؤها جاهزين.',
+          '<code>_process(delta)</code>: كل إطار. للحركة البصرية والمؤقتات والواجهة.',
+          '<code>_physics_process(delta)</code>: بمعدل ثابت (60 مرة في الثانية افتراضياً). لكل ما يخص الفيزياء والحركة مع التصادم.',
+          '<code>_input(event)</code>: عند كل حدث إدخال (لمس، فأرة، لوحة مفاتيح).',
+          '<code>_exit_tree()</code>: عندما تخرج العقدة من المشهد.'
+        ]},
+        {t:'code', cap:'floating.gd', c:
+`extends Node2D
+
+var time_passed := 0.0
+
+func _ready() -> void:
+    print("جاهز!")
+
+func _process(delta: float) -> void:
+    time_passed += delta
+    position.x = 300 + sin(time_passed * 2.0) * 100
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventMouseButton and event.pressed:
+        print("نقرة في: ", event.position)`},
+        {t:'info', h:'ترتيب مهم: <code>_ready</code> للأبناء تُستدعى قبل <code>_ready</code> للأب، فعندما يصبح الأب جاهزاً تكون كل أبنائه جاهزة ويمكنه استخدامها.'},
+        {t:'tip', h:'القاعدة البسيطة: حركة فيها تصادم في <code>_physics_process</code>، وكل شيء آخر في <code>_process</code>.'}
+      ],
+      quiz: [
+        {q:'أين نضع كود حركة الشخصية التي تصطدم بالجدران؟', o:['_ready','_process','_physics_process'], a:2, e:'_physics_process تعمل بمعدل ثابت مع محرك الفيزياء.'},
+        {q:'أيهما يُستدعى أولاً: _ready للأب أم للابن؟', o:['الأب أولاً','الابن أولاً','في نفس اللحظة'], a:1, e:'الأبناء يجهزون أولاً ثم الأب.'},
+        {type:'fill', q:'أكمل لاكتشاف نوع الحدث:', code:'if event ____ InputEventMouseButton:', o:['is','==','as'], a:0, e:'is تفحص نوع الكائن.'}
+      ]
+    }
+    ],
+    project: {
+      title: 'مشروع الوحدة: عدّاد النقاط',
+      steps: [
+        'أنشئ مشهداً جذره Control، وأضف له Label وButton.',
+        'اكتب نص الزر: "اضغطني".',
+        'اربط سكربتاً بالجذر وانسخ الكود التالي.',
+        'شغّل المشهد واضغط الزر، وراقب النقاط تزيد.',
+        'تحدٍّ: عند الوصول إلى 10 اكتب "فزت!" في الـ Label.'
+      ],
+      code:
+`extends Control
+
+var score := 0
+
+@onready var label: Label = $Label
+
+func _ready() -> void:
+    $Button.pressed.connect(_on_button_pressed)
+
+func _on_button_pressed() -> void:
+    score += 1
+    label.text = "النقاط: %d" % score`
+    }
+  },
+
+  /* ================= الوحدة 3 ================= */
+  {
+    id: 'u3', icon: 'move', color: '#e7a24a',
+    title: 'الحركة والمدخلات',
+    desc: 'خريطة المدخلات، تحريك الشخصية، التصادم، الجاذبية والقفز، والكاميرا.',
+    lessons: [
+    {
+      id: 'u3l1', title: 'خريطة المدخلات Input Map', mins: 7,
+      blocks: [
+        {t:'p', h:'بدل أن تكتب في الكود "إذا ضُغط حرف W"، تعرّف <b>أفعالاً Actions</b> بأسماء مثل <code>jump</code> و<code>shoot</code>، ثم تربط بكل فعل أي عدد من المفاتيح وأزرار اليد. هكذا يعمل الكود نفسه مع الكيبورد واليد ولاحقاً اللمس.'},
+        {t:'steps', items:[
+          'افتح <b>Project ← Project Settings</b> ثم تبويب <b>Input Map</b>.',
+          'اكتب <code>jump</code> في خانة Add New Action واضغط Add.',
+          'اضغط <b>+</b> بجانب الفعل واضغط المسافة Space لربطها.',
+          'كرر لفعل <code>shoot</code> وارتبطه بالمفتاح J مثلاً.'
+        ]},
+        {t:'code', c:
+`func _process(_delta: float) -> void:
+    if Input.is_action_just_pressed("jump"):
+        print("قفز!")              # مرة واحدة عند الضغط
+    if Input.is_action_pressed("shoot"):
+        print("إطلاق مستمر")       # طالما الزر مضغوط
+    if Input.is_action_just_released("shoot"):
+        print("توقف الإطلاق")`},
+        {t:'h', h:'المحاور والاتجاهات'},
+        {t:'code', c:
+`# قيمة بين -1 و 1 للحركة يميناً ويساراً
+var x := Input.get_axis("ui_left", "ui_right")
+
+# اتجاه كامل Vector2 من أربعة أفعال
+var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")`},
+        {t:'info', h:'الأفعال <code>ui_left</code> و<code>ui_right</code> و<code>ui_up</code> و<code>ui_down</code> و<code>ui_accept</code> موجودة جاهزة في كل مشروع ومربوطة بالأسهم.'},
+        {t:'tip', h:'وضعنا شرطة سفلية قبل <code>_delta</code> لنخبر Godot أننا لن نستخدم المتغير، فلا يظهر تحذير.'}
+      ],
+      quiz: [
+        {q:'ما الفرق بين is_action_pressed وis_action_just_pressed؟', o:['لا فرق','الأولى مستمرة طالما الزر مضغوط، والثانية مرة واحدة لحظة الضغط','الثانية للهاتف فقط'], a:1, e:'just_pressed مناسبة للقفز، وpressed مناسبة للمشي والإطلاق المستمر.'},
+        {q:'ماذا ترجع Input.get_vector؟', o:['رقماً واحداً','Vector2 يمثل الاتجاه','نصاً'], a:1, e:'get_vector تجمع أربعة أفعال في متجه اتجاه.'},
+        {type:'fill', q:'أكمل ليقفز اللاعب مرة واحدة عند الضغط:', code:'if Input.____("jump"):\n    velocity.y = -400', o:['is_action_just_pressed','is_action_pressed','get_axis'], a:0, e:'لو استخدمت is_action_pressed لاستمر القفز مع إبقاء الزر مضغوطاً.'}
+      ]
+    },
+    {
+      id: 'u3l2', title: 'تحريك الشخصية', mins: 10,
+      blocks: [
+        {t:'p', h:'للشخصية التي تتحكم بها بالكود نستخدم <code>CharacterBody2D</code>. ابنِ هذا المشهد واحفظه باسم <code>player.tscn</code>:'},
+        {t:'tree', nodes:[
+          ['Player','CharacterBody2D',0],
+          ['Sprite2D','Sprite2D',1],
+          ['CollisionShape2D','CollisionShape2D',1]
+        ]},
+        {t:'p', h:'في CollisionShape2D اختر من Inspector خاصية <b>Shape</b> شكلاً جديداً <code>RectangleShape2D</code> أو <code>CapsuleShape2D</code> وكبّره على حجم الصورة. ثم اربط هذا السكربت بـ Player:'},
+        {t:'code', cap:'player.gd (منظور علوي)', c:
+`extends CharacterBody2D
+
+@export var speed := 300.0
+
+func _physics_process(_delta: float) -> void:
+    var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+    velocity = direction * speed
+    move_and_slide()`},
+        {t:'list', items:[
+          '<code>velocity</code> خاصية جاهزة في CharacterBody2D: السرعة بالبكسل في الثانية.',
+          '<code>move_and_slide()</code> تحرك الجسم حسب velocity وتتعامل مع التصادم والانزلاق على الجدران، وتحسب delta بنفسها، <b>فلا تضرب velocity في delta</b>.',
+          '<code>@export</code> تجعل المتغير يظهر في Inspector، فتغيّر السرعة بدون فتح الكود.'
+        ]},
+        {t:'info', h:'في Godot محور <b>y يزيد للأسفل</b>. لذلك الحركة للأعلى تعني y سالبة.'},
+        {t:'tip', h:'get_vector تعطي متجهاً طوله لا يزيد عن 1، فلا تصبح الحركة القُطرية أسرع من المستقيمة.'}
+      ],
+      quiz: [
+        {q:'هل نضرب velocity في delta قبل move_and_slide؟', o:['نعم دائماً','لا، move_and_slide تحسب الزمن بنفسها'], a:1, e:'move_and_slide تستخدم delta الفيزياء داخلياً.'},
+        {q:'ماذا تفعل @export؟', o:['تصدّر اللعبة','تُظهر المتغير في Inspector لتعديله','تجعل المتغير ثابتاً'], a:1, e:'@export للتعديل السريع من المحرر.'},
+        {q:'لتتحرك الشخصية للأعلى، ما إشارة y؟', o:['موجبة','سالبة'], a:1, e:'محور y في Godot يزيد للأسفل.'}
+      ]
+    },
+    {
+      id: 'u3l3', title: 'التصادم والأجسام الفيزيائية', mins: 9,
+      blocks: [
+        {t:'h', h:'أربعة أنواع أجسام'},
+        {t:'list', items:[
+          '<code>StaticBody2D</code>: لا يتحرك، مثل الأرض والجدران.',
+          '<code>CharacterBody2D</code>: تتحكم بحركته بالكود، مثل اللاعب والأعداء.',
+          '<code>RigidBody2D</code>: يحركه محرك الفيزياء (جاذبية، دفع، ارتداد)، مثل صندوق يسقط أو كرة.',
+          '<code>Area2D</code>: لا يصطدم، بل يكتشف من دخل وخرج منه، مثل العملات ومناطق الخطر.'
+        ]},
+        {t:'p', h:'كل جسم يحتاج ابناً واحداً على الأقل من نوع <code>CollisionShape2D</code> يحدد شكله.'},
+        {t:'h', h:'الطبقات Layers والأقنعة Masks'},
+        {t:'list', items:[
+          '<b>Layer</b>: في أي طبقة أنا موجود.',
+          '<b>Mask</b>: أي طبقات أصطدم بها وأراها.'
+        ]},
+        {t:'p', h:'مثال: اللاعب في طبقة 1، الأعداء في طبقة 2، الجدران في طبقة 3. إذا أردت الأعداء يمرون عبر بعضهم ويصطدمون بالجدران فقط، اجعل Mask العدو = 3 فقط.'},
+        {t:'h', h:'بمن اصطدمت؟'},
+        {t:'code', c:
+`func _physics_process(_delta: float) -> void:
+    velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * 300
+    move_and_slide()
+    for i in get_slide_collision_count():
+        var collision := get_slide_collision(i)
+        print("اصطدمت بـ ", collision.get_collider().name)`},
+        {t:'tip', h:'سمِّ الطبقات من Project Settings ← Layer Names ← 2D Physics، فتظهر بأسمائها بدل الأرقام.'}
+      ],
+      quiz: [
+        {q:'أي جسم يناسب عملة يجمعها اللاعب؟', o:['StaticBody2D','RigidBody2D','Area2D'], a:2, e:'Area2D يكتشف الدخول بدون أن يوقف اللاعب.'},
+        {q:'ما معنى Mask؟', o:['الطبقة التي أنا فيها','الطبقات التي أصطدم بها','لون الجسم'], a:1, e:'Layer هو موقعي، وMask هو ما أراه وأصطدم به.'},
+        {q:'ماذا يحتاج أي جسم فيزيائي ليصطدم؟', o:['CollisionShape2D','Camera2D','Label'], a:0, e:'بدون شكل تصادم لا يعرف المحرك حجم الجسم.'}
+      ]
+    },
+    {
+      id: 'u3l4', title: 'الجاذبية والقفز', mins: 10,
+      blocks: [
+        {t:'p', h:'لنحوّل الشخصية إلى لعبة منصات Platformer. أضف إلى المشهد أرضية: <code>StaticBody2D</code> ومعها <code>CollisionShape2D</code> مستطيل عريض.'},
+        {t:'code', cap:'player.gd (منصات)', c:
+`extends CharacterBody2D
+
+@export var speed := 250.0
+@export var jump_velocity := -450.0
+
+func _physics_process(delta: float) -> void:
+    # الجاذبية
+    if not is_on_floor():
+        velocity += get_gravity() * delta
+
+    # القفز
+    if Input.is_action_just_pressed("jump") and is_on_floor():
+        velocity.y = jump_velocity
+
+    # المشي يميناً ويساراً
+    var direction := Input.get_axis("ui_left", "ui_right")
+    if direction:
+        velocity.x = direction * speed
+    else:
+        velocity.x = move_toward(velocity.x, 0, speed)
+
+    move_and_slide()`},
+        {t:'list', items:[
+          '<code>is_on_floor()</code> صحيحة إذا كانت الشخصية واقفة على أرض بعد آخر move_and_slide.',
+          '<code>get_gravity()</code> ترجع الجاذبية من إعدادات المشروع (متوفرة من Godot 4.3). هنا نضربها في delta لأننا نغيّر السرعة نفسها.',
+          'القفز سالب لأن الأعلى هو y السالبة.',
+          '<code>move_toward</code> تبطئ الشخصية بنعومة حتى تقف.'
+        ]},
+        {t:'info', h:'في نسخ أقدم من 4.3 استخدم: <code>ProjectSettings.get_setting("physics/2d/default_gravity")</code> بدل get_gravity، واضربها في <code>Vector2.DOWN</code>.'},
+        {t:'tip', h:'جرّب قيم jump_velocity وspeed من Inspector أثناء تشغيل اللعبة حتى تحس أن القفز "مريح". هذا ما يسميه المطوّرون Game Feel.'}
+      ],
+      quiz: [
+        {q:'لماذا jump_velocity سالبة؟', o:['خطأ مطبعي','لأن الأعلى في Godot هو y السالبة','لتقليل السرعة'], a:1, e:'محور y يزيد للأسفل.'},
+        {q:'ماذا تفعل is_on_floor()؟', o:['تضع الشخصية على الأرض','تفحص هل الشخصية واقفة على أرض','تزيل الجاذبية'], a:1, e:'تُستخدم لمنع القفز في الهواء.'},
+        {type:'fill', q:'أكمل لتطبيق الجاذبية:', code:'if not is_on_floor():\n    velocity += ____ * delta', o:['get_gravity()','speed','position'], a:0, e:'get_gravity ترجع متجه الجاذبية.'}
+      ]
+    },
+    {
+      id: 'u3l5', title: 'الكاميرا Camera2D', mins: 8,
+      blocks: [
+        {t:'p', h:'أضف <code>Camera2D</code> ابناً للاعب، وستتبعه تلقائياً لأنها تتحرك مع أبيها.'},
+        {t:'list', items:[
+          '<b>Zoom</b>: القيمة أكبر من 1 تقرّب، مثل <code>Vector2(2, 2)</code>.',
+          '<b>Position Smoothing</b>: فعّلها لتتبع الكاميرا بنعومة بدل الالتصاق.',
+          '<b>Limit</b>: حدود يمين ويسار وأعلى وأسفل حتى لا تُظهر ما خارج المرحلة.',
+          'كاميرا واحدة فقط تكون فعّالة في نفس الوقت، وتقدر تبدّل بينها بـ <code>make_current()</code>.'
+        ]},
+        {t:'h', h:'اهتزاز الشاشة'},
+        {t:'p', h:'لمسة صغيرة تعطي اللعبة إحساساً قوياً عند الانفجار أو الضرر:'},
+        {t:'code', cap:'camera.gd', c:
+`extends Camera2D
+
+var shake_strength := 0.0
+
+func shake(amount: float) -> void:
+    shake_strength = amount
+
+func _process(delta: float) -> void:
+    if shake_strength > 0:
+        offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_strength
+        shake_strength = move_toward(shake_strength, 0, 30 * delta)
+    else:
+        offset = Vector2.ZERO`},
+        {t:'p', h:'من أي سكربت آخر تستدعي: <code>$Camera2D.shake(8)</code>.'}
+      ],
+      quiz: [
+        {q:'كيف تجعل الكاميرا تتبع اللاعب ببساطة؟', o:['تكتب كوداً معقداً','تجعلها ابناً لعقدة اللاعب','تضعها في مشهد منفصل'], a:1, e:'الابن يتحرك مع أبيه.'},
+        {q:'قيمة zoom تساوي Vector2(2, 2) تعني؟', o:['تبعيد','تقريب'], a:1, e:'في Godot 4 القيمة الأكبر تعني تقريباً.'},
+        {q:'أي خاصية تجعل التتبع ناعماً؟', o:['Position Smoothing','Limit','Offset'], a:0, e:'Position Smoothing يجعل الكاميرا تلحق باللاعب بنعومة.'}
+      ]
+    }
+    ],
+    project: {
+      title: 'مشروع الوحدة: مرحلة منصات صغيرة',
+      steps: [
+        'أضف فعل jump في Input Map ومرره للمسافة.',
+        'ابنِ player.tscn بسكربت المنصات من درس الجاذبية.',
+        'في مشهد level.tscn أضف أرضية وثلاث منصات من StaticBody2D.',
+        'ضع اللاعب في المرحلة وأضف له Camera2D مع Position Smoothing.',
+        'تحدٍّ: اجعل القفز أعلى إذا أبقيت الزر مضغوطاً، وأقصر إذا تركته بسرعة.'
+      ]
+    }
+  },
+
+  /* ================= الوحدات القادمة ================= */
+  { id:'u4', icon:'signal', color:'#b48be0', soon:true,
+    title:'التواصل بين العُقد',
+    desc:'الإشارات المدمجة والمخصصة، Area2D، المجموعات، و@onready والمسارات $ و%.',
+    lessons:[
+      {id:'u4l1', title:'الإشارات Signals'},
+      {id:'u4l2', title:'إشارات من صنعك: signal و emit'},
+      {id:'u4l3', title:'Area2D وجمع العملات'},
+      {id:'u4l4', title:'المجموعات Groups'},
+      {id:'u4l5', title:'@onready والوصول للعُقد بـ $ و %'}
+    ], project:{title:'مشروع: اجمع كل العملات', steps:[]}
+  },
+  { id:'u5', icon:'grid', color:'#e06b8b', soon:true,
+    title:'بناء العالم',
+    desc:'TileMapLayer، إنشاء الكائنات أثناء اللعب، المؤقتات، الرسوم المتحركة، وTween.',
+    lessons:[
+      {id:'u5l1', title:'TileMapLayer وTileSet'},
+      {id:'u5l2', title:'preload و instantiate و queue_free'},
+      {id:'u5l3', title:'Timer وتوليد الأعداء'},
+      {id:'u5l4', title:'AnimatedSprite2D وAnimationPlayer'},
+      {id:'u5l5', title:'الحركة الناعمة بـ Tween'}
+    ], project:{title:'مشروع: لعبة تفادي', steps:[]}
+  },
+  { id:'u6', icon:'layout', color:'#4fc1c9', soon:true,
+    title:'الواجهات والصوت',
+    desc:'Control والحاويات، HUD، القوائم وتبديل المشاهد، الصوت، وAutoload.',
+    lessons:[
+      {id:'u6l1', title:'Control والحاويات Containers'},
+      {id:'u6l2', title:'شاشة المعلومات HUD بـ CanvasLayer'},
+      {id:'u6l3', title:'القوائم وتبديل المشاهد'},
+      {id:'u6l4', title:'الصوت والموسيقى'},
+      {id:'u6l5', title:'Autoload: بيانات عامة لكل اللعبة'}
+    ], project:{title:'مشروع: قائمة رئيسية وHUD', steps:[]}
+  },
+  { id:'u7', icon:'phone', color:'#8fbf4f', soon:true,
+    title:'الحفظ والهاتف والنشر',
+    desc:'حفظ البيانات، Resources مخصصة، التحكم باللمس، والتصدير لأندرويد.',
+    lessons:[
+      {id:'u7l1', title:'الحفظ والتحميل بـ FileAccess وJSON'},
+      {id:'u7l2', title:'Resources من صنعك'},
+      {id:'u7l3', title:'التحكم باللمس'},
+      {id:'u7l4', title:'التصدير لأندرويد خطوة بخطوة'},
+      {id:'u7l5', title:'تحسين الأداء على الهاتف'}
+    ], project:{title:'مشروع: لعبتك على هاتفك', steps:[]}
+  },
+  { id:'u8', icon:'flag', color:'#f0c24b', soon:true, final:true,
+    title:'مشروع التخرج: لعبة استراتيجية مصغّرة',
+    desc:'تحديد الوحدات بالسحب، التنقل الذكي بـ NavigationAgent2D، الموارد، عدو بسيط، والتصدير.',
+    lessons:[
+      {id:'u8l1', title:'تخطيط اللعبة وهيكل المشاهد'},
+      {id:'u8l2', title:'تحديد الوحدات بالسحب'},
+      {id:'u8l3', title:'التنقل بـ NavigationRegion2D وNavigationAgent2D'},
+      {id:'u8l4', title:'الموارد والاقتصاد'},
+      {id:'u8l5', title:'العدو والقتال البسيط'},
+      {id:'u8l6', title:'اللمسات الأخيرة والتصدير'}
+    ], project:{title:'مشروع التخرج', steps:[]}
+  }
+  ]
+};
+
+/* مرجع سريع */
+const CHEATS = [
+  {title:'هيكل السكربت', c:
+`extends CharacterBody2D
+class_name Player
+
+signal died
+
+@export var speed := 300.0
+@onready var sprite: Sprite2D = $Sprite2D
+
+var health := 100
+
+func _ready() -> void:
+    pass
+
+func _physics_process(delta: float) -> void:
+    pass`},
+  {title:'المدخلات', c:
+`Input.is_action_pressed("jump")
+Input.is_action_just_pressed("jump")
+Input.get_axis("ui_left", "ui_right")
+Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")`},
+  {title:'العُقد والمشاهد', c:
+`var enemy_scene := preload("res://enemy.tscn")
+var enemy := enemy_scene.instantiate()
+add_child(enemy)
+enemy.queue_free()          # حذف آمن
+get_tree().change_scene_to_file("res://menu.tscn")`},
+  {title:'الإشارات', c:
+`signal health_changed(value: int)
+health_changed.emit(health)
+$Button.pressed.connect(_on_button_pressed)`},
+  {title:'الوقت والحركة الناعمة', c:
+`await get_tree().create_timer(1.0).timeout
+var tween := create_tween()
+tween.tween_property(self, "modulate:a", 0.0, 0.5)`}
+];
+
+const NODES_REF = [
+  ['Node2D','أساس كل ما في عالم 2D'],
+  ['Sprite2D','يعرض صورة'],
+  ['AnimatedSprite2D','يعرض رسوماً متحركة إطاراً بإطار'],
+  ['CharacterBody2D','شخصية تتحكم بها بالكود'],
+  ['RigidBody2D','جسم يحركه محرك الفيزياء'],
+  ['StaticBody2D','جسم ثابت كالأرض والجدران'],
+  ['Area2D','يكتشف الدخول والخروج'],
+  ['CollisionShape2D','شكل التصادم'],
+  ['Camera2D','الكاميرا'],
+  ['TileMapLayer','رسم المراحل بالبلاط'],
+  ['Timer','مؤقت يرسل timeout'],
+  ['AudioStreamPlayer','يشغّل صوتاً'],
+  ['Label','نص في الواجهة'],
+  ['Button','زر'],
+  ['CanvasLayer','طبقة واجهة فوق اللعبة'],
+  ['NavigationAgent2D','يجد الطريق ويتجنب العوائق']
+];
+
+</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
+
+/* ---------- الحالة ---------- */
+const KEY = 'godotnile.v1';
+const S = Object.assign({done:{}, quiz:{}, proj:{}, xp:0, streak:0, lastDay:'', theme:'dark', fs:1, last:null}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+/* كل الدروس المكتوبة بالترتيب */
+const ALL = [];
+COURSE.units.forEach((u, ui) => u.lessons.forEach((l, li) => ALL.push({u, ui, l, li})));
+const READY = ALL.filter(x => !x.u.soon);
+const isUnlocked = id => {
+  const i = READY.findIndex(x => x.l.id === id);
+  return i === 0 || (i > 0 && S.done[READY[i - 1].l.id]);
+};
+const nextLesson = () => READY.find(x => !S.done[x.l.id]);
+const level = xp => Math.floor(xp / 100) + 1;
+
+function applyPrefs(){
+  document.documentElement.classList.toggle('light', S.theme === 'light');
+  document.documentElement.style.setProperty('--fs', S.fs);
+  $('meta[name=theme-color]').content = S.theme === 'light' ? '#f3f6fb' : '#0b1522';
+}
+
+/* ---------- تلوين GDScript ---------- */
+const KW = new Set('if elif else for while match break continue pass return class class_name extends is in as self signal func static const enum var breakpoint preload await yield assert void and or not super true false null PI TAU INF NAN'.split(' '));
+const BUILTIN_FN = new Set('print str int float bool len range min max clamp abs sign lerp randf randi randf_range randi_range move_toward sin cos sqrt pow round floor ceil push_error push_warning load is_instance_valid typeof'.split(' '));
+function hl(code, lang){
+  const out = [];
+  const re = lang === 'sh'
+    ? /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\n)|([^#"'\n]+)/g
+    : /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(@\w+)|(\$\w+|%\w+(?=[.\s)]))|(\b\d+(?:\.\d+)?\b)|(____)|([A-Za-z_]\w*)|(\n)|([^\w\s])|(\s+)/g;
+  let m;
+  while ((m = re.exec(code))){
+    if (lang === 'sh'){
+      if (m[1]) out.push(`<span class="tk-com">${esc(m[1])}</span>`);
+      else if (m[2]) out.push(`<span class="tk-str">${esc(m[2])}</span>`);
+      else out.push(esc(m[0]));
+      continue;
+    }
+    if (m[1]) out.push(`<span class="tk-com">${esc(m[1])}</span>`);
+    else if (m[2]) out.push(`<span class="tk-str">${esc(m[2]).replace('____', '<span class="tk-blank">____</span>')}</span>`);
+    else if (m[3]) out.push(`<span class="tk-ann">${m[3]}</span>`);
+    else if (m[4]) out.push(`<span class="tk-node">${esc(m[4])}</span>`);
+    else if (m[5]) out.push(`<span class="tk-num">${m[5]}</span>`);
+    else if (m[6]) out.push(`<span class="tk-blank">____</span>`);
+    else if (m[7]){
+      const w = m[7], after = code.slice(re.lastIndex).match(/^\s*\(/);
+      if (KW.has(w)) out.push(`<span class="tk-kw">${w}</span>`);
+      else if (/^[A-Z][A-Za-z0-9]*[a-z0-9]/.test(w) || /^(int|float|bool|void)$/.test(w)) out.push(`<span class="tk-type">${w}</span>`);
+      else if (after || BUILTIN_FN.has(w)) out.push(`<span class="tk-fn">${w}</span>`);
+      else out.push(w);
+    }
+    else if (m[9]) out.push(`<span class="tk-sym">${esc(m[9])}</span>`);
+    else out.push(esc(m[0]));
+  }
+  return out.join('').split('\n').map((l, i) => `<span class="ln" data-n="${i + 1}">${l || ' '}</span>`).join('');
+}
+let codeStore = [];
+function codeBox(c, cap, lang){
+  const src = toTabs(c);
+  const id = codeStore.push(src) - 1;
+  return `<div class="codebox"><div class="codehead"><span class="dots"><i></i><i></i><i></i></span>
+    <span class="cap">${esc(cap || (lang === 'sh' ? 'terminal' : 'GDScript'))}</span>
+    <button class="copy" data-copy="${id}">${icon('copy')}نسخ</button></div><pre>${hl(src, lang)}</pre></div>`;
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('تم النسخ');
+}
+
+/* ---------- التنقل ---------- */
+const stack = [];
+let cur = {name:'home'};
+function show(name, arg, push = true){
+  if (push && cur) stack.push(cur);
+  cur = {name, arg};
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  document.body.classList.toggle('reading', name === 'lesson');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  ({home:renderHome, unit:renderUnit, lesson:renderLesson, ref:renderRef, set:renderSet})[name](arg);
+  window.scrollTo(0, 0);
+}
+function back(){
+  if ($('#ov').classList.contains('on')){ closeSheet(); return true; }
+  if (!stack.length) return false;
+  const p = stack.pop(); show(p.name, p.arg, false); return true;
+}
+function tab(name){ stack.length = 0; show(name, null, false); }
+const topbar = (title, withBack = true, extra = '') =>
+  `<div class="topbar">${withBack ? `<button class="iconbtn" data-act="back" aria-label="رجوع">${icon('back')}</button>` : ''}<h1>${title}</h1>${extra}</div>`;
+
+/* ---------- الرئيسية ---------- */
+function renderHome(){
+  const doneCount = READY.filter(x => S.done[x.l.id]).length;
+  const nx = nextLesson();
+  const lv = level(S.xp), inLv = S.xp % 100;
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'صباح الخير' : 'مساء الخير';
+  let h = `<div class="hero">
+    <div class="hi">${greet} 👋</div>
+    <h2>${doneCount ? 'واصل رحلتك في Godot' : 'ابدأ رحلتك لصناعة الألعاب'}</h2>
+    <div class="stats">
+      <div class="stat"><b>${lv}</b><span>المستوى</span></div>
+      <div class="stat"><b>${S.xp}</b><span>نقاط XP</span></div>
+      <div class="stat"><b>${S.streak}</b><span>أيام متتالية</span></div>
+    </div>
+    <div class="xpbar"><i style="width:${inLv}%"></i></div>
+    <div class="xpmeta"><span>${doneCount} من ${ALL.length} درساً</span><span>${100 - inLv} XP للمستوى ${lv + 1}</span></div>
+    ${nx ? `<button class="cta" data-lesson="${nx.l.id}">${icon('play')}${doneCount ? 'تابع' : 'ابدأ'}: ${esc(nx.l.title)}</button>`
+         : `<button class="cta" data-unit="u4">${icon('star')}أكملت كل المتاح! الوحدات القادمة قريباً</button>`}
+  </div>
+  <div class="sec-title"><h3>مسار التعلّم</h3><span>${COURSE.version}</span></div>`;
+  COURSE.units.forEach((u, i) => {
+    const total = u.lessons.length, d = u.lessons.filter(l => S.done[l.id]).length;
+    h += `<button class="unit ${u.soon ? 'soon' : ''} ${u.final ? 'final' : ''}" data-unit="${u.id}">
+      ${u.soon ? `<span class="tag">قريباً</span>` : (d === total ? `<span class="tag" style="color:var(--good)">مكتملة</span>` : '')}
+      <span class="badge" style="background:linear-gradient(145deg,${u.color},${u.color}aa)">${icon(u.icon)}</span>
+      <span class="meta"><span class="num">${u.final ? 'المشروع النهائي' : 'الوحدة ' + (i + 1)} · ${total} دروس</span>
+        <h4>${esc(u.title)}</h4><p>${esc(u.desc)}</p>
+        ${u.soon ? '' : `<div class="prog"><i style="width:${d / total * 100}%;background:${u.color}"></i></div>`}
+      </span></button>`;
+  });
+  h += `<div class="foot">جودو نايل · محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
+  $('#s-home').innerHTML = h;
+}
+
+/* ---------- الوحدة ---------- */
+function renderUnit(id){
+  const ui = COURSE.units.findIndex(u => u.id === id), u = COURSE.units[ui];
+  let h = topbar(u.final ? 'مشروع التخرج' : 'الوحدة ' + (ui + 1));
+  h += `<div class="unithead" style="background:linear-gradient(145deg,${u.color},#13243a)">
+      ${icon(u.icon)}<h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div>`;
+  if (u.soon) h += `<div class="card" style="display:flex;gap:10px;align-items:center">${icon('clock')}<div>هذه الوحدة قيد الإعداد، وستصلك في تحديث قريب. هذا ما ستتعلمه فيها:</div></div>`;
+  const nx = nextLesson();
+  u.lessons.forEach((l, li) => {
+    const done = S.done[l.id], open = !u.soon && isUnlocked(l.id), isNext = nx && nx.l.id === l.id;
+    const cls = done ? 'done' : isNext ? 'next' : open ? '' : 'locked';
+    h += `<button class="lesson ${cls}" ${open ? `data-lesson="${l.id}"` : 'data-locked="1"'}>
+      <span class="dot">${done ? icon('check') : open ? li + 1 : icon('lock')}</span>
+      <span class="lt"><b>${esc(l.title)}</b><span>${u.soon ? 'قريباً' : `${l.mins} دقائق · ${l.quiz.length} أسئلة${S.quiz[l.id] != null ? ` · نتيجتك ${S.quiz[l.id]}/${l.quiz.length}` : ''}`}</span></span>
+    </button>`;
+  });
+  if (u.project && u.project.steps.length){
+    const ps = S.proj[u.id] || [];
+    h += `<div class="project"><h4>${icon('tool')}${esc(u.project.title)}</h4>`;
+    u.project.steps.forEach((s, i) => {
+      h += `<button class="check ${ps[i] ? 'on' : ''}" data-proj="${u.id}" data-i="${i}"><span class="box">${ps[i] ? icon('check') : ''}</span><span>${esc(s)}</span></button>`;
+    });
+    if (u.project.code) h += codeBox(u.project.code, 'project.gd');
+    h += `</div>`;
+  } else if (u.project) {
+    h += `<div class="project"><h4>${icon('tool')}${esc(u.project.title)}</h4><div style="color:var(--muted)">تفاصيل المشروع تصل مع الوحدة.</div></div>`;
+  }
+  $('#s-unit').innerHTML = h;
+}
+
+/* ---------- الدرس ---------- */
+let Q = null;
+function renderLesson(id){
+  codeStore = [];
+  const x = ALL.find(a => a.l.id === id), {u, ui, l, li} = x;
+  S.last = id; save();
+  let h = topbar(esc(u.title)) + `<div class="readbar"><i id="rb"></i></div><article class="reader">
+    <div class="kicker">الوحدة ${ui + 1} · الدرس ${li + 1}</div>
+    <h2>${esc(l.title)}</h2>
+    <div class="rmeta"><span>${icon('clock')} ${l.mins} دقائق</span><span>${icon('star')} ${20 + l.quiz.length * 5} XP</span></div>`;
+  for (const b of l.blocks){
+    switch (b.t){
+      case 'p': h += `<p>${b.h}</p>`; break;
+      case 'h': h += `<h3>${b.h}</h3>`; break;
+      case 'list': h += `<ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`; break;
+      case 'steps': h += `<ol class="steps">${b.items.map(i => `<li>${i}</li>`).join('')}</ol>`; break;
+      case 'code': h += codeBox(b.c, b.cap, b.lang); break;
+      case 'tip': h += `<div class="callout tip">${icon('bulb')}<div>${b.h}</div></div>`; break;
+      case 'warn': h += `<div class="callout warn">${icon('alert')}<div>${b.h}</div></div>`; break;
+      case 'info': h += `<div class="callout info">${icon('info')}<div>${b.h}</div></div>`; break;
+      case 'tree': h += `<div class="tree">${b.nodes.map(([n, t, lv]) => `<div class="row lv${lv}"><i></i><span>${esc(n)}</span>${t !== n ? `<span class="ty">${esc(t)}</span>` : ''}</div>`).join('')}</div>`; break;
+    }
+  }
+  h += `<div class="quiz" id="quiz"></div></article>`;
+  $('#s-lesson').innerHTML = h;
+  Q = {x, i:0, score:0, answered:false, marks:[]};
+  renderQ();
+}
+function renderQ(){
+  const {x, i} = Q, l = x.l, q = l.quiz[i];
+  const dots = l.quiz.map((_, k) => `<i class="${Q.marks[k] === true ? 'ok' : Q.marks[k] === false ? 'no' : k === i ? 'cur' : ''}"></i>`).join('');
+  let h = `<div class="qh"><span>${icon('star')} اختبر فهمك</span><span class="qdots">${dots}</span></div>
+    <div class="q">${esc(q.q)}</div>`;
+  if (q.type === 'fill') h += codeBox(q.code, 'أكمل الفراغ');
+  q.o.forEach((o, k) => h += `<button class="opt ${q.type === 'fill' ? 'code-opt' : ''}" data-opt="${k}"><span class="k">${'أبجد'[k]}</span><span>${esc(o)}</span></button>`);
+  h += `<div id="qfb"></div>`;
+  $('#quiz').innerHTML = h;
+}
+function answer(k){
+  if (Q.answered) return;
+  Q.answered = true;
+  const q = Q.x.l.quiz[Q.i], ok = k === q.a;
+  if (ok) Q.score++;
+  Q.marks[Q.i] = ok;
+  document.querySelectorAll('.opt').forEach(b => {
+    const n = +b.dataset.opt; b.disabled = true;
+    if (n === q.a) b.classList.add('ok'); else if (n === k) b.classList.add('no');
+  });
+  const last = Q.i === Q.x.l.quiz.length - 1;
+  $('#qfb').innerHTML = `<div class="explain ${ok ? 'ok' : 'no'}">${ok ? 'إجابة صحيحة! ' : 'ليست هذه. '}${esc(q.e)}</div>
+    <button class="btn" data-act="${last ? 'finish' : 'nextq'}">${last ? 'أنهِ الدرس' : 'السؤال التالي'}</button>`;
+  if (navigator.vibrate) navigator.vibrate(ok ? 15 : [30, 40, 30]);
+}
+function finish(){
+  const {x, score} = Q, l = x.l, total = l.quiz.length, first = !S.done[l.id];
+  let gained = 0;
+  if (first){
+    gained = 20 + score * 5;
+    S.done[l.id] = Date.now();
+    bumpStreak();
+  } else if (score > (S.quiz[l.id] || 0)) {
+    gained = (score - (S.quiz[l.id] || 0)) * 5;
+  }
+  S.quiz[l.id] = Math.max(score, S.quiz[l.id] || 0);
+  S.xp += gained; save();
+  const nx = nextLesson();
+  const unitDone = x.u.lessons.every(a => S.done[a.id]);
+  openSheet(`<div class="big">${score === total ? '🏆' : score ? '🎯' : '📘'}</div>
+    <h3>${score === total ? 'ممتاز! علامة كاملة' : 'أحسنت، أكملت الدرس'}</h3>
+    <p>أجبت ${score} من ${total} إجابات صحيحة${unitDone && first ? ' · وأكملت الوحدة كلها!' : ''}</p>
+    ${gained ? `<span class="pill">${icon('star')} +${gained} XP</span>` : ''}<span class="pill">${icon('fire')} ${S.streak} يوم</span>
+    ${score < total ? `<button class="btn ghost" data-act="retry">أعد الاختبار</button>` : ''}
+    ${nx ? `<button class="btn" data-act="gonext" data-id="${nx.l.id}">الدرس التالي</button>` : ''}
+    <button class="btn ghost" data-act="tounit" data-id="${x.u.id}">العودة للوحدة</button>`);
+}
+function bumpStreak(){
+  const d = new Date(), today = d.toISOString().slice(0, 10);
+  d.setDate(d.getDate() - 1);
+  const y = d.toISOString().slice(0, 10);
+  if (S.lastDay === today) return;
+  S.streak = S.lastDay === y ? S.streak + 1 : 1;
+  S.lastDay = today;
+}
+function openSheet(h){ $('#sheet').innerHTML = h; $('#ov').classList.add('on'); }
+function closeSheet(){ $('#ov').classList.remove('on'); }
+let tt;
+function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
+
+/* ---------- المرجع ---------- */
+function renderRef(){
+  codeStore = [];
+  let h = topbar('المرجع السريع', false) + `<div class="wrap" style="padding-bottom:0;color:var(--muted)">أهم ما تحتاجه يومياً في مكان واحد.</div>`;
+  CHEATS.forEach(c => h += `<div class="card"><h4>${esc(c.title)}</h4>${codeBox(c.c, c.title)}</div>`);
+  h += `<div class="card"><h4>عُقد ستستخدمها كثيراً</h4>${NODES_REF.map(([n, d]) => `<div class="noderef"><code>${n}</code><span>${esc(d)}</span></div>`).join('')}</div>`;
+  $('#s-ref').innerHTML = h;
+}
+
+/* ---------- الإعدادات ---------- */
+function renderSet(){
+  const h = topbar('الإعدادات', false) + `
+  <div class="card">
+    <div class="setrow"><span>المظهر</span><div class="seg">
+      <button data-theme="dark" class="${S.theme === 'dark' ? 'on' : ''}">داكن</button>
+      <button data-theme="light" class="${S.theme === 'light' ? 'on' : ''}">فاتح</button></div></div>
+    <div class="setrow"><span>حجم الخط</span><input type="range" id="fs" min="0.9" max="1.3" step="0.05" value="${S.fs}"></div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span>الدروس المكتملة</span><b>${Object.keys(S.done).length}</b></div>
+    <div class="setrow"><span>نقاط XP</span><b>${S.xp}</b></div>
+    <div class="setrow"><button class="danger" data-act="reset">مسح التقدم والبدء من جديد</button></div>
+  </div>
+  <div class="card"><h4>عن التطبيق</h4><div style="color:var(--muted);font-size:.92em">جودو نايل يعلّمك صناعة الألعاب بمحرك Godot 4 بالعربي، من الصفر حتى مشروع تخرج حقيقي. تقدّمك محفوظ على جهازك. التطبيق محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</div></div>
+  <div class="foot">الإصدار 1.0.0</div>`;
+  $('#s-set').innerHTML = h;
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-copy]');
+  if (!t) { if (e.target.id === 'ov') closeSheet(); return; }
+  const d = t.dataset;
+  if (d.tab) return tab(d.tab);
+  if (d.copy != null) return copyText(codeStore[+d.copy]);
+  if (d.unit) return show('unit', d.unit);
+  if (d.lesson) return show('lesson', d.lesson);
+  if (d.locked) return toast('أكمل الدرس السابق أولاً');
+  if (d.opt != null) return answer(+d.opt);
+  if (d.theme){ S.theme = d.theme; save(); applyPrefs(); return renderSet(); }
+  if (d.proj){
+    const a = S.proj[d.proj] = S.proj[d.proj] || [];
+    a[+d.i] = !a[+d.i]; save();
+    t.classList.toggle('on', a[+d.i]); t.querySelector('.box').innerHTML = a[+d.i] ? icon('check') : '';
+    return;
+  }
+  switch (d.act){
+    case 'back': back(); break;
+    case 'nextq': Q.i++; Q.answered = false; renderQ(); $('#quiz').scrollIntoView({behavior:'smooth', block:'start'}); break;
+    case 'finish': finish(); break;
+    case 'retry': closeSheet(); Q.i = 0; Q.score = 0; Q.answered = false; Q.marks = []; renderQ(); $('#quiz').scrollIntoView({behavior:'smooth'}); break;
+    case 'gonext': closeSheet(); show('lesson', d.id, false); break;
+    case 'tounit': closeSheet(); stack.length = 0; stack.push({name:'home'}); show('unit', d.id, false); break;
+    case 'reset':
+      if (confirm('سيُمسح كل تقدمك ونقاطك. متأكد؟')){
+        Object.assign(S, {done:{}, quiz:{}, proj:{}, xp:0, streak:0, lastDay:'', last:null}); save(); toast('تم مسح التقدم'); renderSet();
+      }
+      break;
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'fs'){ S.fs = +e.target.value; save(); applyPrefs(); }
+});
+window.addEventListener('scroll', () => {
+  const rb = $('#rb'); if (!rb || cur.name !== 'lesson') return;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  rb.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 100) + '%';
+}, {passive:true});
+
+/* زر الرجوع في أندرويد */
+const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+if (App) App.addListener('backButton', () => { if (!back()) App.exitApp(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
+
+applyPrefs();
+show('home', null, false);
+})();
+</script>
+</body>
+</html>
