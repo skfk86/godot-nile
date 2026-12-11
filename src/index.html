@@ -3,251 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1522">
-<title>جودو نايل — تعلّم Godot بالعربي</title>
+<meta name="theme-color" content="#0e1a2b">
+<title>جودو نايل: تعلّم Godot بالعربي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
+/* ============ نظام التصميم: ليل النيل ============ */
 :root{
-  --bg:#0b1522; --bg2:#0f1d2e; --card:#13243a; --card2:#182c46; --line:#22395a;
-  --text:#e8f0fa; --muted:#93a8c3; --dim:#5f7896;
-  --accent:#4f9bdc; --accent2:#6cc3a0; --warn:#e7a24a; --bad:#e0645f; --good:#4fc28a;
-  --code-bg:#0a1220; --code-line:#1a2b44;
-  --tk-kw:#ff7085; --tk-type:#42ffc2; --tk-str:#ffeda1; --tk-num:#a1ffe0; --tk-com:#6b7f99;
-  --tk-ann:#ffb373; --tk-fn:#57b3ff; --tk-node:#63c259; --tk-sym:#abc9ff;
-  --radius:18px; --fs:1;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --night:#0e1a2b; --deep:#13233a; --raise:#1a2e4a; --line:#253f63; --line2:#2f4d76;
+  --ink:#eaf1fa; --muted:#9db0c8; --dim:#64809f;
+  --nile:#3d8fd6; --nile2:#68b0ee; --sand:#e8b04b; --reed:#5fbf8e; --clay:#e0645f;
+  --on-nile:#fff; --on-sand:#2a1c02;
+  --code-bg:#0a1424; --code-line:#1b2d48;
+  --tk-kw:#ff7a8e; --tk-type:#5cf0c0; --tk-str:#ffe9a6; --tk-num:#a6f5dc; --tk-com:#6e83a0;
+  --tk-ann:#ffb878; --tk-fn:#62b8ff; --tk-node:#7ed06f; --tk-sym:#b2cdf5;
+  --r-xl:28px; --r-l:20px; --r-m:14px; --r-s:10px;
+  --lift:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 28px -14px rgba(0,0,0,.6);
+  --fs:1; --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --nav-h:68px;
 }
 html.light{
-  --bg:#f3f6fb; --bg2:#e9eef6; --card:#ffffff; --card2:#f4f7fc; --line:#dbe3ef;
-  --text:#14233a; --muted:#52657f; --dim:#8a9bb3;
-  --code-bg:#1d2433; --code-line:#2a3448;
-  --shadow:0 8px 24px rgba(20,35,58,.08);
+  --night:#eef3f8; --deep:#ffffff; --raise:#f4f8fc; --line:#d9e3ee; --line2:#c6d4e4;
+  --ink:#12233a; --muted:#4e6582; --dim:#8699b1;
+  --nile:#2d7cc4; --nile2:#2d7cc4; --sand:#b9800f; --reed:#24935c; --clay:#cc4a45;
+  --lift:0 1px 2px rgba(18,35,58,.05), 0 12px 26px -16px rgba(18,35,58,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{
-  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  background:var(--bg);color:var(--text);
-  font-size:calc(16px * var(--fs));line-height:1.75;
-  overscroll-behavior:none;
-}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+html,body{margin:0;min-height:100%}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--night);color:var(--ink);
+  font-size:calc(16px * var(--fs));line-height:1.75;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--nile2);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
 code{font-family:'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
-  background:rgba(79,155,220,.14);color:var(--accent);padding:.05em .4em;border-radius:6px;font-size:.88em}
+  background:color-mix(in srgb,var(--nile) 15%,transparent);color:var(--nile2);padding:.05em .4em;border-radius:6px;font-size:.86em}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:17px;height:17px}
+.press{transition:transform .18s var(--ease)}
+.press:active{transform:scale(.97)}
 
-/* ---------- layout ---------- */
-#app{max-width:720px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + var(--safe-b))}
-.screen{display:none;animation:fade .25s ease}
+/* ============ الهيكل ============ */
+#app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 18px)}
+.screen{display:none}
 .screen.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.wrap{padding:16px}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
-  padding:calc(10px + var(--safe-t)) 14px 10px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar h1{font-size:1.05em;margin:0;flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
-.iconbtn:active{transform:scale(.95)}
+.screen.in-fwd{animation:inFwd .38s var(--ease)}
+.screen.in-back{animation:inBack .38s var(--ease)}
+.screen.in-tab{animation:inTab .3s var(--ease)}
+@keyframes inFwd{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inTab{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad{padding:0 18px}
 
-/* ---------- bottom nav ---------- */
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:center;
-  background:var(--bg2);background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
-  padding:6px 8px calc(6px + var(--safe-b))}
-.nav .in{display:flex;max-width:720px;width:100%}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--dim);font-size:.78em;font-weight:600;border-radius:12px}
-.nav button.on{color:var(--accent)}
-.nav button.on svg{filter:drop-shadow(0 0 8px rgba(79,155,220,.6))}
-body.reading .nav{display:none}
-body.reading #app{padding-bottom:20px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(10px + var(--safe-t)) 12px 10px;
+  background:var(--night);background:color-mix(in srgb,var(--night) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top.lined{box-shadow:0 1px 0 var(--line)}
+.top h1{flex:1;font-size:1.06em;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{width:44px;height:44px;border-radius:var(--r-m);display:grid;place-items:center;color:var(--ink)}
+.ibtn:active{background:var(--raise)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-weight:700;font-size:.82em;background:var(--raise);border:1px solid var(--line)}
+.chip.sand{color:var(--sand);border-color:color-mix(in srgb,var(--sand) 35%,transparent);background:color-mix(in srgb,var(--sand) 12%,transparent)}
+.chip.reed{color:var(--reed);border-color:color-mix(in srgb,var(--reed) 35%,transparent);background:color-mix(in srgb,var(--reed) 12%,transparent)}
+.chip.nile{color:var(--nile2);border-color:color-mix(in srgb,var(--nile) 35%,transparent);background:color-mix(in srgb,var(--nile) 12%,transparent)}
 
-/* ---------- home ---------- */
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;margin:16px;
-  background:radial-gradient(120% 140% at 100% 0%,#2a6db0 0%,#173a63 45%,#0f2340 100%);color:#fff;box-shadow:var(--shadow)}
-.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(108,195,160,.35),transparent 70%)}
-.hero .hi{font-size:.92em;opacity:.85}
-.hero h2{margin:2px 0 14px;font-size:1.55em;line-height:1.35;font-weight:900}
-.stats{display:flex;gap:10px;position:relative;z-index:1}
-.stat{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px}
-.stat b{display:block;font-size:1.25em;font-weight:900}
-.stat span{font-size:.75em;opacity:.8}
-.xpbar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin:14px 0 6px;overflow:hidden;position:relative;z-index:1}
-.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#6cc3a0,#9ff0cf);border-radius:99px;transition:width .6s}
-.xpmeta{display:flex;justify-content:space-between;font-size:.75em;opacity:.8;position:relative;z-index:1}
-.cta{position:relative;z-index:1;margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
-  background:#fff;color:#0f2340;font-weight:900;border-radius:14px;padding:12px;font-size:1em}
-.cta:active{transform:scale(.98)}
-.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 18px 8px}
-.sec-title h3{margin:0;font-size:1.1em}
-.sec-title span{color:var(--muted);font-size:.85em}
+/* ============ الشريط السفلي ============ */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:0 10px calc(8px + var(--safe-b));pointer-events:none}
+.nav .in{pointer-events:auto;position:relative;max-width:560px;margin:0 auto;height:var(--nav-h);display:flex;border-radius:24px;
+  background:var(--deep);background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.nav .pill{position:absolute;top:8px;bottom:8px;width:0;border-radius:16px;background:color-mix(in srgb,var(--nile) 16%,transparent);
+  transition:transform .42s var(--spring),width .42s var(--spring)}
+.nav button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--dim);font-size:.72em;font-weight:700;transition:color .25s}
+.nav button svg{transition:transform .35s var(--spring)}
+.nav button.on{color:var(--nile2)}
+.nav button.on svg{transform:translateY(-2px)}
+body.reading .nav{transform:translateY(130%)}
+.nav{transition:transform .35s var(--ease)}
 
-.unit{display:flex;gap:14px;align-items:center;margin:10px 16px;padding:16px;border-radius:var(--radius);
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:right;width:calc(100% - 32px);position:relative}
-.unit:active{transform:scale(.99)}
-.unit .badge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
-.unit .badge svg{width:26px;height:26px}
-.unit .meta{flex:1;min-width:0}
-.unit .num{font-size:.75em;color:var(--muted);font-weight:700}
-.unit h4{margin:0;font-size:1.02em;line-height:1.5}
-.unit p{margin:2px 0 0;color:var(--muted);font-size:.82em;line-height:1.6}
-.unit .prog{height:6px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
-.unit .prog i{display:block;height:100%;border-radius:99px}
-.unit.soon{opacity:.62}
-.unit .tag{position:absolute;top:12px;left:12px;font-size:.7em;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-.unit.final{border-color:rgba(240,194,75,.5)}
+/* ============ القائمة الجانبية ============ */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(4,10,18,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;z-index:41;width:min(84vw,330px);background:var(--deep);border-left:1px solid var(--line);
+  transform:translateX(105%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding-top:var(--safe-t);overflow-y:auto}
+.drawer.on{transform:none}
+.dhead{padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.dhead .mark{width:52px;height:52px;margin-bottom:12px}
+.dhead h3{font-size:1.2em;font-weight:900}
+.dhead p{color:var(--muted);font-size:.85em}
+.dlvl{margin-top:14px;display:flex;align-items:center;gap:10px}
+.dlvl .bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.dlvl .bar i{display:block;height:100%;background:var(--sand);border-radius:9px}
+.dlvl span{font-size:.78em;color:var(--muted);font-weight:700}
+.dnav{padding:10px}
+.ditem{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:var(--r-m);font-weight:700;color:var(--muted)}
+.ditem.on{color:var(--ink);background:var(--raise)}
+.ditem.on svg{color:var(--nile2)}
+.ditem:active{background:var(--raise)}
+.dsep{height:1px;background:var(--line);margin:8px 14px}
+.dfoot{margin-top:auto;padding:16px 20px calc(16px + var(--safe-b));color:var(--dim);font-size:.75em}
 
-/* ---------- unit screen ---------- */
-.unithead{margin:16px;padding:20px;border-radius:24px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.unithead:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 60%)}
-.unithead h2{margin:4px 0;font-size:1.35em;font-weight:900;position:relative}
-.unithead p{margin:0;opacity:.9;font-size:.9em;position:relative}
-.lesson{display:flex;align-items:center;gap:12px;margin:8px 16px;padding:14px;border-radius:16px;background:var(--card);
-  border:1px solid var(--line);width:calc(100% - 32px);text-align:right}
-.lesson .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;flex:none;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
-.lesson.done .dot{background:var(--good);border-color:var(--good);color:#fff}
-.lesson.next .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px rgba(79,155,220,.2)}
-.lesson.locked{opacity:.5}
-.lesson .lt{flex:1}
-.lesson .lt b{display:block;font-size:.98em;line-height:1.5}
-.lesson .lt span{font-size:.78em;color:var(--muted)}
-.project{margin:18px 16px;padding:18px;border-radius:var(--radius);background:var(--card);border:1px dashed var(--accent2)}
-.project h4{margin:0 0 8px;display:flex;gap:8px;align-items:center;color:var(--accent2)}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:right}
-.check:last-of-type{border-bottom:0}
-.check .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--dim);flex:none;margin-top:3px;display:grid;place-items:center}
-.check.on .box{background:var(--accent2);border-color:var(--accent2);color:#06261a}
-.check.on span{color:var(--muted);text-decoration:line-through}
+/* ============ عناصر مشتركة ============ */
+.card{background:var(--deep);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--lift)}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:26px 18px 10px}
+.sect h3{font-size:1.08em;font-weight:900}
+.sect button,.sect span{color:var(--nile2);font-size:.85em;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:var(--r-m);font-weight:900;
+  background:var(--nile);color:var(--on-nile);transition:transform .18s var(--ease),filter .2s}
+.btn:active{transform:scale(.98);filter:brightness(1.1)}
+.btn.sand{background:var(--sand);color:var(--on-sand)}
+.btn.ghost{background:var(--raise);color:var(--ink);border:1px solid var(--line)}
+.btn.small{width:auto;padding:8px 14px;font-size:.88em}
+.btn[disabled]{opacity:.45}
+.muted{color:var(--muted)}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
 
-/* ---------- lesson reader ---------- */
-.readbar{height:4px;background:var(--line);position:sticky;top:calc(63px + var(--safe-t));z-index:19}
-.readbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .15s}
-.reader{padding:6px 18px 30px}
-.reader .kicker{color:var(--accent);font-weight:700;font-size:.85em;margin-top:14px}
-.reader h2{font-size:1.5em;line-height:1.45;margin:2px 0 6px;font-weight:900}
-.reader .rmeta{color:var(--muted);font-size:.82em;display:flex;gap:14px;margin-bottom:12px}
-.reader h3{font-size:1.15em;margin:26px 0 6px;display:flex;gap:8px;align-items:center}
-.reader h3:before{content:"";width:6px;height:20px;border-radius:4px;background:var(--accent)}
-.reader p{margin:10px 0}
-.reader ul{padding-right:20px;margin:10px 0}
-.reader li{margin:6px 0}
-.reader li::marker{color:var(--accent)}
-.steps{counter-reset:s;list-style:none;padding:0!important}
-.steps li{counter-increment:s;position:relative;padding:10px 46px 10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.steps li:before{content:counter(s);position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.85em}
-.callout{display:flex;gap:10px;padding:12px 14px;border-radius:14px;margin:14px 0;border:1px solid}
-.callout svg{margin-top:4px}
-.callout.tip{background:rgba(108,195,160,.1);border-color:rgba(108,195,160,.35)} .callout.tip svg{color:var(--accent2)}
-.callout.warn{background:rgba(231,162,74,.1);border-color:rgba(231,162,74,.4)} .callout.warn svg{color:var(--warn)}
-.callout.info{background:rgba(79,155,220,.1);border-color:rgba(79,155,220,.35)} .callout.info svg{color:var(--accent)}
-.callout div{flex:1}
+/* ============ الرئيسية ============ */
+.greet{padding:4px 18px 0}
+.greet small{color:var(--muted);font-weight:700}
+.greet h2{font-size:1.65em;font-weight:900;line-height:1.35;margin-top:2px;letter-spacing:-.2px}
+.cont{position:relative;overflow:hidden;margin:16px 16px 0;border-radius:var(--r-xl);padding:20px 20px 18px;color:#fff;
+  background:var(--c,#3d8fd6);box-shadow:0 22px 40px -22px var(--c,#3d8fd6)}
+.cont:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 100%,rgba(0,0,0,.35),transparent 60%),radial-gradient(80% 70% at 100% 0%,rgba(255,255,255,.22),transparent 60%)}
+.cont .wave{position:absolute;left:-10px;right:-10px;bottom:-6px;height:70px;opacity:.28}
+.cont>*{position:relative}
+.cont,.uhead{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.cont .where{font-size:.82em;font-weight:700;opacity:.9}
+.cont h3{font-size:1.38em;font-weight:900;line-height:1.4;margin:4px 0 14px}
+.cont .row{display:flex;align-items:center;gap:12px}
+.cont .pbar{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.cont .pbar i{display:block;height:100%;border-radius:9px;background:#fff;transition:width .8s var(--ease)}
+.cont .go{width:52px;height:52px;border-radius:50%;background:#fff;color:#10233d;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.cont .go svg{width:22px;height:22px;fill:currentColor;stroke:none;margin-right:-3px}
+.cont small{display:block;margin-top:6px;font-size:.78em;opacity:.85}
 
-/* code */
-.codebox{margin:14px 0;border-radius:14px;overflow:hidden;background:var(--code-bg);border:1px solid var(--code-line);direction:ltr;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.codehead{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--code-line);color:#8ea3bf;font-size:.78em}
-.codehead .dots{display:flex;gap:5px}
-.codehead .dots i{width:9px;height:9px;border-radius:50%;background:#3a4a63}
-.codehead .dots i:nth-child(1){background:#e0645f}.codehead .dots i:nth-child(2){background:#e7a24a}.codehead .dots i:nth-child(3){background:#4fc28a}
-.codehead .cap{flex:1;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.copy{display:flex;gap:4px;align-items:center;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:#cfe0f5;font-size:1em;font-family:'Cairo',sans-serif}
+.today{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:14px 16px 0;padding:16px}
+.ring{position:relative;width:86px;height:86px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{transition:stroke-dashoffset 1s var(--ease)}
+.ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .mid b{font-size:1.25em;font-weight:900}
+.ring .mid span{font-size:.66em;color:var(--muted);font-weight:700}
+.tstats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.tstat b{display:block;font-size:1.25em;font-weight:900;line-height:1.3}
+.tstat span{font-size:.76em;color:var(--muted);font-weight:700}
+.tstat.sand b{color:var(--sand)}
+
+.levels{display:flex;gap:8px;margin:0 16px}
+.lvseg{flex:1;padding:12px 12px 10px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line)}
+.lvseg b{display:block;font-size:.92em;font-weight:900}
+.lvseg span{font-size:.72em;color:var(--muted);font-weight:700}
+.lvseg .bar{height:5px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.lvseg .bar i{display:block;height:100%;border-radius:9px;background:var(--nile)}
+.lvseg.cur{border-color:var(--nile)}
+.lvseg.done .bar i{background:var(--reed)}
+
+.tipcard{margin:0 16px;padding:16px}
+.tipcard .h{display:flex;align-items:center;gap:8px;color:var(--sand);font-weight:900;font-size:.9em;margin-bottom:6px}
+.tipcard p{font-size:.95em}
+
+.badges-row{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+.badges-row::-webkit-scrollbar{display:none}
+
+/* ============ المسار (النهر) ============ */
+.lvhead{margin:22px 16px 0;padding:16px 18px;border-radius:var(--r-l);background:var(--deep);border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.lvhead .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1.2em;background:var(--raise);border:1px solid var(--line2)}
+.lvhead.cur .n{background:var(--nile);color:#fff;border-color:var(--nile)}
+.lvhead.done .n{background:var(--reed);color:#fff;border-color:var(--reed)}
+.lvhead h3{font-size:1.08em;font-weight:900}
+.lvhead p{font-size:.8em;color:var(--muted);line-height:1.6}
+.river{position:relative;margin:0 8px}
+.river svg.flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.river .bed{fill:none;stroke:color-mix(in srgb,var(--nile) 22%,transparent);stroke-width:22;stroke-linecap:round}
+.river .water{fill:none;stroke:var(--nile);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 12;opacity:.55}
+.river .lit{fill:none;stroke:var(--sand);stroke-width:5;stroke-linecap:round}
+.river.draw .lit{animation:drawLit 1.2s var(--ease) .15s backwards}
+@keyframes drawLit{from{stroke-dasharray:0 100}}
+.node{position:absolute;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p) * 1%),var(--line) 0)}
+.node .core{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--c);
+  border:3px solid var(--night);transition:transform .3s var(--spring)}
+.node:active .core{transform:scale(.92)}
+.node .core svg{width:28px;height:28px}
+.node.done .core{background:var(--c);color:#fff}
+.node.soon{background:var(--line)}
+.node.soon .core{color:var(--dim)}
+.node .badge{position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--on-sand);border:3px solid var(--night)}
+.node .badge svg{width:13px;height:13px;stroke-width:3}
+.node.cur:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--c);animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(.88);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+.river.draw .node{animation:pop .5s var(--spring) backwards;animation-delay:calc(var(--k) * 70ms + 120ms)}
+.river.draw .nlabel{animation:inTab .5s var(--ease) backwards;animation-delay:calc(var(--k) * 70ms + 200ms)}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.nlabel{position:absolute;transform:translateY(-50%);width:44%;line-height:1.45}
+.nlabel small{display:block;font-size:.72em;color:var(--muted);font-weight:700}
+.nlabel b{display:block;font-size:.95em;font-weight:900}
+.nlabel em{font-style:normal;font-size:.72em;font-weight:700;color:var(--sand)}
+.nlabel.soon b{color:var(--muted)}
+
+/* ============ الوحدة ============ */
+.uhead{position:relative;overflow:hidden;margin:6px 16px 0;padding:22px 20px;border-radius:var(--r-xl);color:#fff;background:var(--c)}
+.uhead:before{content:"";position:absolute;inset:0;background:radial-gradient(110% 90% at 0% 100%,rgba(0,0,0,.4),transparent 65%)}
+.uhead>*{position:relative}
+.uhead .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.uhead .tagline span{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 11px;font-size:.76em;font-weight:700}
+.uhead h2{font-size:1.45em;font-weight:900;line-height:1.4}
+.uhead p{opacity:.92;font-size:.9em;margin-top:6px}
+.uhead .meter{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.8em;font-weight:700}
+.uhead .meter .bar{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.uhead .meter .bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.soonnote{margin:14px 16px 0;padding:14px 16px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.9em}
+.tl{position:relative;margin:18px 16px 0;padding-right:0}
+.tl:before{content:"";position:absolute;top:26px;bottom:26px;right:25px;width:2px;background:var(--line)}
+.lrow{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:9px 0}
+.lrow .dot{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;font-weight:900;background:var(--deep);border:2px solid var(--line);color:var(--muted);position:relative;z-index:1}
+.lrow .box{flex:1;min-width:0;padding:12px 14px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line)}
+.lrow .box b{display:block;font-size:.98em;line-height:1.5}
+.lrow .box span{font-size:.76em;color:var(--muted);font-weight:600}
+.lrow.done .dot{background:var(--reed);border-color:var(--reed);color:#fff}
+.lrow.next .dot{background:var(--nile);border-color:var(--nile);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--nile) 25%,transparent)}
+.lrow.next .box{border-color:var(--nile)}
+.lrow.locked{opacity:.5}
+.proj{margin:22px 16px 0;padding:18px}
+.proj .ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.proj .ph .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--sand) 16%,transparent);color:var(--sand);flex:none}
+.proj .ph h4{font-size:1.02em;font-weight:900;line-height:1.5}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);width:100%}
+.check .bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--dim);flex:none;margin-top:2px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.check .bx svg{width:15px;height:15px;stroke-width:3}
+.check.on .bx{background:var(--reed);border-color:var(--reed);color:#fff;animation:tick .35s var(--spring)}
+.check.on .tx{color:var(--muted);text-decoration:line-through}
+@keyframes tick{from{transform:scale(.6)}}
+
+/* ============ القارئ ============ */
+.rprog{position:sticky;top:calc(64px + var(--safe-t));z-index:19;height:3px;background:var(--line)}
+.rprog i{display:block;height:100%;width:0;background:var(--sand);transition:width .15s}
+.reader{padding:18px 20px 36px;max-width:68ch;margin:0 auto}
+.reader .kick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.reader h2{font-size:1.6em;font-weight:900;line-height:1.4}
+.reader .rmeta{display:flex;gap:16px;color:var(--muted);font-size:.82em;font-weight:700;margin:8px 0 6px}
+.reader .rmeta span{display:flex;align-items:center;gap:5px}
+.reader h3{font-size:1.16em;font-weight:900;margin:30px 0 8px}
+.reader p{margin:12px 0}
+.reader ul{padding-right:20px;margin:12px 0}
+.reader li{margin:7px 0}
+.reader li::marker{color:var(--nile2)}
+.steps{counter-reset:s;list-style:none;padding:0!important;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:11px 50px 11px 14px;margin:8px 0;background:var(--deep);border:1px solid var(--line);border-radius:var(--r-m)}
+.steps li:before{content:counter(s);position:absolute;right:12px;top:11px;width:27px;height:27px;border-radius:9px;background:var(--nile);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.84em}
+.call{display:flex;gap:12px;padding:13px 15px;border-radius:var(--r-m);margin:16px 0;border-right:4px solid}
+.call svg{margin-top:3px}
+.call.tip{background:color-mix(in srgb,var(--reed) 11%,transparent);border-color:var(--reed)} .call.tip svg{color:var(--reed)}
+.call.warn{background:color-mix(in srgb,var(--sand) 12%,transparent);border-color:var(--sand)} .call.warn svg{color:var(--sand)}
+.call.info{background:color-mix(in srgb,var(--nile) 12%,transparent);border-color:var(--nile)} .call.info svg{color:var(--nile2)}
+.call div{flex:1}
+.chal{margin:22px 0;border-radius:var(--r-l);border:1.5px dashed color-mix(in srgb,var(--sand) 60%,transparent);background:color-mix(in srgb,var(--sand) 7%,transparent);padding:16px}
+.chal .ch{display:flex;align-items:center;gap:8px;color:var(--sand);font-weight:900;margin-bottom:6px}
+.chal .ch .chip{margin-right:auto}
+.chal .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chal .reveal{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s var(--ease),opacity .4s}
+.chal .reveal.on{max-height:1400px;opacity:1}
+.chal .hint{margin-top:12px;padding:10px 12px;border-radius:var(--r-s);background:var(--raise);font-size:.93em}
+
+/* الكود */
+.codebox{margin:16px 0;border-radius:var(--r-m);overflow:hidden;background:var(--code-bg);border:1px solid var(--code-line);direction:ltr}
+.codehead{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--code-line);color:#8ea3bf;font-size:.78em}
+.codehead .cap{flex:1;font-family:ui-monospace,Menlo,monospace;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codehead .lang{color:#5d7697;font-weight:700}
+.copy{display:flex;gap:5px;align-items:center;padding:4px 11px;border-radius:8px;background:rgba(255,255,255,.07);color:#d4e3f5;font-family:'Cairo',sans-serif;font-weight:700;transition:background .2s}
+.copy.ok{background:color-mix(in srgb,#5fbf8e 30%,transparent)}
 .copy svg{width:15px;height:15px}
 pre{margin:0;padding:12px 0;overflow-x:auto;font-family:'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;
-  font-size:calc(13.5px * var(--fs));line-height:1.65;color:#cdd9e8;tab-size:4;-moz-tab-size:4;text-align:left}
+  font-size:calc(13.5px * var(--fs));line-height:1.7;color:#cfdbea;tab-size:4;-moz-tab-size:4;text-align:left}
 pre .ln{display:block;padding:0 14px 0 0;white-space:pre}
-pre .ln:before{content:attr(data-n);display:inline-block;width:2.4em;padding-right:12px;margin-right:4px;text-align:right;color:#4a5d78;user-select:none;-webkit-user-select:none}
+pre .ln:before{content:attr(data-n);display:inline-block;width:2.4em;padding-right:12px;margin-right:4px;text-align:right;color:#435874;user-select:none;-webkit-user-select:none}
 .tk-kw{color:var(--tk-kw)} .tk-type{color:var(--tk-type)} .tk-str{color:var(--tk-str)} .tk-num{color:var(--tk-num)}
 .tk-com{color:var(--tk-com);font-style:italic} .tk-ann{color:var(--tk-ann)} .tk-fn{color:var(--tk-fn)} .tk-node{color:var(--tk-node)}
-.tk-sym{color:var(--tk-sym)} .tk-blank{background:rgba(255,237,161,.18);border-bottom:2px dashed var(--tk-str);color:var(--tk-str);padding:0 2px;border-radius:3px}
-
-/* tree */
-.tree{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.tk-sym{color:var(--tk-sym)} .tk-blank{background:rgba(255,233,166,.16);border-bottom:2px dashed var(--tk-str);color:var(--tk-str);padding:0 2px;border-radius:3px}
+.tree{margin:16px 0;padding:12px 14px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line);direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:.88em}
 .tree .row{display:flex;align-items:center;gap:8px;padding:3px 0;white-space:nowrap}
-.tree .row i{width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none}
+.tree .row i{width:10px;height:10px;border-radius:3px;background:var(--nile);flex:none}
 .tree .row.lv1{padding-left:22px;border-left:2px solid var(--line);margin-left:4px}
-.tree .row .ty{color:var(--muted);font-size:.85em;font-family:'Cairo',sans-serif;direction:rtl}
+.tree .row.lv2{padding-left:44px;border-left:2px solid var(--line);margin-left:4px}
+.tree .row .ty{color:var(--muted);font-size:.85em;font-family:'Cairo',sans-serif}
 
-/* quiz */
-.quiz{margin-top:30px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.quiz .qh{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.85em;margin-bottom:6px}
-.quiz .qdots{display:flex;gap:5px}
-.quiz .qdots i{width:22px;height:6px;border-radius:99px;background:var(--line)}
-.quiz .qdots i.ok{background:var(--good)} .quiz .qdots i.no{background:var(--bad)} .quiz .qdots i.cur{background:var(--accent)}
-.quiz .q{font-weight:700;font-size:1.05em;margin:8px 0 12px}
-.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:12px 14px;margin:8px 0;border-radius:14px;background:var(--card2);border:2px solid var(--line);font-weight:600}
-.opt .k{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg2);font-size:.85em;flex:none}
-.opt.code-opt span{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate}
-.opt.ok{border-color:var(--good);background:rgba(79,194,138,.12)}
-.opt.no{border-color:var(--bad);background:rgba(224,100,95,.12)}
-.opt[disabled]{cursor:default}
-.explain{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:.92em}
-.explain.ok{background:rgba(79,194,138,.12);color:var(--good)}
-.explain.no{background:rgba(224,100,95,.12);color:#f0948f}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;font-weight:900;margin-top:12px;background:var(--accent);color:#fff}
-.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.45}
+/* الاختبار */
+.quiz{margin-top:34px;padding:18px;border-radius:var(--r-xl)}
+.quiz .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quiz .qh b{display:flex;gap:7px;align-items:center;font-weight:900;color:var(--sand)}
+.qdots{display:flex;gap:5px}
+.qdots i{width:20px;height:6px;border-radius:9px;background:var(--line);transition:background .3s,width .3s}
+.qdots i.ok{background:var(--reed)} .qdots i.no{background:var(--clay)} .qdots i.cur{background:var(--nile);width:30px}
+.quiz .q{font-weight:900;font-size:1.06em;margin:10px 0 12px;line-height:1.6}
+.qbody{animation:inTab .35s var(--ease)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:9px 0;border-radius:var(--r-m);background:var(--raise);border:2px solid var(--line);font-weight:700;transition:border-color .2s,background .2s,transform .18s}
+.opt:active{transform:scale(.985)}
+.opt .k{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--night);font-size:.85em;flex:none}
+.opt.code-opt span:last-child{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate}
+.opt.ok{border-color:var(--reed);background:color-mix(in srgb,var(--reed) 14%,transparent);animation:pop2 .4s var(--spring)}
+.opt.ok .k{background:var(--reed);color:#fff}
+.opt.no{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 13%,transparent);animation:shake .4s}
+.opt.no .k{background:var(--clay);color:#fff}
+@keyframes pop2{50%{transform:scale(1.02)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.explain{margin-top:10px;padding:11px 13px;border-radius:var(--r-s);font-size:.93em;animation:inTab .3s var(--ease)}
+.explain.ok{background:color-mix(in srgb,var(--reed) 13%,transparent);color:var(--reed)}
+.explain.no{background:color-mix(in srgb,var(--clay) 12%,transparent);color:var(--clay)}
 
-/* result */
-.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,8,15,.6);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
-.overlay.on{display:flex;animation:fade .2s}
-.sheet{width:100%;max-width:720px;background:var(--bg2);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + var(--safe-b));text-align:center;border-top:1px solid var(--line)}
-.sheet .big{font-size:3em;line-height:1.2}
-.sheet h3{margin:6px 0;font-size:1.4em}
-.sheet p{color:var(--muted);margin:4px 0 10px}
-.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:99px;background:rgba(108,195,160,.15);color:var(--accent2);font-weight:900;margin:4px}
+/* ============ النافذة السفلية ============ */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(4,10,18,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:relative;overflow:hidden;width:100%;max-width:560px;background:var(--deep);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 20px calc(22px + var(--safe-b));text-align:center;border:1px solid var(--line);border-bottom:0;
+  transform:translateY(100%);transition:transform .45s var(--ease)}
+.ov.on .sheet{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line2);margin:0 auto 14px}
+.sheet .medal{width:92px;height:92px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sand) 16%,transparent);color:var(--sand);animation:pop3 .6s var(--spring) .15s backwards}
+.sheet .medal svg{width:46px;height:46px}
+@keyframes pop3{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.sheet h3{font-size:1.4em;font-weight:900}
+.sheet p{color:var(--muted);margin:4px 0 12px}
+.sheet .gain{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sheet .btn{margin-top:10px}
+.burst{position:absolute;top:70px;left:50%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--bc);animation:fly 1.1s var(--ease) forwards;opacity:0}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 
-/* reference & settings */
-.card{margin:12px 16px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-.card h4{margin:0 0 6px;font-size:1em}
-.noderef{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92em}
-.noderef:last-child{border-bottom:0}
-.noderef code{flex:none}
+/* ============ الإحصائيات ============ */
+.shero{margin:4px 16px 0;padding:20px;display:flex;align-items:center;gap:18px}
+.shero .ring{width:112px;height:112px;flex:none}
+.shero .ring circle{stroke-width:10}
+.shero .ring .mid b{font-size:1.7em}
+.shero h3{font-size:1.25em;font-weight:900}
+.shero p{color:var(--muted);font-size:.85em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 0}
+.tile{padding:14px 16px}
+.tile .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px}
+.tile b{display:block;font-size:1.5em;font-weight:900;line-height:1.2}
+.tile span{font-size:.78em;color:var(--muted);font-weight:700}
+.chart{margin:0 16px;padding:16px 16px 12px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;position:relative;margin-top:6px}
+.bars .goal{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--sand) 70%,transparent)}
+.bars .goal span{position:absolute;left:0;top:-20px;font-size:.7em;color:var(--sand);font-weight:700}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:var(--nile);min-height:4px;transform-origin:bottom;animation:grow .7s var(--ease) backwards;animation-delay:calc(var(--k) * 60ms)}
+.bars .b.today i{background:var(--sand)}
+.bars .b.zero i{background:var(--line)}
+.bars .b span{font-size:.7em;color:var(--muted);font-weight:700}
+@keyframes grow{from{transform:scaleY(0)}}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;direction:ltr;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--nile) 40%,var(--line))}
+.heat i.l2{background:color-mix(in srgb,var(--nile) 70%,var(--line))}
+.heat i.l3{background:var(--nile)}
+.heat i.l4{background:var(--sand)}
+.heat i.fut{background:transparent}
+.legend{display:flex;align-items:center;gap:4px;justify-content:flex-start;margin-top:10px;font-size:.7em;color:var(--muted);direction:ltr}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.uprog{display:flex;align-items:center;gap:10px;padding:8px 0}
+.uprog .nm{width:42%;font-size:.86em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uprog .bar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.uprog .bar i{display:block;height:100%;border-radius:9px}
+.uprog .v{width:42px;text-align:left;font-size:.78em;color:var(--muted);font-weight:700}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
+.ach{padding:14px 8px 12px;text-align:center;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line)}
+.ach .ic{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sand) 15%,transparent);color:var(--sand)}
+.ach b{display:block;font-size:.8em;font-weight:900;line-height:1.4}
+.ach span{display:block;font-size:.68em;color:var(--muted);line-height:1.5;margin-top:2px}
+.ach.off .ic{background:var(--raise);color:var(--dim)}
+.ach.off b{color:var(--muted)}
+.badges-row .ach{flex:none;width:112px}
+
+/* ============ المرجع ============ */
+.search{display:flex;align-items:center;gap:10px;margin:4px 16px 0;padding:0 14px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;padding:12px 0;outline:none}
+.search svg{color:var(--dim)}
+.refcard{margin:12px 16px 0;padding:14px 16px}
+.refcard h4{font-size:1em;font-weight:900}
+.noderef{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9em}
+.noderef code{flex:none;align-self:flex-start}
 .noderef span{color:var(--muted);text-align:left}
-.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.setrow:last-child{border-bottom:0}
-.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
-.seg button{padding:5px 14px;border-radius:9px;font-size:.88em;font-weight:700;color:var(--muted)}
-.seg button.on{background:var(--accent);color:#fff}
-input[type=range]{accent-color:var(--accent);width:140px}
-.danger{color:var(--bad)}
-.foot{text-align:center;color:var(--dim);font-size:.78em;margin:20px 0}
-.toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;
-  background:#1f3550;color:#fff;padding:9px 18px;border-radius:99px;font-weight:700;font-size:.9em;transition:.25s;pointer-events:none;box-shadow:var(--shadow)}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ الإعدادات ============ */
+.group{margin:8px 16px 0}
+.glabel{margin:22px 22px 8px;color:var(--muted);font-size:.82em;font-weight:900}
+.srow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--raise);color:var(--nile2);flex:none}
+.srow .tx{flex:1;min-width:0}
+.srow .tx b{display:block;font-weight:700;font-size:.96em}
+.srow .tx span{display:block;font-size:.76em;color:var(--muted)}
+.srow.danger .ic{color:var(--clay)} .srow.danger b{color:var(--clay)}
+.seg{display:flex;background:var(--night);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{padding:5px 12px;border-radius:9px;font-size:.84em;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
+.seg button.on{background:var(--nile);color:#fff}
+.sw{position:relative;width:50px;height:30px;border-radius:99px;background:var(--line2);flex:none;transition:background .25s}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s var(--spring);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.sw.on{background:var(--reed)}
+.sw.on:after{transform:translateX(-20px)}
+input[type=range]{accent-color:var(--nile);width:100%}
+.fsprev{padding:0 16px 14px;color:var(--muted)}
+
+/* ============ عن التطبيق ============ */
+.about{text-align:center;padding:10px 20px 0}
+.about .mark{width:96px;height:96px;margin:6px auto 12px;animation:pop3 .7s var(--spring)}
+.about h2{font-size:1.6em;font-weight:900}
+.about .ver{color:var(--muted);font-size:.85em;font-weight:700}
+.about .lead{margin:14px auto 0;max-width:42ch;color:var(--muted)}
+.abox{margin:14px 16px 0;padding:16px 18px;text-align:right}
+.abox h4{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1em;margin-bottom:6px}
+.abox h4 svg{color:var(--nile2)}
+.abox p{color:var(--muted);font-size:.92em}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 16px 0}
+.nums div{padding:12px 4px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line);text-align:center}
+.nums b{display:block;font-size:1.3em;font-weight:900;color:var(--nile2)}
+.nums span{font-size:.7em;color:var(--muted);font-weight:700}
+.foot{text-align:center;color:var(--dim);font-size:.76em;margin:26px 20px 8px}
+
+.toast{position:fixed;bottom:calc(var(--nav-h) + 26px + var(--safe-b));left:50%;transform:translate(-50%,20px);opacity:0;z-index:60;display:flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--night);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88em;transition:.3s var(--ease);pointer-events:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;color:var(--sand)}
+body.reading .toast{bottom:calc(26px + var(--safe-b))}
+
+html.still *,html.still *:before,html.still *:after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.achs{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- الرئيسية -->
-  <section class="screen on" id="s-home"></section>
-  <!-- الوحدة -->
+  <section class="screen" id="s-home"></section>
+  <section class="screen" id="s-path"></section>
   <section class="screen" id="s-unit"></section>
-  <!-- الدرس -->
   <section class="screen" id="s-lesson"></section>
-  <!-- المرجع -->
+  <section class="screen" id="s-stats"></section>
   <section class="screen" id="s-ref"></section>
-  <!-- الإعدادات -->
   <section class="screen" id="s-set"></section>
+  <section class="screen" id="s-about"></section>
 </div>
 
-<nav class="nav"><div class="in">
-  <button data-tab="home" class="on"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+<nav class="nav" aria-label="التنقل الرئيسي"><div class="in"><span class="pill" id="pill"></span>
+  <button data-tab="home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+  <button data-tab="path"><svg class="i"><use href="#i-route"/></svg>المسار</button>
+  <button data-tab="stats"><svg class="i"><use href="#i-chart"/></svg>الإحصائيات</button>
   <button data-tab="ref"><svg class="i"><use href="#i-book"/></svg>المرجع</button>
   <button data-tab="set"><svg class="i"><use href="#i-gear"/></svg>الإعدادات</button>
 </div></nav>
 
-<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="القائمة"></aside>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
-<!-- الأيقونات -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ea"/><stop offset="1" stop-color="#1f5d9e"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="26" fill="url(#gm)"/><path d="M14 70c10-6 18-6 26 0s16 6 26 0 14-5 18-3" fill="none" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="48" cy="22" r="8"/><circle cx="30" cy="50" r="7"/><circle cx="66" cy="50" r="7"/></g><path d="M48 22 30 50M48 22l18 28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11M13 17V7M18 17v-4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V4.5"/><path d="M8 7h8M8 11h6"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
   <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
@@ -255,6 +478,10 @@ input[type=range]{accent-color:var(--accent);width:140px}
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 11h3M17 11h3M4 17h3M17 17h3M5 6l2.5 2M19 6l-2.5 2M12 11v9"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3.5 3.5 0 0 0 6 6.5 3.5 3.5 0 0 0 3 10a3.5 3.5 0 0 0 1.5 2.9A3.5 3.5 0 0 0 6 18.5 3.5 3.5 0 0 0 9.5 21H12V3z"/><path d="M14.5 3A3.5 3.5 0 0 1 18 6.5a3.5 3.5 0 0 1 3 3.5 3.5 3.5 0 0 1-1.5 2.9 3.5 3.5 0 0 1-1.5 5.6 3.5 3.5 0 0 1-3.5 2.5H12V3z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V15M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
@@ -268,6 +495,22 @@ input[type=range]{accent-color:var(--accent);width:140px}
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-vib" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h18"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
 </svg>
 
 <script>
@@ -283,7 +526,7 @@ const COURSE = {
   units: [
   /* ================= الوحدة 1 ================= */
   {
-    id: 'u1', icon: 'rocket', color: '#4f9bdc',
+    lvl: 1, id: 'u1', icon: 'rocket', color: '#4f9bdc',
     title: 'البداية مع Godot',
     desc: 'تعرّف على المحرك، ثبّته، وافهم العُقد والمشاهد، واعرض أول مشهد يعمل.',
     lessons: [
@@ -446,7 +689,7 @@ func _process(delta):
 
   /* ================= الوحدة 2 ================= */
   {
-    id: 'u2', icon: 'code', color: '#6cc3a0',
+    lvl: 1, id: 'u2', icon: 'code', color: '#6cc3a0',
     title: 'أساسيات GDScript',
     desc: 'المتغيرات والأنواع والشروط والحلقات والدوال والمصفوفات، ودورة حياة العقدة.',
     lessons: [
@@ -704,7 +947,7 @@ func _on_button_pressed() -> void:
 
   /* ================= الوحدة 3 ================= */
   {
-    id: 'u3', icon: 'move', color: '#e7a24a',
+    lvl: 1, id: 'u3', icon: 'move', color: '#e7a24a',
     title: 'الحركة والمدخلات',
     desc: 'خريطة المدخلات، تحريك الشخصية، التصادم، الجاذبية والقفز، والكاميرا.',
     lessons: [
@@ -885,7 +1128,7 @@ func _process(delta: float) -> void:
       ]
     }
     ],
-    project: {
+    project: { portfolio: true,
       title: 'مشروع الوحدة: مرحلة منصات صغيرة',
       steps: [
         'أضف فعل jump في Input Map ومرره للمسافة.',
@@ -897,61 +1140,560 @@ func _process(delta: float) -> void:
     }
   },
 
+  /* ================= الوحدة 4 ================= */
+  {
+    id: 'u4', icon: 'signal', color: '#b48be0', lvl: 2,
+    title: 'التواصل بين العُقد',
+    desc: 'الإشارات المدمجة والمخصصة، Area2D، المجموعات، والوصول الصحيح للعُقد بـ @onready و@export و%.',
+    lessons: [
+    {
+      id: 'u4l1', title: 'الإشارات Signals', mins: 9,
+      blocks: [
+        {t:'p', h:'الإشارة طريقة تعلن بها العقدة أن شيئاً حدث، فتسمعها العُقد المهتمة وتتصرف. الزر يرسل <code>pressed</code>، والمؤقت يرسل <code>timeout</code>، وArea2D يرسل <code>body_entered</code>. الجميل أن المرسل لا يعرف من يسمعه، فتبقى العُقد مستقلة عن بعضها.'},
+        {t:'h', h:'الربط من المحرر'},
+        {t:'steps', items:[
+          'حدد الزر في شجرة المشهد.',
+          'افتح لوحة <b>Node</b> بجانب Inspector، تبويب <b>Signals</b>.',
+          'انقر مرتين على <code>pressed()</code> واختر العقدة التي فيها السكربت.',
+          'يكتب Godot دالة جاهزة اسمها <code>_on_button_pressed</code>، اكتب داخلها ما تريد.'
+        ]},
+        {t:'h', h:'الربط بالكود'},
+        {t:'code', c:
+`func _ready() -> void:
+    $Button.pressed.connect(_on_button_pressed)
+    $Timer.timeout.connect(_on_timer_timeout)
+
+func _on_button_pressed() -> void:
+    print("ضُغط الزر")
+
+func _on_timer_timeout() -> void:
+    print("انتهى الوقت")`},
+        {t:'p', h:'لاحظ أننا نكتب اسم الدالة بدون أقواس <code>_on_button_pressed</code> لأننا نمرر الدالة نفسها، ولا نستدعيها الآن.'},
+        {t:'h', h:'حيل مفيدة'},
+        {t:'code', c:
+`# دالة مجهولة قصيرة
+$Button.pressed.connect(func(): print("مرحباً"))
+
+# تمرير قيمة إضافية مع الإشارة
+$Level3Button.pressed.connect(_on_level_chosen.bind(3))
+
+func _on_level_chosen(level: int) -> void:
+    print("اخترت المرحلة ", level)
+
+# انتظار إشارة مرة واحدة
+await $AnimationPlayer.animation_finished`},
+        {t:'tip', h:'الربط من المحرر أسرع للمبتدئ، والربط بالكود أوضح في المشاريع الكبيرة لأنك ترى كل الروابط في مكان واحد. المحترفون يستخدمون الاثنين.'}
+      ],
+      quiz: [
+        {q:'ما فائدة الإشارات الأساسية؟', o:['تسريع اللعبة','تجعل العُقد تتواصل بدون أن تعتمد على بعضها مباشرة','تحفظ البيانات'], a:1, e:'المرسل يعلن فقط، ولا يحتاج أن يعرف من يستمع.'},
+        {q:'لماذا نكتب _on_button_pressed بدون أقواس داخل connect؟', o:['خطأ، يجب الأقواس','لأننا نمرر الدالة نفسها لتُستدعى لاحقاً'], a:1, e:'مع الأقواس ستُستدعى الدالة فوراً وتمرر نتيجتها.'},
+        {type:'fill', q:'أكمل لتمرير رقم المرحلة مع الإشارة:', code:'btn.pressed.connect(_on_level.____(2))', o:['bind','call','emit'], a:0, e:'bind تضيف معاملات إضافية تصل للدالة عند الاستدعاء.'}
+      ]
+    },
+    {
+      id: 'u4l2', title: 'إشارات من صنعك', mins: 10,
+      blocks: [
+        {t:'p', h:'تقدر تعرّف إشاراتك الخاصة بالكلمة <code>signal</code>، وترسلها بـ <code>emit()</code>. هذا قلب أي لعبة منظمة.'},
+        {t:'code', cap:'player.gd', c:
+`extends CharacterBody2D
+
+signal health_changed(new_health: int)
+signal died
+
+var health := 100
+
+func take_damage(amount: int) -> void:
+    health = max(health - amount, 0)
+    health_changed.emit(health)
+    if health == 0:
+        died.emit()`},
+        {t:'p', h:'والواجهة تسمع اللاعب وتحدّث شريط الصحة، بدون أن يعرف اللاعب أي شيء عن الواجهة:'},
+        {t:'code', cap:'hud.gd', c:
+`extends CanvasLayer
+
+@onready var bar: ProgressBar = $HealthBar
+
+func _ready() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    player.health_changed.connect(_on_health_changed)
+    player.died.connect(_on_player_died)
+
+func _on_health_changed(value: int) -> void:
+    bar.value = value
+
+func _on_player_died() -> void:
+    $GameOverLabel.show()`},
+        {t:'h', h:'القاعدة الذهبية: Call down, Signal up'},
+        {t:'list', items:[
+          '<b>الأب ينادي أبناءه مباشرة</b>: <code>$Sprite2D.hide()</code> مقبول لأن الأب يعرف أبناءه.',
+          '<b>الابن يرسل إشارة للأعلى</b>: اللاعب لا ينادي الواجهة مباشرة، بل يرسل <code>health_changed</code> ومن يهتم يسمع.',
+          'هكذا تقدر تحذف الواجهة أو تغيّرها ولا ينكسر اللاعب.'
+        ]},
+        {t:'challenge', h:'أضف إشارة <code>coins_changed(total: int)</code> للاعب، وأرسلها كلما جمع عملة، واجعل Label في الواجهة يعرض العدد.', hint:'عرّف متغير coins في اللاعب، وزِده في دالة add_coin ثم استدعِ coins_changed.emit(coins).', sol:
+`# في player.gd
+signal coins_changed(total: int)
+var coins := 0
+
+func add_coin() -> void:
+    coins += 1
+    coins_changed.emit(coins)
+
+# في hud.gd داخل _ready
+player.coins_changed.connect(func(t): $CoinsLabel.text = str(t))`}
+      ],
+      quiz: [
+        {q:'كيف ترسل إشارة اسمها died؟', o:['died()','died.emit()','emit("died")'], a:1, e:'في Godot 4 الإشارة كائن ونرسلها بـ emit.'},
+        {q:'حسب قاعدة Call down, Signal up، كيف يخبر اللاعب الواجهة بتغير الصحة؟', o:['ينادي دالة في الواجهة مباشرة','يرسل إشارة والواجهة تستمع'], a:1, e:'الإشارة للأعلى تبقي اللاعب مستقلاً عن الواجهة.'},
+        {type:'fill', q:'أكمل تعريف الإشارة:', code:'____ score_changed(value: int)', o:['signal','func','var'], a:0, e:'الكلمة signal تعرّف إشارة جديدة.'}
+      ]
+    },
+    {
+      id: 'u4l3', title: 'Area2D وجمع العملات', mins: 10,
+      blocks: [
+        {t:'p', h:'<code>Area2D</code> منطقة لا توقف أحداً، لكنها تعرف من دخلها ومن خرج. مثالية للعملات والفخاخ ونقاط الحفظ وأبواب المراحل.'},
+        {t:'tree', nodes:[
+          ['Coin','Area2D',0],
+          ['AnimatedSprite2D','AnimatedSprite2D',1],
+          ['CollisionShape2D','CircleShape2D',1]
+        ]},
+        {t:'code', cap:'coin.gd', c:
+`extends Area2D
+
+signal collected(value: int)
+
+@export var value := 1
+
+func _ready() -> void:
+    add_to_group("coins")
+    body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D) -> void:
+    if body.is_in_group("player"):
+        collected.emit(value)
+        queue_free()`},
+        {t:'list', items:[
+          '<code>body_entered</code> للأجسام الفيزيائية مثل CharacterBody2D، و<code>area_entered</code> لمناطق Area2D أخرى.',
+          'تأكد أن <b>Mask</b> العملة يشمل طبقة اللاعب، وإلا لن تكتشفه أبداً.',
+          '<code>queue_free()</code> تحذف العقدة بأمان في نهاية الإطار الحالي.'
+        ]},
+        {t:'warn', h:'لا تغيّر خصائص الفيزياء مباشرة داخل إشارة فيزياء. لتعطيل شكل التصادم استخدم: <code>$CollisionShape2D.set_deferred("disabled", true)</code>.'},
+        {t:'challenge', h:'اجعل العملة تقفز وتختفي بنعومة قبل حذفها بدل الاختفاء المفاجئ (سنتعلم Tween بالتفصيل في الوحدة 5).', hint:'عطّل التصادم بـ set_deferred، ثم استخدم create_tween لتحريك position:y وتصفير modulate:a، ثم tween_callback(queue_free).', sol:
+`func _on_body_entered(body: Node2D) -> void:
+    if not body.is_in_group("player"):
+        return
+    collected.emit(value)
+    $CollisionShape2D.set_deferred("disabled", true)
+    var tween := create_tween().set_parallel(true)
+    tween.tween_property(self, "position:y", position.y - 30, 0.3)
+    tween.tween_property(self, "modulate:a", 0.0, 0.3)
+    tween.chain().tween_callback(queue_free)`}
+      ],
+      quiz: [
+        {q:'أي إشارة تكتشف دخول CharacterBody2D إلى Area2D؟', o:['area_entered','body_entered','pressed'], a:1, e:'body_entered للأجسام، وarea_entered للمناطق.'},
+        {q:'العملة لا تكتشف اللاعب أبداً. ما أول شيء تفحصه؟', o:['لون العملة','Mask العملة يشمل طبقة اللاعب','حجم الشاشة'], a:1, e:'الـ Mask يحدد من تراه المنطقة.'},
+        {type:'fill', q:'أكمل لتعطيل التصادم بأمان داخل إشارة فيزياء:', code:'$CollisionShape2D.____("disabled", true)', o:['set_deferred','set','call'], a:0, e:'set_deferred يؤجل التغيير لنهاية الإطار.'}
+      ]
+    },
+    {
+      id: 'u4l4', title: 'المجموعات Groups', mins: 7,
+      blocks: [
+        {t:'p', h:'المجموعة وسم تضعه على عُقد كثيرة لتتعامل معها مرة واحدة: كل الأعداء، كل العملات، كل ما يتلقى ضرراً.'},
+        {t:'code', c:
+`func _ready() -> void:
+    add_to_group("enemies")
+
+# من أي مكان في اللعبة:
+for enemy in get_tree().get_nodes_in_group("enemies"):
+    enemy.queue_free()
+
+# استدعاء دالة في كل أفراد المجموعة
+get_tree().call_group("enemies", "freeze")
+
+# عدد العملات المتبقية
+var left := get_tree().get_nodes_in_group("coins").size()
+
+# أول عضو (مفيد للاعب الوحيد)
+var player := get_tree().get_first_node_in_group("player")`},
+        {t:'list', items:[
+          'تقدر تضيف العقدة لمجموعة من المحرر: لوحة <b>Node</b> ← <b>Groups</b>.',
+          'من Godot 4.3 تقدر تعرّف مجموعات عامة بأسمائها من <b>Project Settings ← Global Groups</b>.',
+          '<code>is_in_group("player")</code> تفحص هل العقدة في المجموعة.'
+        ]},
+        {t:'tip', h:'المجموعات ممتازة للتصنيف ("كل ما يتضرر")، لكن لا تستخدمها بدل الإشارات للتواصل بين عقدتين محددتين.'}
+      ],
+      quiz: [
+        {q:'كيف تجد كل الأعداء في المشهد؟', o:['get_tree().get_nodes_in_group("enemies")','$enemies','find("enemies")'], a:0, e:'get_nodes_in_group ترجع مصفوفة بكل الأعضاء.'},
+        {q:'ماذا تفعل call_group("enemies", "freeze")؟', o:['تحذف الأعداء','تستدعي دالة freeze في كل الأعداء','تنشئ مجموعة جديدة'], a:1, e:'call_group تستدعي الدالة في كل عضو.'}
+      ]
+    },
+    {
+      id: 'u4l5', title: 'الوصول للعُقد باحتراف', mins: 9,
+      blocks: [
+        {t:'code', c:
+`@onready var sprite: Sprite2D = $Sprite2D
+@onready var score_label: Label = $UI/ScoreLabel
+@onready var health_bar: ProgressBar = %HealthBar   # اسم فريد
+
+@export var target: Node2D
+@export var bullet_scene: PackedScene
+@export_range(0, 500, 10) var speed := 200
+@export_enum("سهل", "متوسط", "صعب") var difficulty: int`},
+        {t:'list', items:[
+          '<code>$Sprite2D</code> اختصار لـ <code>get_node("Sprite2D")</code>.',
+          '<code>@onready</code> تؤجل تعيين المتغير حتى تصبح العقدة جاهزة. بدونها ستكون العقدة غير موجودة بعد.',
+          '<code>%HealthBar</code>: اسم فريد في المشهد. انقر بالزر الأيمن على العقدة واختر <b>Access as Unique Name</b>، فتصل إليها بنفس الاسم مهما نقلتها في الشجرة.',
+          '<code>@export var target: Node2D</code>: تختار العقدة من Inspector بالسحب، بدل كتابة مسار طويل.'
+        ]},
+        {t:'warn', h:'المسارات الطويلة مثل <code>$"../../Level/Player"</code> تنكسر عند أي تعديل في الشجرة. استخدم بدلها <code>@export</code> أو الأسماء الفريدة أو المجموعات.'},
+        {t:'challenge', h:'عندك عدو يحتاج يعرف مكان اللاعب. اكتب سطراً واحداً يجعلك تختار اللاعب من Inspector، ثم اجعل العدو يتجه نحوه في _physics_process.', hint:'@export var target: Node2D ثم (target.global_position - global_position).normalized().', sol:
+`extends CharacterBody2D
+
+@export var target: Node2D
+@export var speed := 120.0
+
+func _physics_process(_delta: float) -> void:
+    if target:
+        velocity = (target.global_position - global_position).normalized() * speed
+        move_and_slide()`}
+      ],
+      quiz: [
+        {q:'لماذا نكتب @onready قبل var sprite = $Sprite2D؟', o:['للزينة','لأن العُقد الأبناء لا تكون جاهزة قبل _ready','لتسريع الكود'], a:1, e:'@onready تنفذ التعيين لحظة _ready.'},
+        {q:'ما أفضل بديل لمسار طويل مثل $"../../Level/Player"؟', o:['مسار أطول','@export أو اسم فريد %','نسخ العقدة'], a:1, e:'هذه الطرق لا تنكسر عند تعديل الشجرة.'},
+        {type:'fill', q:'أكمل للوصول لعقدة باسم فريد:', code:'@onready var bar = ____HealthBar', o:['%','$','#'], a:0, e:'% للأسماء الفريدة، و$ للمسارات.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: جامع العملات',
+      steps: [
+        'انطلق من مرحلة المنصات التي بنيتها في الوحدة 3.',
+        'ضع اللاعب في مجموعة player.',
+        'اصنع coin.tscn بالسكربت من درس Area2D، وضع منها 10 نسخ في المرحلة.',
+        'أضف CanvasLayer فيه Label باسم فريد ScoreLabel، واربط سكربت المرحلة التالي.',
+        'تحدٍّ: أضف مؤقتاً تنازلياً 60 ثانية، وإذا انتهى قبل جمع كل العملات اعرض "خسرت".'
+      ],
+      code:
+`extends Node2D
+
+var score := 0
+var total := 0
+
+@onready var score_label: Label = %ScoreLabel
+
+func _ready() -> void:
+    var coins := get_tree().get_nodes_in_group("coins")
+    total = coins.size()
+    for coin in coins:
+        coin.collected.connect(_on_coin_collected)
+    _update_label()
+
+func _on_coin_collected(value: int) -> void:
+    score += value
+    _update_label()
+    if score >= total:
+        score_label.text = "جمعت كل العملات!"
+
+func _update_label() -> void:
+    score_label.text = "العملات: %d / %d" % [score, total]`
+    }
+  },
+
+  /* ================= الوحدة 5 ================= */
+  {
+    id: 'u5', icon: 'grid', color: '#e06b8b', lvl: 2,
+    title: 'بناء العالم',
+    desc: 'رسم المراحل بـ TileMapLayer، إنشاء الكائنات أثناء اللعب، المؤقتات، الرسوم المتحركة، والحركة الناعمة بـ Tween.',
+    lessons: [
+    {
+      id: 'u5l1', title: 'TileMapLayer وTileSet', mins: 11,
+      blocks: [
+        {t:'p', h:'بدل وضع آلاف الصور يدوياً، ترسم المرحلة ببلاطات صغيرة مثل الفسيفساء. من Godot 4.3 الأداة هي عقدة <code>TileMapLayer</code>، وكل طبقة (أرض، زينة، خلفية) عقدة مستقلة.'},
+        {t:'info', h:'في الدروس القديمة ستجد عقدة <code>TileMap</code> بطبقات داخلها. هذه صارت قديمة (Deprecated) منذ 4.3، واستخدم TileMapLayer بدلها.'},
+        {t:'steps', items:[
+          'أضف عقدة <code>TileMapLayer</code> وسمّها Ground.',
+          'في Inspector ← <b>Tile Set</b> ← <b>New TileSet</b>، وحدد حجم البلاطة (مثلاً 16×16).',
+          'افتح لوحة <b>TileSet</b> في الأسفل واسحب صورة البلاطات (Tilesheet)، ووافق على إنشاء البلاطات تلقائياً.',
+          'للتصادم: في مورد TileSet أضف <b>Physics Layers</b>، ثم ارسم مضلع التصادم لكل بلاطة أرض من تبويب Paint.',
+          'افتح لوحة <b>TileMap</b> وارسم المرحلة بالقلم أو أداة المستطيل.'
+        ]},
+        {t:'tip', h:'لألعاب Pixel Art اجعل الصور حادة: <b>Project Settings ← Rendering ← Textures ← Default Texture Filter = Nearest</b>.'},
+        {t:'h', h:'التحكم بالبلاطات من الكود'},
+        {t:'code', c:
+`@onready var ground: TileMapLayer = $Ground
+
+func _ready() -> void:
+    # ضع البلاطة (1,0) من المصدر 0 في الخانة (3,5)
+    ground.set_cell(Vector2i(3, 5), 0, Vector2i(1, 0))
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseButton and event.pressed:
+        var cell := ground.local_to_map(ground.to_local(get_global_mouse_position()))
+        ground.erase_cell(cell)   # احفر البلاطة التي ضغطت عليها`},
+        {t:'p', h:'<code>Vector2i</code> مثل Vector2 لكن بأرقام صحيحة، مناسب لإحداثيات الخانات. و<b>Terrains</b> في TileSet تجعل الحواف والزوايا تُرسم تلقائياً، جرّبها بعد أن تتقن الأساسيات.'}
+      ],
+      quiz: [
+        {q:'ما العقدة المعتمدة لرسم المراحل بالبلاط في Godot 4.3 فأحدث؟', o:['TileMap','TileMapLayer','GridMap'], a:1, e:'TileMap صارت Deprecated، وGridMap للـ 3D.'},
+        {q:'كيف تحوّل موضع الفأرة إلى خانة في الشبكة؟', o:['local_to_map','map_to_local','position.round()'], a:0, e:'local_to_map تحوّل موضعاً محلياً إلى إحداثيات خانة.'},
+        {q:'لماذا نضبط Texture Filter على Nearest؟', o:['لتصغير حجم اللعبة','لتبقى صور Pixel Art حادة بلا ضبابية','لتسريع الفيزياء'], a:1, e:'Nearest يمنع تنعيم البكسلات.'}
+      ]
+    },
+    {
+      id: 'u5l2', title: 'إنشاء الكائنات أثناء اللعب', mins: 10,
+      blocks: [
+        {t:'p', h:'الرصاص والأعداء والانفجارات تُصنع وقت اللعب من مشاهد جاهزة: تحمّل المشهد، تنشئ منه نسخة، وتضيفها للشجرة.'},
+        {t:'code', cap:'player.gd', c:
+`const BULLET := preload("res://bullet.tscn")
+
+func shoot() -> void:
+    var bullet := BULLET.instantiate()
+    get_tree().current_scene.add_child(bullet)
+    bullet.global_position = $Muzzle.global_position
+    bullet.rotation = rotation`},
+        {t:'code', cap:'bullet.gd', c:
+`extends Area2D
+
+@export var speed := 900.0
+
+func _physics_process(delta: float) -> void:
+    position += transform.x * speed * delta
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+    queue_free()`},
+        {t:'list', items:[
+          '<code>preload</code> تحمّل المشهد عند تحميل السكربت، و<code>load</code> تحمّله وقت التنفيذ.',
+          'أضفنا الرصاصة للمشهد الرئيسي وليس كابن للاعب، وإلا ستتحرك الرصاصة مع اللاعب.',
+          '<code>transform.x</code> هو اتجاه "الأمام" للعقدة حسب دورانها.',
+          'عقدة <code>VisibleOnScreenNotifier2D</code> ترسل <code>screen_exited</code> عندما تخرج الرصاصة من الشاشة فنحذفها، وإلا تتراكم آلاف الرصاصات وتبطئ اللعبة.'
+        ]},
+        {t:'tip', h:'بدل preload بمسار ثابت، تقدر تكتب <code>@export var bullet_scene: PackedScene</code> وتختار المشهد من Inspector. هذا يجعل نفس السكربت يطلق أنواع رصاص مختلفة.'},
+        {t:'challenge', h:'اجعل اللاعب يطلق ثلاث رصاصات على شكل مروحة (زاوية -15 و0 و15 درجة).', hint:'كرر الإنشاء في حلقة for على مصفوفة الزوايا، واستخدم deg_to_rad للتحويل.', sol:
+`func shoot_spread() -> void:
+    for angle in [-15, 0, 15]:
+        var bullet := BULLET.instantiate()
+        get_tree().current_scene.add_child(bullet)
+        bullet.global_position = $Muzzle.global_position
+        bullet.rotation = rotation + deg_to_rad(angle)`}
+      ],
+      quiz: [
+        {q:'ما الدالة التي تنشئ نسخة من مشهد محمّل؟', o:['instantiate()','new()','duplicate_scene()'], a:0, e:'PackedScene.instantiate() تنشئ نسخة جديدة.'},
+        {q:'لماذا لا نضيف الرصاصة كابن للاعب؟', o:['لأنها ستتحرك مع اللاعب','لأن Godot يمنع ذلك','لأنها لن تظهر'], a:0, e:'الأبناء يرثون حركة الأب.'},
+        {type:'fill', q:'أكمل لحذف الرصاصة عند خروجها من الشاشة:', code:'func _on_screen_exited() -> void:\n    ____()', o:['queue_free','hide','stop'], a:0, e:'hide تخفيها فقط وتبقى تستهلك الذاكرة.'}
+      ]
+    },
+    {
+      id: 'u5l3', title: 'المؤقتات وتوليد الأعداء', mins: 9,
+      blocks: [
+        {t:'p', h:'عقدة <code>Timer</code> ترسل <code>timeout</code> كل فترة. خصائصها المهمة: <code>wait_time</code> المدة، و<code>one_shot</code> مرة واحدة أو تكرار، و<code>autostart</code> يبدأ تلقائياً.'},
+        {t:'code', cap:'spawner.gd', c:
+`extends Node2D
+
+@export var enemy_scene: PackedScene
+@onready var spawn_timer: Timer = $SpawnTimer
+
+func _ready() -> void:
+    spawn_timer.timeout.connect(_spawn_enemy)
+    spawn_timer.start(1.5)
+
+func _spawn_enemy() -> void:
+    var enemy := enemy_scene.instantiate()
+    add_child(enemy)
+    var width := get_viewport_rect().size.x
+    enemy.position = Vector2(randf_range(0, width), -50)
+    # الصعوبة تزيد تدريجياً حتى حد أدنى
+    spawn_timer.wait_time = max(0.4, spawn_timer.wait_time * 0.97)`},
+        {t:'h', h:'انتظار سريع بدون عقدة'},
+        {t:'code', c:
+`func flash_and_respawn() -> void:
+    modulate = Color.RED
+    await get_tree().create_timer(0.2).timeout
+    modulate = Color.WHITE`},
+        {t:'tip', h:'للتوليد من حواف الشاشة استخدم <code>Path2D</code> مع <code>PathFollow2D</code>: ارسم المسار حول الشاشة، ثم <code>$Path2D/PathFollow2D.progress_ratio = randf()</code> يعطيك نقطة عشوائية عليه.'}
+      ],
+      quiz: [
+        {q:'أي خاصية تجعل المؤقت يعمل مرة واحدة فقط؟', o:['autostart','one_shot','wait_time'], a:1, e:'one_shot = true يوقفه بعد أول timeout.'},
+        {q:'ماذا يفعل السطر await get_tree().create_timer(0.2).timeout؟', o:['يوقف اللعبة كلها','ينتظر 0.2 ثانية ثم يكمل الدالة','ينشئ عقدة Timer دائمة'], a:1, e:'await توقف الدالة فقط، واللعبة تستمر.'}
+      ]
+    },
+    {
+      id: 'u5l4', title: 'الرسوم المتحركة', mins: 10,
+      blocks: [
+        {t:'h', h:'AnimatedSprite2D: إطاراً بإطار'},
+        {t:'p', h:'أنشئ في خاصية <b>Sprite Frames</b> مورداً جديداً، وأضف حركات باسم <code>idle</code> و<code>run</code> و<code>jump</code>، وضع إطارات كل حركة.'},
+        {t:'code', cap:'player.gd', c:
+`@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+func _update_animation(direction: float) -> void:
+    if not is_on_floor():
+        anim.play("jump")
+    elif direction != 0:
+        anim.play("run")
+    else:
+        anim.play("idle")
+    if direction != 0:
+        anim.flip_h = direction < 0`},
+        {t:'p', h:'استدعِ <code>_update_animation(direction)</code> في آخر <code>_physics_process</code>. استدعاء <code>play</code> لنفس الحركة كل إطار آمن ولا يعيدها من البداية.'},
+        {t:'h', h:'AnimationPlayer: حرّك أي شيء'},
+        {t:'p', h:'<code>AnimationPlayer</code> أقوى بكثير: يحرّك أي خاصية في أي عقدة (الموضع، اللون، الحجم، ظهور الأزرار) ويستدعي دوالاً في لحظات محددة. اضغط أيقونة المفتاح بجانب أي خاصية في Inspector لتضيف Keyframe.'},
+        {t:'code', c:
+`$AnimationPlayer.play("hurt")
+await $AnimationPlayer.animation_finished
+$AnimationPlayer.play("idle")`},
+        {t:'info', h:'للشخصيات المعقدة (مشي وهجوم وقفز ومزج بينها) يوجد <code>AnimationTree</code> مع آلة حالات، وسنعود له في وحدة الهندسة الاحترافية.'}
+      ],
+      quiz: [
+        {q:'كيف تقلب الشخصية لتنظر لليسار في AnimatedSprite2D؟', o:['scale.x = -1 دائماً','flip_h = true','rotation = 180'], a:1, e:'flip_h يقلب الصورة أفقياً.'},
+        {q:'أي عقدة تقدر تحرّك بها لون زر وحجمه وموضعه معاً؟', o:['AnimatedSprite2D','AnimationPlayer','Timer'], a:1, e:'AnimationPlayer يحرّك أي خاصية.'}
+      ]
+    },
+    {
+      id: 'u5l5', title: 'الحركة الناعمة بـ Tween', mins: 9,
+      blocks: [
+        {t:'p', h:'<code>Tween</code> يغيّر قيمة تدريجياً من الكود. هو سر "الإحساس الجميل" في الألعاب: زر ينبض، عملة تقفز، شاشة تتلاشى.'},
+        {t:'code', c:
+`func pop() -> void:
+    var tween := create_tween()
+    tween.tween_property(self, "scale", Vector2(1.3, 1.3), 0.1)
+    tween.tween_property(self, "scale", Vector2.ONE, 0.15)
+
+func fade_out_and_free() -> void:
+    var tween := create_tween()
+    tween.tween_property(self, "modulate:a", 0.0, 0.4)
+    tween.tween_callback(queue_free)
+
+func float_up() -> void:
+    var tween := create_tween().set_parallel(true)
+    tween.tween_property(self, "position:y", position.y - 40, 0.5) \
+        .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    tween.tween_property(self, "modulate", Color.YELLOW, 0.5)`},
+        {t:'list', items:[
+          'الخطوات تعمل بالتتابع افتراضياً، و<code>set_parallel(true)</code> يجعلها معاً.',
+          '<code>"modulate:a"</code> يحرّك جزءاً من الخاصية: الشفافية فقط.',
+          '<code>set_trans</code> و<code>set_ease</code> يغيّران شكل الحركة: ارتداد، مطاط، تسارع.',
+          'الشرطة المائلة <code>\\</code> في آخر السطر تكمل الأمر في السطر التالي.'
+        ]},
+        {t:'warn', h:'إذا شغلت Tween جديداً على نفس الخاصية والقديم لم ينتهِ، سيتعاركان. احفظ الـ Tween في متغير وأوقفه أولاً: <code>if tween: tween.kill()</code>.'}
+      ],
+      quiz: [
+        {q:'كيف تجعل خطوات Tween تعمل في نفس الوقت؟', o:['set_parallel(true)','set_loops()','chain()'], a:0, e:'set_parallel يجعل الخطوات متوازية.'},
+        {q:'ماذا يحرّك "modulate:a"؟', o:['اللون كله','الشفافية فقط','الحجم'], a:1, e:'a هي قناة الشفافية Alpha.'},
+        {type:'fill', q:'أكمل لحذف العقدة بعد انتهاء التلاشي:', code:'tween.tween_property(self, "modulate:a", 0.0, 0.4)\ntween.____(queue_free)', o:['tween_callback','tween_method','connect'], a:0, e:'tween_callback تستدعي دالة في دورها من التسلسل.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: تفادَ النيازك',
+      steps: [
+        'لاعب بمنظور علوي يتحرك في أربعة اتجاهات (من الوحدة 3)، وضعه في مجموعة player.',
+        'اصنع meteor.tscn: Area2D مع صورة وشكل تصادم والسكربت التالي.',
+        'اصنع مولّداً بـ Timer يُسقط النيازك من أعلى، ويزيد السرعة تدريجياً.',
+        'اعرض الزمن الذي صمدته كنقاط في Label.',
+        'أضف Tween لنبض النقاط كل 10 ثوانٍ، واهتزاز كاميرا عند الخسارة.',
+        'تحدٍّ: نيزك ذهبي نادر يعطي درعاً لمدة 3 ثوانٍ.'
+      ],
+      code:
+`extends Area2D
+
+@export var speed := 250.0
+
+func _ready() -> void:
+    body_entered.connect(_on_body_entered)
+    speed *= randf_range(0.8, 1.5)
+
+func _physics_process(delta: float) -> void:
+    position.y += speed * delta
+    rotation += 2.0 * delta
+    if position.y > get_viewport_rect().size.y + 100:
+        queue_free()
+
+func _on_body_entered(body: Node2D) -> void:
+    if body.is_in_group("player"):
+        get_tree().reload_current_scene()`
+    }
+  },
+
   /* ================= الوحدات القادمة ================= */
-  { id:'u4', icon:'signal', color:'#b48be0', soon:true,
-    title:'التواصل بين العُقد',
-    desc:'الإشارات المدمجة والمخصصة، Area2D، المجموعات، و@onready والمسارات $ و%.',
-    lessons:[
-      {id:'u4l1', title:'الإشارات Signals'},
-      {id:'u4l2', title:'إشارات من صنعك: signal و emit'},
-      {id:'u4l3', title:'Area2D وجمع العملات'},
-      {id:'u4l4', title:'المجموعات Groups'},
-      {id:'u4l5', title:'@onready والوصول للعُقد بـ $ و %'}
-    ], project:{title:'مشروع: اجمع كل العملات', steps:[]}
-  },
-  { id:'u5', icon:'grid', color:'#e06b8b', soon:true,
-    title:'بناء العالم',
-    desc:'TileMapLayer، إنشاء الكائنات أثناء اللعب، المؤقتات، الرسوم المتحركة، وTween.',
-    lessons:[
-      {id:'u5l1', title:'TileMapLayer وTileSet'},
-      {id:'u5l2', title:'preload و instantiate و queue_free'},
-      {id:'u5l3', title:'Timer وتوليد الأعداء'},
-      {id:'u5l4', title:'AnimatedSprite2D وAnimationPlayer'},
-      {id:'u5l5', title:'الحركة الناعمة بـ Tween'}
-    ], project:{title:'مشروع: لعبة تفادي', steps:[]}
-  },
-  { id:'u6', icon:'layout', color:'#4fc1c9', soon:true,
+  { id:'u6', icon:'layout', color:'#4fc1c9', soon:true, lvl:2,
     title:'الواجهات والصوت',
-    desc:'Control والحاويات، HUD، القوائم وتبديل المشاهد، الصوت، وAutoload.',
+    desc:'Control والحاويات، شاشة المعلومات HUD، القوائم وتبديل المشاهد، الصوت والموسيقى، وAutoload.',
     lessons:[
       {id:'u6l1', title:'Control والحاويات Containers'},
       {id:'u6l2', title:'شاشة المعلومات HUD بـ CanvasLayer'},
-      {id:'u6l3', title:'القوائم وتبديل المشاهد'},
-      {id:'u6l4', title:'الصوت والموسيقى'},
-      {id:'u6l5', title:'Autoload: بيانات عامة لكل اللعبة'}
-    ], project:{title:'مشروع: قائمة رئيسية وHUD', steps:[]}
+      {id:'u6l3', title:'القوائم والإيقاف المؤقت وتبديل المشاهد'},
+      {id:'u6l4', title:'الصوت والموسيقى وقنوات الصوت Bus'},
+      {id:'u6l5', title:'Autoload: بيانات عامة لكل اللعبة'},
+      {id:'u6l6', title:'الثيمات Theme وتصميم واجهة عربية'}
+    ], project:{title:'مشروع: قائمة رئيسية وإعدادات وإيقاف مؤقت للعبة النيازك', steps:[]}
   },
-  { id:'u7', icon:'phone', color:'#8fbf4f', soon:true,
+  { id:'u7', icon:'phone', color:'#8fbf4f', soon:true, lvl:2,
     title:'الحفظ والهاتف والنشر',
-    desc:'حفظ البيانات، Resources مخصصة، التحكم باللمس، والتصدير لأندرويد.',
+    desc:'حفظ البيانات، Resources مخصصة، التحكم باللمس، والتصدير لأندرويد والنشر على Google Play.',
     lessons:[
       {id:'u7l1', title:'الحفظ والتحميل بـ FileAccess وJSON'},
       {id:'u7l2', title:'Resources من صنعك'},
-      {id:'u7l3', title:'التحكم باللمس'},
-      {id:'u7l4', title:'التصدير لأندرويد خطوة بخطوة'},
-      {id:'u7l5', title:'تحسين الأداء على الهاتف'}
-    ], project:{title:'مشروع: لعبتك على هاتفك', steps:[]}
+      {id:'u7l3', title:'التحكم باللمس وعصا التحكم الافتراضية'},
+      {id:'u7l4', title:'شاشات الهواتف المختلفة: Stretch والأبعاد'},
+      {id:'u7l5', title:'التصدير لأندرويد خطوة بخطوة'},
+      {id:'u7l6', title:'النشر على Google Play و itch.io'}
+    ], project:{title:'لعبة لمعرض أعمالك: نسخة الهاتف من تفادَ النيازك', steps:[]}
   },
-  { id:'u8', icon:'flag', color:'#f0c24b', soon:true, final:true,
-    title:'مشروع التخرج: لعبة استراتيجية مصغّرة',
-    desc:'تحديد الوحدات بالسحب، التنقل الذكي بـ NavigationAgent2D، الموارد، عدو بسيط، والتصدير.',
+  { id:'u8', icon:'layers', color:'#5b8def', soon:true, lvl:3,
+    title:'هندسة الألعاب الاحترافية',
+    desc:'آلة الحالات، التصميم بالمكوّنات، ناقل الأحداث، الوراثة وclass_name، وتنظيم المشاريع الكبيرة.',
     lessons:[
-      {id:'u8l1', title:'تخطيط اللعبة وهيكل المشاهد'},
-      {id:'u8l2', title:'تحديد الوحدات بالسحب'},
-      {id:'u8l3', title:'التنقل بـ NavigationRegion2D وNavigationAgent2D'},
-      {id:'u8l4', title:'الموارد والاقتصاد'},
-      {id:'u8l5', title:'العدو والقتال البسيط'},
-      {id:'u8l6', title:'اللمسات الأخيرة والتصدير'}
+      {id:'u8l1', title:'تنظيم مشروع كبير: المجلدات والتسمية'},
+      {id:'u8l2', title:'آلة الحالات State Machine'},
+      {id:'u8l3', title:'التصميم بالمكوّنات Composition'},
+      {id:'u8l4', title:'ناقل الأحداث Event Bus'},
+      {id:'u8l5', title:'class_name والوراثة والواجهات'},
+      {id:'u8l6', title:'AnimationTree وآلة حالات الحركة'}
+    ], project:{title:'لعبة لمعرض أعمالك: مغامرة جانبية بشخصية متعددة الحالات', steps:[]}
+  },
+  { id:'u9', icon:'bug', color:'#e58a5a', soon:true, lvl:3,
+    title:'التصحيح والأداء',
+    desc:'المصحح ونقاط التوقف، قراءة الأخطاء، الـ Profiler، إعادة استخدام الكائنات، وتحسين الأداء على الهواتف الضعيفة.',
+    lessons:[
+      {id:'u9l1', title:'المصحح Debugger ونقاط التوقف'},
+      {id:'u9l2', title:'قراءة الأخطاء وإصلاح أشهرها'},
+      {id:'u9l3', title:'Profiler والـ Monitors'},
+      {id:'u9l4', title:'إعادة الاستخدام Object Pooling'},
+      {id:'u9l5', title:'تحسين الأداء على الهاتف'}
+    ], project:{title:'تحدي: خذ لعبة بطيئة واجعلها 60 إطاراً', steps:[]}
+  },
+  { id:'u10', icon:'sparkle', color:'#d36bd8', soon:true, lvl:3,
+    title:'المؤثرات والشيدر',
+    desc:'الجسيمات، الإضاءة ثنائية الأبعاد، أساسيات لغة الشيدر، و"Game Feel" الذي يميز اللعبة الاحترافية.',
+    lessons:[
+      {id:'u10l1', title:'الجسيمات GPUParticles2D'},
+      {id:'u10l2', title:'الإضاءة والظلال في 2D'},
+      {id:'u10l3', title:'أول شيدر: لغة Godot Shading'},
+      {id:'u10l4', title:'شيدرات عملية: وميض الضرر، الحدود، الماء'},
+      {id:'u10l5', title:'Game Feel: الإحساس الذي يبيع اللعبة'}
+    ], project:{title:'تحدي: حوّل لعبة النيازك إلى لعبة "تحس بيها"', steps:[]}
+  },
+  { id:'u11', icon:'brain', color:'#4fc28a', soon:true, lvl:3,
+    title:'ذكاء الأعداء',
+    desc:'التنقل الذكي بـ NavigationAgent2D، آلة حالات الأعداء، الرؤية بـ RayCast2D، وتجنّب الزحام.',
+    lessons:[
+      {id:'u11l1', title:'التنقل بـ NavigationRegion2D وNavigationAgent2D'},
+      {id:'u11l2', title:'عدو بحالات: حراسة، مطاردة، هجوم'},
+      {id:'u11l3', title:'الرؤية بـ RayCast2D'},
+      {id:'u11l4', title:'تجنّب الزحام Avoidance'},
+      {id:'u11l5', title:'موازنة الصعوبة'}
+    ], project:{title:'لعبة لمعرض أعمالك: تسلل وحراس أذكياء', steps:[]}
+  },
+  { id:'u12', icon:'flag', color:'#f0c24b', soon:true, final:true, lvl:3,
+    title:'مشروع التخرج: لعبة استراتيجية مصغّرة',
+    desc:'تحديد الوحدات بالسحب، أوامر الحركة والتنقل، الموارد والبناء، عدو بسيط، ثم التصدير والنشر.',
+    lessons:[
+      {id:'u12l1', title:'تصميم اللعبة وهيكل المشاهد'},
+      {id:'u12l2', title:'الكاميرا الاستراتيجية والتحديد بالسحب'},
+      {id:'u12l3', title:'أوامر الحركة والتشكيلات'},
+      {id:'u12l4', title:'الموارد والمباني والإنتاج'},
+      {id:'u12l5', title:'العدو والقتال'},
+      {id:'u12l6', title:'الواجهة والحفظ والتصدير'},
+      {id:'u12l7', title:'النشر وصفحة المتجر'}
     ], project:{title:'مشروع التخرج', steps:[]}
   }
   ]
@@ -1020,35 +1762,134 @@ const NODES_REF = [
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
+const ar = n => Number(n).toLocaleString('ar-EG');
+const VERSION = '1.1.0';
 
-/* ---------- الحالة ---------- */
+/* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
-const S = Object.assign({done:{}, quiz:{}, proj:{}, xp:0, streak:0, lastDay:'', theme:'dark', fs:1, last:null}, JSON.parse(localStorage.getItem(KEY) || '{}'));
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const DEF = {done:{}, quiz:{}, proj:{}, ch:{}, xp:0, streak:0, best:0, lastDay:'', days:{}, qa:{r:0, t:0},
+  theme:'dark', fs:1, goal:50, haptic:true, motion:true, last:null, ach:{}};
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+for (const k of ['done','quiz','proj','ch','days','ach']) if (typeof S[k] !== 'object' || !S[k]) S[k] = {};
+if (!S.qa) S.qa = {r:0, t:0};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const dayKey = (d = new Date()) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
 
-/* كل الدروس المكتوبة بالترتيب */
+const UNITS = COURSE.units;
 const ALL = [];
-COURSE.units.forEach((u, ui) => u.lessons.forEach((l, li) => ALL.push({u, ui, l, li})));
+UNITS.forEach((u, ui) => u.lessons.forEach((l, li) => ALL.push({u, ui, l, li})));
 const READY = ALL.filter(x => !x.u.soon);
-const isUnlocked = id => {
-  const i = READY.findIndex(x => x.l.id === id);
-  return i === 0 || (i > 0 && S.done[READY[i - 1].l.id]);
-};
+const CHALLENGES = [];
+READY.forEach(x => x.l.blocks.forEach((b, bi) => { if (b.t === 'challenge') CHALLENGES.push(x.l.id + ':' + bi); }));
+const isUnlocked = id => { const i = READY.findIndex(x => x.l.id === id); return i === 0 || (i > 0 && !!S.done[READY[i - 1].l.id]); };
 const nextLesson = () => READY.find(x => !S.done[x.l.id]);
+const unitPct = u => u.lessons.filter(l => S.done[l.id]).length / u.lessons.length;
 const level = xp => Math.floor(xp / 100) + 1;
+const RANKS = [[1,'مستكشف'],[3,'متدرّب'],[6,'صانع ألعاب'],[10,'مطوّر محترف'],[15,'خبير Godot']];
+const rank = lv => RANKS.filter(r => lv >= r[0]).pop()[1];
+const LEVELS = {
+  1:{name:'مبتدئ', sub:'المحرك واللغة والحركة. تخرج منه بلعبة منصات.'},
+  2:{name:'متوسط', sub:'التواصل بين العُقد وبناء العوالم والواجهات والنشر.'},
+  3:{name:'محترف', sub:'الهندسة والأداء والمؤثرات والذكاء، ثم مشروع التخرج.'}
+};
+const DAYS_AR = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const TIPS = [
+  'اضغط <code>F1</code> داخل محرر Godot وابحث عن أي عقدة لتقرأ توثيقها كاملاً بدون إنترنت.',
+  'اكتب الأنواع دائماً: <code>var speed: float = 200.0</code>. المحرر يكتشف أخطاءك قبل التشغيل ويقترح عليك أكثر.',
+  'اضغط <code>F6</code> لتشغيل المشهد المفتوح فقط بدل اللعبة كاملة. أسرع طريقة لتجربة جزء واحد.',
+  'استخدم <code>print_debug()</code> بدل <code>print()</code> لترى رقم السطر والملف مع الرسالة.',
+  'سمِّ العُقد بأسماء واضحة مثل <code>Player</code> و<code>HitBox</code>. بعد شهر ستشكر نفسك.',
+  'اجعل كل مشهد يعمل وحده إن أمكن. هذا يجعل اختباره وإعادة استخدامه أسهل بكثير.',
+  'احفظ مشروعك في Git من أول يوم، حتى لو كنت وحدك. التراجع عن خطأ كبير يصبح سطراً واحداً.',
+  'الإشارات للأعلى والاستدعاء للأسفل. هذه القاعدة وحدها تحل نصف مشاكل التنظيم.'
+];
+const ACH = [
+  {id:'first', ic:'rocket', t:'الخطوة الأولى', d:'أكمل أول درس', ok:() => Object.keys(S.done).length >= 1},
+  {id:'ten', ic:'book', t:'قارئ نهِم', d:'أكمل 10 دروس', ok:() => Object.keys(S.done).length >= 10},
+  {id:'unit', ic:'flag', t:'وحدة كاملة', d:'أكمل وحدة كاملة', ok:() => UNITS.some(u => !u.soon && unitPct(u) === 1)},
+  {id:'perfect', ic:'target', t:'دقيق', d:'علامة كاملة في اختبار', ok:() => READY.some(x => S.quiz[x.l.id] === x.l.quiz.length)},
+  {id:'perfect5', ic:'gem', t:'لا يخطئ', d:'5 علامات كاملة', ok:() => READY.filter(x => S.quiz[x.l.id] === x.l.quiz.length).length >= 5},
+  {id:'chal', ic:'sword', t:'محارب التحديات', d:'حل 3 تحديات', ok:() => Object.keys(S.ch).length >= 3},
+  {id:'proj', ic:'tool', t:'صانع', d:'أكمل مشروع وحدة', ok:() => UNITS.some(u => u.project && u.project.steps.length && u.project.steps.every((_, i) => (S.proj[u.id] || [])[i]))},
+  {id:'streak3', ic:'fire', t:'مواظب', d:'3 أيام متتالية', ok:() => S.best >= 3},
+  {id:'streak7', ic:'fire', t:'أسبوع كامل', d:'7 أيام متتالية', ok:() => S.best >= 7},
+  {id:'xp500', ic:'star', t:'500 نقطة', d:'اجمع 500 XP', ok:() => S.xp >= 500},
+  {id:'lv1', ic:'trophy', t:'تخرّجت مبتدئاً', d:'أكمل مستوى المبتدئ', ok:() => UNITS.filter(u => u.lvl === 1).every(u => unitPct(u) === 1)},
+  {id:'xp2000', ic:'trophy', t:'نخبة', d:'اجمع 2000 XP', ok:() => S.xp >= 2000}
+];
 
+/* ============ أدوات ============ */
+const reduce = () => !S.motion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buzz(p){ if (S.haptic && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
 function applyPrefs(){
-  document.documentElement.classList.toggle('light', S.theme === 'light');
+  const light = S.theme === 'light' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.classList.toggle('light', light);
+  document.documentElement.classList.toggle('still', !S.motion);
   document.documentElement.style.setProperty('--fs', S.fs);
-  $('meta[name=theme-color]').content = S.theme === 'light' ? '#f3f6fb' : '#0b1522';
+  $('meta[name=theme-color]').content = light ? '#eef3f8' : '#0e1a2b';
+}
+function bumpStreak(){
+  const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+  if (S.lastDay === today) return;
+  S.streak = S.lastDay === dayKey(y) ? S.streak + 1 : 1;
+  S.lastDay = today;
+  S.best = Math.max(S.best || 0, S.streak);
+}
+function liveStreak(){
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  return (S.lastDay === dayKey() || S.lastDay === dayKey(y)) ? S.streak : 0;
+}
+function addXP(n){
+  if (n <= 0) return;
+  S.xp += n;
+  const k = dayKey(); S.days[k] = (S.days[k] || 0) + n;
+  bumpStreak();
+}
+function checkAch(){
+  const fresh = ACH.filter(a => !S.ach[a.id] && a.ok());
+  fresh.forEach(a => S.ach[a.id] = Date.now());
+  if (fresh.length){ save(); setTimeout(() => toast('إنجاز جديد: ' + fresh[0].t, 'trophy'), 900); }
+}
+let tt;
+function toast(t, ic = 'check'){
+  const e = $('#toast'); e.innerHTML = icon(ic) + esc(t); e.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2000);
+}
+function ringSVG(pct, color, size = 86, sw = 9){
+  const r = 50 - sw / 2 - 1, c = 2 * Math.PI * r;
+  return `<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${r}" style="stroke-width:${sw}"/>
+    <circle class="fg" cx="50" cy="50" r="${r}" style="stroke:${color};stroke-width:${sw};stroke-dasharray:${c};stroke-dashoffset:${c}" data-off="${c * (1 - Math.min(1, pct))}"/></svg>`;
+}
+function animateIn(root){
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('.ring .fg', root).forEach(el => el.style.strokeDashoffset = el.dataset.off);
+    $$('[data-count]', root).forEach(el => {
+      const to = +el.dataset.count, suf = el.dataset.suf || '';
+      if (reduce() || to === 0){ el.textContent = ar(to) + suf; return; }
+      const t0 = performance.now(), dur = 900;
+      const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = ar(Math.round(to * e)) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }));
+}
+async function copyText(t, btn){
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) {} a.remove(); }
+  buzz(10);
+  if (btn){ btn.classList.add('ok'); btn.innerHTML = icon('check') + 'نُسخ'; setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = icon('copy') + 'نسخ'; }, 1500); }
+  else toast('تم النسخ');
 }
 
-/* ---------- تلوين GDScript ---------- */
+/* ============ تلوين GDScript ============ */
 const KW = new Set('if elif else for while match break continue pass return class class_name extends is in as self signal func static const enum var breakpoint preload await yield assert void and or not super true false null PI TAU INF NAN'.split(' '));
-const BUILTIN_FN = new Set('print str int float bool len range min max clamp abs sign lerp randf randi randf_range randi_range move_toward sin cos sqrt pow round floor ceil push_error push_warning load is_instance_valid typeof'.split(' '));
+const BUILTIN_FN = new Set('print str int float bool len range min max clamp abs sign lerp randf randi randf_range randi_range move_toward sin cos sqrt pow round floor ceil push_error push_warning load is_instance_valid typeof deg_to_rad rad_to_deg print_debug'.split(' '));
 function hl(code, lang){
   const out = [];
   const re = lang === 'sh'
@@ -1084,138 +1925,245 @@ let codeStore = [];
 function codeBox(c, cap, lang){
   const src = toTabs(c);
   const id = codeStore.push(src) - 1;
-  return `<div class="codebox"><div class="codehead"><span class="dots"><i></i><i></i><i></i></span>
-    <span class="cap">${esc(cap || (lang === 'sh' ? 'terminal' : 'GDScript'))}</span>
+  return `<div class="codebox"><div class="codehead"><span class="cap">${esc(cap || (lang === 'sh' ? 'terminal' : 'script.gd'))}</span>
+    <span class="lang">${lang === 'sh' ? 'shell' : 'GDScript'}</span>
     <button class="copy" data-copy="${id}">${icon('copy')}نسخ</button></div><pre>${hl(src, lang)}</pre></div>`;
 }
-async function copyText(t){
-  try { await navigator.clipboard.writeText(t); }
-  catch(e){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
-  toast('تم النسخ');
-}
 
-/* ---------- التنقل ---------- */
+/* ============ التنقل ============ */
+const TABS = ['home','path','stats','ref','set'];
 const stack = [];
-let cur = {name:'home'};
-function show(name, arg, push = true){
-  if (push && cur) stack.push(cur);
+let cur = null;
+function show(name, arg, dir = 'fwd'){
+  if (dir === 'fwd' && cur) stack.push(cur);
   cur = {name, arg};
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  closeDrawer(true);
+  codeStore = [];
+  $$('.screen').forEach(s => { s.classList.remove('on','in-fwd','in-back','in-tab'); });
+  const el = $('#s-' + name);
+  ({home:renderHome, path:renderPath, unit:renderUnit, lesson:renderLesson, stats:renderStats, ref:renderRef, set:renderSet, about:renderAbout})[name](arg, el);
+  el.classList.add('on');
+  if (!reduce()) el.classList.add('in-' + dir);
   document.body.classList.toggle('reading', name === 'lesson');
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
-  ({home:renderHome, unit:renderUnit, lesson:renderLesson, ref:renderRef, set:renderSet})[name](arg);
+  const tabName = TABS.includes(name) ? name : (name === 'unit' ? 'path' : (cur && stackRoot()));
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
+  movePill();
   window.scrollTo(0, 0);
+  animateIn(el);
+}
+function stackRoot(){ const r = stack.find(s => TABS.includes(s.name)); return r ? r.name : 'home'; }
+function movePill(){
+  const on = $('.nav button.on'), pill = $('#pill');
+  if (!on){ pill.style.width = '0'; return; }
+  const w = on.offsetWidth - 12;
+  pill.style.width = w + 'px';
+  pill.style.transform = `translateX(${on.offsetLeft + 6}px)`;
+  pill.style.left = '0';
 }
 function back(){
   if ($('#ov').classList.contains('on')){ closeSheet(); return true; }
-  if (!stack.length) return false;
-  const p = stack.pop(); show(p.name, p.arg, false); return true;
+  if ($('#drawer').classList.contains('on')){ closeDrawer(); return true; }
+  if (!stack.length){
+    if (cur && cur.name !== 'home'){ tab('home'); return true; }
+    return false;
+  }
+  const p = stack.pop(); show(p.name, p.arg, 'back'); return true;
 }
-function tab(name){ stack.length = 0; show(name, null, false); }
-const topbar = (title, withBack = true, extra = '') =>
-  `<div class="topbar">${withBack ? `<button class="iconbtn" data-act="back" aria-label="رجوع">${icon('back')}</button>` : ''}<h1>${title}</h1>${extra}</div>`;
+function tab(name){ stack.length = 0; show(name, null, 'tab'); }
+const mainTop = (title, extra = '') => `<header class="top"><button class="ibtn" data-act="drawer" aria-label="القائمة">${icon('menu')}</button><h1>${title}</h1>${extra}</header>`;
+const subTop = (title, extra = '') => `<header class="top lined"><button class="ibtn" data-act="back" aria-label="رجوع">${icon('back')}</button><h1>${title}</h1>${extra}</header>`;
+const streakChip = () => `<span class="chip sand">${icon('fire','i s')}${ar(liveStreak())}</span>`;
 
-/* ---------- الرئيسية ---------- */
-function renderHome(){
-  const doneCount = READY.filter(x => S.done[x.l.id]).length;
-  const nx = nextLesson();
+/* ============ القائمة الجانبية ============ */
+function renderDrawer(){
   const lv = level(S.xp), inLv = S.xp % 100;
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? 'صباح الخير' : 'مساء الخير';
-  let h = `<div class="hero">
-    <div class="hi">${greet} 👋</div>
-    <h2>${doneCount ? 'واصل رحلتك في Godot' : 'ابدأ رحلتك لصناعة الألعاب'}</h2>
-    <div class="stats">
-      <div class="stat"><b>${lv}</b><span>المستوى</span></div>
-      <div class="stat"><b>${S.xp}</b><span>نقاط XP</span></div>
-      <div class="stat"><b>${S.streak}</b><span>أيام متتالية</span></div>
-    </div>
-    <div class="xpbar"><i style="width:${inLv}%"></i></div>
-    <div class="xpmeta"><span>${doneCount} من ${ALL.length} درساً</span><span>${100 - inLv} XP للمستوى ${lv + 1}</span></div>
-    ${nx ? `<button class="cta" data-lesson="${nx.l.id}">${icon('play')}${doneCount ? 'تابع' : 'ابدأ'}: ${esc(nx.l.title)}</button>`
-         : `<button class="cta" data-unit="u4">${icon('star')}أكملت كل المتاح! الوحدات القادمة قريباً</button>`}
-  </div>
-  <div class="sec-title"><h3>مسار التعلّم</h3><span>${COURSE.version}</span></div>`;
-  COURSE.units.forEach((u, i) => {
-    const total = u.lessons.length, d = u.lessons.filter(l => S.done[l.id]).length;
-    h += `<button class="unit ${u.soon ? 'soon' : ''} ${u.final ? 'final' : ''}" data-unit="${u.id}">
-      ${u.soon ? `<span class="tag">قريباً</span>` : (d === total ? `<span class="tag" style="color:var(--good)">مكتملة</span>` : '')}
-      <span class="badge" style="background:linear-gradient(145deg,${u.color},${u.color}aa)">${icon(u.icon)}</span>
-      <span class="meta"><span class="num">${u.final ? 'المشروع النهائي' : 'الوحدة ' + (i + 1)} · ${total} دروس</span>
-        <h4>${esc(u.title)}</h4><p>${esc(u.desc)}</p>
-        ${u.soon ? '' : `<div class="prog"><i style="width:${d / total * 100}%;background:${u.color}"></i></div>`}
-      </span></button>`;
+  const active = cur ? (TABS.includes(cur.name) || cur.name === 'about' ? cur.name : stackRoot()) : 'home';
+  const item = (id, ic, t) => `<button class="ditem ${active === id ? 'on' : ''}" data-${id === 'about' ? 'go' : 'tab'}="${id}">${icon(ic)}${t}</button>`;
+  $('#drawer').innerHTML = `<div class="dhead">${logo('mark')}<h3>جودو نايل</h3><p>من الصفر إلى مطوّر ألعاب محترف</p>
+    <div class="dlvl"><span>المستوى ${ar(lv)}</span><div class="bar"><i style="width:${inLv}%"></i></div><span>${rank(lv)}</span></div></div>
+    <nav class="dnav">
+      ${item('home','home','الرئيسية')}${item('path','route','مسار التعلّم')}${item('stats','chart','الإحصائيات والإنجازات')}
+      ${item('ref','book','المرجع السريع')}${item('set','gear','الإعدادات')}
+      <div class="dsep"></div>
+      ${item('about','info','عن التطبيق')}
+      <button class="ditem" data-act="share">${icon('share')}شارك التطبيق</button>
+    </nav>
+    <div class="dfoot">الإصدار ${VERSION} · بدون إعلانات وبدون حساب</div>`;
+}
+function openDrawer(){ renderDrawer(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); buzz(8); }
+function closeDrawer(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); }
+
+/* ============ الرئيسية ============ */
+function renderHome(_, el){
+  const doneCount = Object.keys(S.done).filter(id => READY.some(x => x.l.id === id)).length;
+  const nx = nextLesson();
+  const h = new Date().getHours();
+  const greet = h < 5 ? 'سهرانة؟ خلّها مثمرة' : h < 12 ? 'صباح الخير' : h < 17 ? 'نهارك سعيد' : 'مساء الخير';
+  const todayXP = S.days[dayKey()] || 0, goalPct = todayXP / S.goal;
+  const lv = level(S.xp);
+  let out = mainTop('جودو نايل', streakChip());
+  out += `<div class="greet"><small>${greet}</small><h2>${doneCount ? 'خطوة اليوم تقرّبك من لعبتك الأولى' : 'ابدأ رحلتك لتصبح مطوّر ألعاب'}</h2></div>`;
+  if (nx){
+    const u = nx.u, done = u.lessons.filter(l => S.done[l.id]).length;
+    out += `<button class="cont press" style="--c:${u.color}" data-lesson="${nx.l.id}">
+      <svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40c50-22 100-22 150 0s100 22 150 0 70-18 100-8v38H0z" fill="#fff"/></svg>
+      <div class="where">${u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(nx.ui + 1)} · الدرس ${ar(nx.li + 1)} من ${ar(u.lessons.length)}</div>
+      <h3>${esc(nx.l.title)}</h3>
+      <div class="row"><div class="pbar"><i style="width:${done / u.lessons.length * 100}%"></i></div><span class="go">${icon('play')}</span></div>
+      <small>${esc(u.title)} · ${ar(nx.l.mins)} دقائق · ${doneCount ? 'تابع من حيث توقفت' : 'ابدأ الآن'}</small></button>`;
+  } else {
+    out += `<button class="cont press" style="--c:#24935c" data-tab="path"><div class="where">أحسنت</div><h3>أكملت كل الدروس المتاحة</h3><small>وحدات جديدة تصلك في التحديثات القادمة. راجع التحديات في المسار.</small></button>`;
+  }
+  out += `<div class="card today">
+    <div class="ring">${ringSVG(goalPct, 'var(--sand)')}<div class="mid"><div><b data-count="${todayXP}">0</b><br><span>من ${ar(S.goal)} XP</span></div></div></div>
+    <div class="tstats">
+      <div class="tstat sand"><b data-count="${liveStreak()}">0</b><span>أيام متتالية</span></div>
+      <div class="tstat"><b data-count="${lv}">0</b><span>المستوى: ${rank(lv)}</span></div>
+      <div class="tstat"><b data-count="${doneCount}">0</b><span>درساً مكتملاً</span></div>
+      <div class="tstat"><b data-count="${S.xp}">0</b><span>نقاط XP</span></div>
+    </div></div>`;
+  out += `<div class="sect"><h3>مستواك في المسار</h3><button data-tab="path">عرض المسار</button></div><div class="levels">`;
+  [1,2,3].forEach(n => {
+    const ls = READY.filter(x => x.u.lvl === n), all = ALL.filter(x => x.u.lvl === n);
+    const d = ls.filter(x => S.done[x.l.id]).length, p = all.length ? d / all.length : 0;
+    const isCur = nx && nx.u.lvl === n;
+    out += `<button class="lvseg press ${isCur ? 'cur' : ''} ${p === 1 ? 'done' : ''}" data-tab="path"><b>${LEVELS[n].name}</b><span>${ar(d)} / ${ar(all.length)} درساً</span><div class="bar"><i style="width:${p * 100}%"></i></div></button>`;
   });
-  h += `<div class="foot">جودو نايل · محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
-  $('#s-home').innerHTML = h;
+  out += `</div>`;
+  const tip = TIPS[(new Date().getDate() + new Date().getMonth()) % TIPS.length];
+  out += `<div class="sect"><h3>نصيحة اليوم</h3></div><div class="card tipcard"><div class="h">${icon('bulb','i s')}من خبرة المطورين</div><p>${tip}</p></div>`;
+  const got = ACH.filter(a => S.ach[a.id]).sort((a, b) => S.ach[b.id] - S.ach[a.id]).slice(0, 6);
+  out += `<div class="sect"><h3>إنجازاتك</h3><button data-tab="stats">الكل (${ar(Object.keys(S.ach).length)}/${ar(ACH.length)})</button></div>`;
+  out += got.length ? `<div class="badges-row">${got.map(a => achHTML(a, true)).join('')}</div>`
+    : `<div class="card" style="margin:0 16px;padding:16px;display:flex;gap:12px;align-items:center">${icon('trophy')}<span class="muted" style="font-size:.9em">أكمل أول درس لتفتح أول إنجاز. أمامك ${ar(ACH.length)} إنجازاً.</span></div>`;
+  out += `<div class="foot">جودو نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
+  el.innerHTML = out;
+}
+const achHTML = (a, on) => `<div class="ach ${on ? '' : 'off'}"><div class="ic">${icon(on ? a.ic : 'lock')}</div><b>${a.t}</b><span>${a.d}</span></div>`;
+
+/* ============ المسار ============ */
+let pathDrawn = false;
+function renderPath(_, el){
+  const nx = nextLesson();
+  let out = mainTop('مسار التعلّم', `<span class="chip nile">${ar(UNITS.length)} وحدة</span>`);
+  out += `<div class="pad muted" style="font-size:.9em">ثلاثة مستويات، وفي كل وحدة دروس واختبارات وتحديات ولعبة تضيفها لمعرض أعمالك.</div>`;
+  let k = 0;
+  [1,2,3].forEach(n => {
+    const us = UNITS.filter(u => u.lvl === n);
+    const all = ALL.filter(x => x.u.lvl === n), d = all.filter(x => S.done[x.l.id]).length;
+    const isCur = nx && nx.u.lvl === n, done = d === all.length;
+    out += `<div class="lvhead ${isCur ? 'cur' : ''} ${done ? 'done' : ''}"><span class="n">${done ? icon('check') : ar(n)}</span>
+      <div><h3>المستوى ${['','الأول','الثاني','الثالث'][n]}: ${LEVELS[n].name}</h3><p>${LEVELS[n].sub}</p></div></div>`;
+    const STEP = 128, TOP = 70, H = TOP * 2 + (us.length - 1) * STEP;
+    const pts = us.map((u, i) => ({x: i % 2 ? 30 : 70, y: TOP + i * STEP}));
+    let dpath = `M ${pts[0].x} ${pts[0].y - 40}` + ` L ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++){ const a = pts[i - 1], b = pts[i]; dpath += ` C ${a.x} ${a.y + STEP * .55} ${b.x} ${b.y - STEP * .55} ${b.x} ${b.y}`; }
+    dpath += ` L ${pts[pts.length - 1].x} ${pts[pts.length - 1].y + 40}`;
+    let lit = 0;
+    us.forEach((u, i) => { if (!u.soon && unitPct(u) > 0) lit = Math.max(lit, i + unitPct(u)); });
+    const litPct = Math.min(100, (lit / Math.max(1, us.length)) * 100);
+    out += `<div class="river ${pathDrawn || reduce() ? '' : 'draw'}" style="height:${H}px">
+      <svg class="flow" viewBox="0 0 100 ${H}" preserveAspectRatio="none">
+        <path class="bed" d="${dpath}" vector-effect="non-scaling-stroke"/>
+        <path class="water" d="${dpath}" vector-effect="non-scaling-stroke"/>
+        ${litPct ? `<path class="lit" d="${dpath}" pathLength="100" stroke-dasharray="${litPct} 100" vector-effect="non-scaling-stroke"/>` : ''}
+      </svg>`;
+    us.forEach((u, i) => {
+      const p = pts[i], pct = u.soon ? 0 : Math.round(unitPct(u) * 100);
+      const curU = nx && nx.u.id === u.id, ui = UNITS.indexOf(u);
+      const cls = u.soon ? 'soon' : pct === 100 ? 'done' : curU ? 'cur' : '';
+      out += `<button class="node ${cls}" style="left:${p.x}%;top:${p.y}px;--c:${u.color};--p:${pct};--k:${k}" data-unit="${u.id}" aria-label="${esc(u.title)}">
+          <span class="core">${icon(pct === 100 ? 'check' : u.icon)}</span>${u.project && u.project.portfolio && pct === 100 ? `<span class="badge">${icon('star')}</span>` : ''}</button>
+        <div class="nlabel ${u.soon ? 'soon' : ''}" style="top:${p.y}px;${p.x > 50 ? 'left:4%' : 'right:4%;text-align:left'};--k:${k}">
+          <small>${u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(ui + 1)}${u.soon ? ' · قريباً' : ` · ${ar(pct)}٪`}</small>
+          <b>${esc(u.title)}</b>${u.project && u.project.portfolio ? `<em>لعبة لمعرض أعمالك</em>` : ''}</div>`;
+      k++;
+    });
+    out += `</div>`;
+  });
+  out += `<div class="foot">الوحدات المعلّمة "قريباً" تصلك في تحديثات التطبيق</div>`;
+  el.innerHTML = out;
+  pathDrawn = true;
 }
 
-/* ---------- الوحدة ---------- */
-function renderUnit(id){
-  const ui = COURSE.units.findIndex(u => u.id === id), u = COURSE.units[ui];
-  let h = topbar(u.final ? 'مشروع التخرج' : 'الوحدة ' + (ui + 1));
-  h += `<div class="unithead" style="background:linear-gradient(145deg,${u.color},#13243a)">
-      ${icon(u.icon)}<h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div>`;
-  if (u.soon) h += `<div class="card" style="display:flex;gap:10px;align-items:center">${icon('clock')}<div>هذه الوحدة قيد الإعداد، وستصلك في تحديث قريب. هذا ما ستتعلمه فيها:</div></div>`;
+/* ============ الوحدة ============ */
+function renderUnit(id, el){
+  const ui = UNITS.findIndex(u => u.id === id), u = UNITS[ui];
+  const d = u.lessons.filter(l => S.done[l.id]).length;
+  const chals = u.lessons.reduce((n, l) => n + (l.blocks ? l.blocks.filter(b => b.t === 'challenge').length : 0), 0);
+  let out = subTop(u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(ui + 1));
+  out += `<div class="uhead" style="--c:${u.color}"><div class="tagline"><span>${LEVELS[u.lvl].name}</span><span>${ar(u.lessons.length)} دروس</span>${chals ? `<span>${ar(chals)} تحديات</span>` : ''}${u.project && u.project.portfolio ? '<span>لعبة لمعرض أعمالك</span>' : ''}</div>
+    <h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p>
+    ${u.soon ? '' : `<div class="meter"><span>${ar(d)}/${ar(u.lessons.length)}</span><div class="bar"><i style="width:${d / u.lessons.length * 100}%"></i></div><span>${ar(Math.round(d / u.lessons.length * 100))}٪</span></div>`}</div>`;
+  if (u.soon) out += `<div class="card soonnote">${icon('clock')}<div>هذه الوحدة قيد الكتابة وتصلك في تحديث قريب. هذا ما ستتعلمه فيها:</div></div>`;
   const nx = nextLesson();
+  out += `<div class="tl">`;
   u.lessons.forEach((l, li) => {
     const done = S.done[l.id], open = !u.soon && isUnlocked(l.id), isNext = nx && nx.l.id === l.id;
     const cls = done ? 'done' : isNext ? 'next' : open ? '' : 'locked';
-    h += `<button class="lesson ${cls}" ${open ? `data-lesson="${l.id}"` : 'data-locked="1"'}>
-      <span class="dot">${done ? icon('check') : open ? li + 1 : icon('lock')}</span>
-      <span class="lt"><b>${esc(l.title)}</b><span>${u.soon ? 'قريباً' : `${l.mins} دقائق · ${l.quiz.length} أسئلة${S.quiz[l.id] != null ? ` · نتيجتك ${S.quiz[l.id]}/${l.quiz.length}` : ''}`}</span></span>
-    </button>`;
+    const sc = S.quiz[l.id];
+    out += `<button class="lrow press ${cls}" ${open ? `data-lesson="${l.id}"` : 'data-locked="1"'}>
+      <span class="dot">${done ? icon('check') : open ? ar(li + 1) : icon('lock','i s')}</span>
+      <span class="box"><b>${esc(l.title)}</b><span>${u.soon ? 'قريباً' : `${ar(l.mins)} دقائق · ${ar(l.quiz.length)} أسئلة${sc != null ? ` · نتيجتك ${ar(sc)}/${ar(l.quiz.length)}` : ''}`}</span></span></button>`;
   });
-  if (u.project && u.project.steps.length){
-    const ps = S.proj[u.id] || [];
-    h += `<div class="project"><h4>${icon('tool')}${esc(u.project.title)}</h4>`;
-    u.project.steps.forEach((s, i) => {
-      h += `<button class="check ${ps[i] ? 'on' : ''}" data-proj="${u.id}" data-i="${i}"><span class="box">${ps[i] ? icon('check') : ''}</span><span>${esc(s)}</span></button>`;
-    });
-    if (u.project.code) h += codeBox(u.project.code, 'project.gd');
-    h += `</div>`;
-  } else if (u.project) {
-    h += `<div class="project"><h4>${icon('tool')}${esc(u.project.title)}</h4><div style="color:var(--muted)">تفاصيل المشروع تصل مع الوحدة.</div></div>`;
+  out += `</div>`;
+  if (u.project){
+    const ps = S.proj[u.id] || [], steps = u.project.steps;
+    const pd = steps.filter((_, i) => ps[i]).length;
+    out += `<div class="card proj"><div class="ph"><span class="ic">${icon(u.project.portfolio ? 'star' : 'tool')}</span><div><h4>${esc(u.project.title)}</h4>
+      <span class="muted" style="font-size:.8em">${steps.length ? `${ar(pd)} من ${ar(steps.length)} خطوات · +٥٠ XP عند الإكمال` : 'تفاصيل المشروع تصل مع الوحدة'}</span></div></div>`;
+    steps.forEach((s, i) => out += `<button class="check ${ps[i] ? 'on' : ''}" data-proj="${u.id}" data-i="${i}"><span class="bx">${ps[i] ? icon('check') : ''}</span><span class="tx">${esc(s)}</span></button>`);
+    if (u.project.code) out += codeBox(u.project.code, u.id === 'u5' ? 'meteor.gd' : 'project.gd');
+    out += `</div>`;
   }
-  $('#s-unit').innerHTML = h;
+  el.innerHTML = out;
 }
 
-/* ---------- الدرس ---------- */
+/* ============ الدرس ============ */
 let Q = null;
-function renderLesson(id){
-  codeStore = [];
+function renderLesson(id, el){
   const x = ALL.find(a => a.l.id === id), {u, ui, l, li} = x;
   S.last = id; save();
-  let h = topbar(esc(u.title)) + `<div class="readbar"><i id="rb"></i></div><article class="reader">
-    <div class="kicker">الوحدة ${ui + 1} · الدرس ${li + 1}</div>
+  let out = subTop(esc(u.title), `<span class="chip">${ar(li + 1)}/${ar(u.lessons.length)}</span>`) + `<div class="rprog"><i id="rb"></i></div><article class="reader">
+    <div class="kick"><span class="chip nile">${u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(ui + 1)}</span>${S.done[id] ? `<span class="chip reed">${icon('check','i s')}مكتمل</span>` : ''}</div>
     <h2>${esc(l.title)}</h2>
-    <div class="rmeta"><span>${icon('clock')} ${l.mins} دقائق</span><span>${icon('star')} ${20 + l.quiz.length * 5} XP</span></div>`;
-  for (const b of l.blocks){
+    <div class="rmeta"><span>${icon('clock','i s')} ${ar(l.mins)} دقائق</span><span>${icon('star','i s')} ${ar(20 + l.quiz.length * 5)} XP</span></div>`;
+  l.blocks.forEach((b, bi) => {
     switch (b.t){
-      case 'p': h += `<p>${b.h}</p>`; break;
-      case 'h': h += `<h3>${b.h}</h3>`; break;
-      case 'list': h += `<ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`; break;
-      case 'steps': h += `<ol class="steps">${b.items.map(i => `<li>${i}</li>`).join('')}</ol>`; break;
-      case 'code': h += codeBox(b.c, b.cap, b.lang); break;
-      case 'tip': h += `<div class="callout tip">${icon('bulb')}<div>${b.h}</div></div>`; break;
-      case 'warn': h += `<div class="callout warn">${icon('alert')}<div>${b.h}</div></div>`; break;
-      case 'info': h += `<div class="callout info">${icon('info')}<div>${b.h}</div></div>`; break;
-      case 'tree': h += `<div class="tree">${b.nodes.map(([n, t, lv]) => `<div class="row lv${lv}"><i></i><span>${esc(n)}</span>${t !== n ? `<span class="ty">${esc(t)}</span>` : ''}</div>`).join('')}</div>`; break;
+      case 'p': out += `<p>${b.h}</p>`; break;
+      case 'h': out += `<h3>${b.h}</h3>`; break;
+      case 'list': out += `<ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`; break;
+      case 'steps': out += `<ol class="steps">${b.items.map(i => `<li>${i}</li>`).join('')}</ol>`; break;
+      case 'code': out += codeBox(b.c, b.cap, b.lang); break;
+      case 'tip': out += `<div class="call tip">${icon('bulb')}<div>${b.h}</div></div>`; break;
+      case 'warn': out += `<div class="call warn">${icon('alert')}<div>${b.h}</div></div>`; break;
+      case 'info': out += `<div class="call info">${icon('info')}<div>${b.h}</div></div>`; break;
+      case 'tree': out += `<div class="tree">${b.nodes.map(([n, t, lv]) => `<div class="row lv${lv}"><i></i><span>${esc(n)}</span>${t !== n ? `<span class="ty">${esc(t)}</span>` : ''}</div>`).join('')}</div>`; break;
+      case 'challenge': {
+        const cid = id + ':' + bi, solved = !!S.ch[cid];
+        out += `<div class="chal" id="ch-${bi}"><div class="ch">${icon('sword','i s')}تحدٍّ عملي<span class="chip ${solved ? 'reed' : 'sand'}">${solved ? 'حللته' : '+١٠ XP'}</span></div><div>${b.h}</div>
+          <div class="reveal" data-r="hint"><div class="hint">${icon('bulb','i s')} ${b.hint}</div></div>
+          <div class="reveal" data-r="sol">${codeBox(b.sol, 'الحل المقترح')}</div>
+          <div class="acts"><button class="btn ghost small" data-chal="hint" data-b="${bi}">${icon('bulb','i s')}تلميح</button>
+            <button class="btn ghost small" data-chal="sol" data-b="${bi}">${icon('eye','i s')}الحل</button>
+            ${solved ? '' : `<button class="btn sand small" data-chal="done" data-b="${bi}" data-cid="${cid}">${icon('check','i s')}حللته</button>`}</div></div>`;
+        break;
+      }
     }
-  }
-  h += `<div class="quiz" id="quiz"></div></article>`;
-  $('#s-lesson').innerHTML = h;
+  });
+  out += `<div class="card quiz" id="quiz"></div></article>`;
+  el.innerHTML = out;
   Q = {x, i:0, score:0, answered:false, marks:[]};
   renderQ();
 }
 function renderQ(){
   const {x, i} = Q, l = x.l, q = l.quiz[i];
   const dots = l.quiz.map((_, k) => `<i class="${Q.marks[k] === true ? 'ok' : Q.marks[k] === false ? 'no' : k === i ? 'cur' : ''}"></i>`).join('');
-  let h = `<div class="qh"><span>${icon('star')} اختبر فهمك</span><span class="qdots">${dots}</span></div>
+  let h = `<div class="qh"><b>${icon('target','i s')}اختبر فهمك</b><span class="qdots">${dots}</span></div><div class="qbody">
     <div class="q">${esc(q.q)}</div>`;
   if (q.type === 'fill') h += codeBox(q.code, 'أكمل الفراغ');
   q.o.forEach((o, k) => h += `<button class="opt ${q.type === 'fill' ? 'code-opt' : ''}" data-opt="${k}"><span class="k">${'أبجد'[k]}</span><span>${esc(o)}</span></button>`);
-  h += `<div id="qfb"></div>`;
+  h += `<div id="qfb"></div></div>`;
   $('#quiz').innerHTML = h;
 }
 function answer(k){
@@ -1224,117 +2172,244 @@ function answer(k){
   const q = Q.x.l.quiz[Q.i], ok = k === q.a;
   if (ok) Q.score++;
   Q.marks[Q.i] = ok;
-  document.querySelectorAll('.opt').forEach(b => {
-    const n = +b.dataset.opt; b.disabled = true;
-    if (n === q.a) b.classList.add('ok'); else if (n === k) b.classList.add('no');
-  });
+  S.qa.t++; if (ok) S.qa.r++; save();
+  $$('.opt').forEach(b => { const n = +b.dataset.opt; b.disabled = true; if (n === q.a) b.classList.add('ok'); else if (n === k) b.classList.add('no'); });
+  $$('.qdots i')[Q.i].className = ok ? 'ok' : 'no';
   const last = Q.i === Q.x.l.quiz.length - 1;
-  $('#qfb').innerHTML = `<div class="explain ${ok ? 'ok' : 'no'}">${ok ? 'إجابة صحيحة! ' : 'ليست هذه. '}${esc(q.e)}</div>
-    <button class="btn" data-act="${last ? 'finish' : 'nextq'}">${last ? 'أنهِ الدرس' : 'السؤال التالي'}</button>`;
-  if (navigator.vibrate) navigator.vibrate(ok ? 15 : [30, 40, 30]);
+  $('#qfb').innerHTML = `<div class="explain ${ok ? 'ok' : 'no'}"><b>${ok ? 'صحيح. ' : 'ليست هذه. '}</b>${esc(q.e)}</div>
+    <button class="btn" style="margin-top:12px" data-act="${last ? 'finish' : 'nextq'}">${last ? 'أنهِ الدرس' : 'السؤال التالي'}</button>`;
+  buzz(ok ? 15 : [30, 40, 30]);
+}
+function burst(){
+  if (reduce()) return '';
+  const cs = ['#e8b04b','#3d8fd6','#5fbf8e','#e0645f','#b48be0','#fff'];
+  let s = '<div class="burst">';
+  for (let i = 0; i < 26; i++){
+    const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120;
+    s += `<i style="--bc:${cs[i % cs.length]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 40}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * 120}ms"></i>`;
+  }
+  return s + '</div>';
 }
 function finish(){
   const {x, score} = Q, l = x.l, total = l.quiz.length, first = !S.done[l.id];
+  const lvBefore = level(S.xp);
   let gained = 0;
-  if (first){
-    gained = 20 + score * 5;
-    S.done[l.id] = Date.now();
-    bumpStreak();
-  } else if (score > (S.quiz[l.id] || 0)) {
-    gained = (score - (S.quiz[l.id] || 0)) * 5;
-  }
+  if (first){ gained = 20 + score * 5; S.done[l.id] = Date.now(); }
+  else if (score > (S.quiz[l.id] || 0)) gained = (score - (S.quiz[l.id] || 0)) * 5;
   S.quiz[l.id] = Math.max(score, S.quiz[l.id] || 0);
-  S.xp += gained; save();
-  const nx = nextLesson();
-  const unitDone = x.u.lessons.every(a => S.done[a.id]);
-  openSheet(`<div class="big">${score === total ? '🏆' : score ? '🎯' : '📘'}</div>
-    <h3>${score === total ? 'ممتاز! علامة كاملة' : 'أحسنت، أكملت الدرس'}</h3>
-    <p>أجبت ${score} من ${total} إجابات صحيحة${unitDone && first ? ' · وأكملت الوحدة كلها!' : ''}</p>
-    ${gained ? `<span class="pill">${icon('star')} +${gained} XP</span>` : ''}<span class="pill">${icon('fire')} ${S.streak} يوم</span>
+  addXP(gained); if (!gained) bumpStreak();
+  save();
+  const nx = nextLesson(), unitDone = first && x.u.lessons.every(a => S.done[a.id]);
+  const lvUp = level(S.xp) > lvBefore, perfect = score === total;
+  openSheet(`${perfect || unitDone || lvUp ? burst() : ''}<div class="grab"></div>
+    <div class="medal">${icon(unitDone ? 'flag' : perfect ? 'trophy' : 'star')}</div>
+    <h3>${unitDone ? 'أكملت الوحدة كلها!' : perfect ? 'ممتاز، علامة كاملة' : 'أحسنت، أكملت الدرس'}</h3>
+    <p>أجبت ${ar(score)} من ${ar(total)} إجابات صحيحة${lvUp ? ` · وصلت المستوى ${ar(level(S.xp))}` : ''}</p>
+    <div class="gain">${gained ? `<span class="chip sand">${icon('star','i s')}+${ar(gained)} XP</span>` : ''}<span class="chip sand">${icon('fire','i s')}${ar(liveStreak())} يوم</span>${lvUp ? `<span class="chip reed">${icon('trophy','i s')}${rank(level(S.xp))}</span>` : ''}</div>
+    ${nx ? `<button class="btn" data-act="gonext" data-id="${nx.l.id}">الدرس التالي: ${esc(nx.l.title)}</button>` : ''}
     ${score < total ? `<button class="btn ghost" data-act="retry">أعد الاختبار</button>` : ''}
-    ${nx ? `<button class="btn" data-act="gonext" data-id="${nx.l.id}">الدرس التالي</button>` : ''}
     <button class="btn ghost" data-act="tounit" data-id="${x.u.id}">العودة للوحدة</button>`);
-}
-function bumpStreak(){
-  const d = new Date(), today = d.toISOString().slice(0, 10);
-  d.setDate(d.getDate() - 1);
-  const y = d.toISOString().slice(0, 10);
-  if (S.lastDay === today) return;
-  S.streak = S.lastDay === y ? S.streak + 1 : 1;
-  S.lastDay = today;
+  buzz(perfect ? [20, 60, 20, 60, 40] : 25);
+  checkAch();
 }
 function openSheet(h){ $('#sheet').innerHTML = h; $('#ov').classList.add('on'); }
 function closeSheet(){ $('#ov').classList.remove('on'); }
-let tt;
-function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
 
-/* ---------- المرجع ---------- */
-function renderRef(){
+/* ============ الإحصائيات ============ */
+function renderStats(_, el){
+  const lv = level(S.xp), inLv = S.xp % 100;
+  const doneCount = Object.keys(S.done).length;
+  const acc = S.qa.t ? Math.round(S.qa.r / S.qa.t * 100) : 0;
+  let out = mainTop('الإحصائيات', streakChip());
+  out += `<div class="card shero"><div class="ring">${ringSVG(inLv / 100, 'var(--nile2)', 112, 10)}<div class="mid"><div><b data-count="${lv}">0</b><br><span>المستوى</span></div></div></div>
+    <div><h3>${rank(lv)}</h3><p>${ar(S.xp)} XP إجمالاً. باقي ${ar(100 - inLv)} XP للمستوى ${ar(lv + 1)}.</p>
+    <p style="margin-top:6px"><span class="chip">${icon('cal','i s')}أطول سلسلة: ${ar(S.best || 0)} يوم</span></p></div></div>`;
+  const tile = (ic, col, v, lbl, suf = '') => `<div class="card tile"><div class="ic" style="background:color-mix(in srgb,${col} 16%,transparent);color:${col}">${icon(ic,'i s')}</div><b data-count="${v}" data-suf="${suf}">0</b><span>${lbl}</span></div>`;
+  out += `<div class="tiles">${tile('book','var(--nile2)', doneCount, 'درساً من ' + ar(READY.length))}${tile('target','var(--reed)', acc, 'دقة الإجابات', '٪')}
+    ${tile('sword','var(--sand)', Object.keys(S.ch).length, 'تحدياً من ' + ar(CHALLENGES.length))}${tile('fire','var(--clay)', liveStreak(), 'أيام متتالية الآن')}</div>`;
+  // آخر 7 أيام
+  const week = [];
+  for (let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); week.push({d, v: S.days[dayKey(d)] || 0}); }
+  const maxV = Math.max(S.goal, ...week.map(w => w.v)) * 1.1;
+  const wsum = week.reduce((a, w) => a + w.v, 0);
+  out += `<div class="sect"><h3>آخر 7 أيام</h3><span>${ar(wsum)} XP</span></div><div class="card chart"><div class="bars">
+    <div class="goal" style="bottom:calc(${S.goal / maxV * 100}% * (130 - 22) / 130 + 22px)"><span>الهدف ${ar(S.goal)}</span></div>
+    ${week.map((w, i) => `<div class="b ${i === 6 ? 'today' : ''} ${w.v ? '' : 'zero'}" style="--k:${i}"><i style="height:calc(${w.v / maxV * 100}% * (130 - 22) / 130)"></i><span>${i === 6 ? 'اليوم' : DAYS_AR[w.d.getDay()]}</span></div>`).join('')}
+  </div></div>`;
+  // خريطة النشاط
+  const weeks = 16, start = new Date(); start.setDate(start.getDate() - start.getDay() - (weeks - 1) * 7);
+  let cells = '', activeDays = 0;
+  for (let i = 0; i < weeks * 7; i++){
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const fut = d > new Date(), v = S.days[dayKey(d)] || 0;
+    if (v) activeDays++;
+    const lvc = fut ? 'fut' : v >= S.goal ? 'l4' : v >= S.goal * .6 ? 'l3' : v >= S.goal * .3 ? 'l2' : v > 0 ? 'l1' : '';
+    cells += `<i class="${lvc}" title="${dayKey(d)}"></i>`;
+  }
+  out += `<div class="sect"><h3>نشاطك</h3><span>${ar(activeDays)} يوم تعلّم</span></div><div class="card chart"><div class="heat">${cells}</div>
+    <div class="legend">أقل <i style="background:var(--line)"></i><i style="background:color-mix(in srgb,var(--nile) 40%,var(--line))"></i><i style="background:color-mix(in srgb,var(--nile) 70%,var(--line))"></i><i style="background:var(--nile)"></i><i style="background:var(--sand)"></i> حققت الهدف</div></div>`;
+  // تقدم الوحدات
+  out += `<div class="sect"><h3>تقدّمك في الوحدات</h3></div><div class="card chart">`;
+  UNITS.filter(u => !u.soon).forEach(u => { const p = unitPct(u);
+    out += `<div class="uprog"><span class="nm">${esc(u.title)}</span><div class="bar"><i style="width:${p * 100}%;background:${u.color}"></i></div><span class="v">${ar(Math.round(p * 100))}٪</span></div>`; });
+  out += `</div>`;
+  out += `<div class="sect"><h3>الإنجازات</h3><span>${ar(Object.keys(S.ach).length)} من ${ar(ACH.length)}</span></div><div class="achs">${ACH.map(a => achHTML(a, !!S.ach[a.id])).join('')}</div>`;
+  el.innerHTML = out;
+}
+
+/* ============ المرجع ============ */
+function renderRef(_, el){
+  let out = mainTop('المرجع السريع') + `<label class="search">${icon('search')}<input id="q" type="search" placeholder="ابحث: إشارة، حركة، Timer…" autocomplete="off"></label><div id="refbody"></div>`;
+  el.innerHTML = out;
+  fillRef('');
+}
+function fillRef(q){
   codeStore = [];
-  let h = topbar('المرجع السريع', false) + `<div class="wrap" style="padding-bottom:0;color:var(--muted)">أهم ما تحتاجه يومياً في مكان واحد.</div>`;
-  CHEATS.forEach(c => h += `<div class="card"><h4>${esc(c.title)}</h4>${codeBox(c.c, c.title)}</div>`);
-  h += `<div class="card"><h4>عُقد ستستخدمها كثيراً</h4>${NODES_REF.map(([n, d]) => `<div class="noderef"><code>${n}</code><span>${esc(d)}</span></div>`).join('')}</div>`;
-  $('#s-ref').innerHTML = h;
+  q = q.trim().toLowerCase();
+  const m = s => !q || s.toLowerCase().includes(q);
+  let out = '';
+  CHEATS.filter(c => m(c.title + ' ' + c.c)).forEach(c => out += `<div class="card refcard"><h4>${esc(c.title)}</h4>${codeBox(c.c, c.title)}</div>`);
+  const nodes = NODES_REF.filter(([n, d]) => m(n + ' ' + d));
+  if (nodes.length) out += `<div class="card refcard"><h4>عُقد ستستخدمها كثيراً</h4>${nodes.map(([n, d]) => `<div class="noderef"><code>${n}</code><span>${esc(d)}</span></div>`).join('')}</div>`;
+  $('#refbody').innerHTML = out || `<div class="empty">لا نتائج لـ "${esc(q)}". جرّب كلمة أخرى مثل signal أو حركة.</div>`;
 }
 
-/* ---------- الإعدادات ---------- */
-function renderSet(){
-  const h = topbar('الإعدادات', false) + `
-  <div class="card">
-    <div class="setrow"><span>المظهر</span><div class="seg">
-      <button data-theme="dark" class="${S.theme === 'dark' ? 'on' : ''}">داكن</button>
-      <button data-theme="light" class="${S.theme === 'light' ? 'on' : ''}">فاتح</button></div></div>
-    <div class="setrow"><span>حجم الخط</span><input type="range" id="fs" min="0.9" max="1.3" step="0.05" value="${S.fs}"></div>
+/* ============ الإعدادات ============ */
+function renderSet(_, el){
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v, t]) => `<button data-set="${key}" data-v="${v}" class="${String(S[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const sw = key => `<button class="sw ${S[key] ? 'on' : ''}" data-sw="${key}" role="switch" aria-checked="${!!S[key]}" aria-label="${key}"></button>`;
+  el.innerHTML = mainTop('الإعدادات') + `
+  <div class="glabel">المظهر</div>
+  <div class="card group">
+    <div class="srow"><span class="ic">${icon('sun','i s')}</span><span class="tx"><b>السمة</b><span>داكن مريح للعين ليلاً</span></span>${seg('theme', [['dark','داكن'],['light','فاتح'],['auto','تلقائي']])}</div>
+    <div class="srow"><span class="ic">${icon('type','i s')}</span><span class="tx"><b>حجم الخط</b><span id="fsv">${ar(Math.round(S.fs * 100))}٪</span></span></div>
+    <div class="fsprev"><input type="range" id="fs" min="0.9" max="1.3" step="0.05" value="${S.fs}" aria-label="حجم الخط"><p style="margin-top:6px">هكذا سيظهر نص الدروس: <code>func _ready()</code></p></div>
+    <div class="srow"><span class="ic">${icon('wind','i s')}</span><span class="tx"><b>الحركة والانيميشن</b><span>أوقفها لتوفير البطارية</span></span>${sw('motion')}</div>
   </div>
-  <div class="card">
-    <div class="setrow"><span>الدروس المكتملة</span><b>${Object.keys(S.done).length}</b></div>
-    <div class="setrow"><span>نقاط XP</span><b>${S.xp}</b></div>
-    <div class="setrow"><button class="danger" data-act="reset">مسح التقدم والبدء من جديد</button></div>
+  <div class="glabel">التعلّم</div>
+  <div class="card group">
+    <div class="srow"><span class="ic">${icon('target','i s')}</span><span class="tx"><b>الهدف اليومي</b><span>نقاط XP في اليوم</span></span>${seg('goal', [[30,'٣٠'],[50,'٥٠'],[100,'١٠٠']])}</div>
+    <div class="srow"><span class="ic">${icon('vib','i s')}</span><span class="tx"><b>الاهتزاز</b><span>عند الإجابة والإنجاز</span></span>${sw('haptic')}</div>
   </div>
-  <div class="card"><h4>عن التطبيق</h4><div style="color:var(--muted);font-size:.92em">جودو نايل يعلّمك صناعة الألعاب بمحرك Godot 4 بالعربي، من الصفر حتى مشروع تخرج حقيقي. تقدّمك محفوظ على جهازك. التطبيق محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</div></div>
-  <div class="foot">الإصدار 1.0.0</div>`;
-  $('#s-set').innerHTML = h;
+  <div class="glabel">بياناتك</div>
+  <div class="card group">
+    <button class="srow" data-act="backup"><span class="ic">${icon('save','i s')}</span><span class="tx"><b>نسخة احتياطية</b><span>انسخ رمز تقدّمك واحفظه في مكان آمن</span></span>${icon('chev','i s')}</button>
+    <button class="srow" data-act="restore"><span class="ic">${icon('restore','i s')}</span><span class="tx"><b>استعادة التقدّم</b><span>الصق رمز النسخة الاحتياطية</span></span>${icon('chev','i s')}</button>
+    <button class="srow danger" data-act="reset"><span class="ic">${icon('trash','i s')}</span><span class="tx"><b>مسح التقدّم</b><span>يبدأ كل شيء من الصفر</span></span></button>
+  </div>
+  <div class="glabel">التطبيق</div>
+  <div class="card group">
+    <button class="srow" data-go="about"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>عن جودو نايل</b><span>الإصدار ${VERSION}</span></span>${icon('chev','i s')}</button>
+    <button class="srow" data-act="share"><span class="ic">${icon('share','i s')}</span><span class="tx"><b>شارك التطبيق</b><span>مع صديق يحب الألعاب</span></span>${icon('chev','i s')}</button>
+  </div>
+  <div class="foot">تقدّمك محفوظ على هاتفك فقط</div>`;
 }
 
-/* ---------- الأحداث ---------- */
+/* ============ عن التطبيق ============ */
+function renderAbout(_, el){
+  const codes = ALL.reduce((n, x) => n + (x.l.blocks ? x.l.blocks.filter(b => b.t === 'code').length : 0), 0);
+  el.innerHTML = subTop('عن التطبيق') + `<div class="about">${logo('mark')}<h2>جودو نايل</h2><div class="ver">الإصدار ${VERSION}</div>
+    <p class="lead">مسار عربي كامل لتعلّم صناعة الألعاب بمحرك Godot 4، من أول عقدة حتى لعبة استراتيجية تنشرها باسمك.</p></div>
+    <div class="nums"><div><b data-count="${UNITS.length}">0</b><span>وحدة</span></div><div><b data-count="${READY.length}">0</b><span>درساً جاهزاً</span></div>
+      <div><b data-count="${CHALLENGES.length}">0</b><span>تحدياً</span></div><div><b data-count="${codes}">0</b><span>مثال كود</span></div></div>
+    <div class="card abox"><h4>${icon('route','i s')}كيف تتعلّم هنا</h4><p>اقرأ الدرس وجرّب كل كود في محرر Godot على حاسوبك أو هاتفك، ثم أجب الاختبار وحل التحدي. في آخر كل وحدة لعبة صغيرة تبنيها وتضيفها لمعرض أعمالك.</p></div>
+    <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>لا حساب ولا إعلانات ولا جمع بيانات. تقدّمك ونقاطك محفوظة على هاتفك فقط، والتطبيق يعمل بدون إنترنت.</p></div>
+    <div class="card abox"><h4>${icon('heart','i s')}شكر</h4><p>محرك Godot مفتوح المصدر بترخيص MIT ويطوّره مجتمع ضخم من المتطوعين. جودو نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</p></div>
+    <div class="pad" style="margin-top:16px"><button class="btn" data-act="share">${icon('share','i s')}شارك التطبيق</button></div>
+    <div class="foot">صُنع في السودان بحب للمطورين العرب</div>`;
+}
+
+/* ============ الأحداث ============ */
+async function share(){
+  const text = 'جودو نايل: تعلّم صناعة الألعاب بمحرك Godot بالعربي، من الصفر حتى الاحتراف.';
+  try { if (navigator.share){ await navigator.share({title:'جودو نايل', text}); return; } } catch (e) { return; }
+  copyText(text);
+}
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,[data-copy]');
-  if (!t) { if (e.target.id === 'ov') closeSheet(); return; }
+  if (e.target.id === 'ov'){ closeSheet(); return; }
+  if (e.target.id === 'scrim'){ closeDrawer(); return; }
+  const t = e.target.closest('button');
+  if (!t) return;
   const d = t.dataset;
   if (d.tab) return tab(d.tab);
-  if (d.copy != null) return copyText(codeStore[+d.copy]);
+  if (d.go) return show(d.go, null, 'fwd');
+  if (d.copy != null) return copyText(codeStore[+d.copy], t);
   if (d.unit) return show('unit', d.unit);
   if (d.lesson) return show('lesson', d.lesson);
-  if (d.locked) return toast('أكمل الدرس السابق أولاً');
+  if (d.locked){ buzz(30); return toast('أكمل الدرس السابق أولاً', 'lock'); }
   if (d.opt != null) return answer(+d.opt);
-  if (d.theme){ S.theme = d.theme; save(); applyPrefs(); return renderSet(); }
+  if (d.set){ S[d.set] = isNaN(+d.v) ? d.v : +d.v; save(); applyPrefs(); $$(`[data-set="${d.set}"]`).forEach(b => b.classList.toggle('on', b === t)); buzz(8); return; }
+  if (d.sw){ S[d.sw] = !S[d.sw]; save(); applyPrefs(); t.classList.toggle('on', S[d.sw]); t.setAttribute('aria-checked', S[d.sw]); buzz(8); return; }
+  if (d.chal){
+    const box = $('#ch-' + d.b);
+    if (d.chal === 'done'){
+      if (!S.ch[d.cid]){ S.ch[d.cid] = Date.now(); addXP(10); save(); toast('+10 XP على حل التحدي', 'sword'); checkAch(); }
+      t.remove(); const c = $('.ch .chip', box); c.className = 'chip reed'; c.textContent = 'حللته'; buzz(20); return;
+    }
+    const r = $(`.reveal[data-r="${d.chal}"]`, box); r.classList.toggle('on'); return;
+  }
   if (d.proj){
-    const a = S.proj[d.proj] = S.proj[d.proj] || [];
-    a[+d.i] = !a[+d.i]; save();
-    t.classList.toggle('on', a[+d.i]); t.querySelector('.box').innerHTML = a[+d.i] ? icon('check') : '';
-    return;
+    const u = UNITS.find(x => x.id === d.proj), a = S.proj[d.proj] = S.proj[d.proj] || [];
+    const wasAll = u.project.steps.every((_, i) => a[i]);
+    a[+d.i] = !a[+d.i];
+    const isAll = u.project.steps.every((_, i) => a[i]);
+    if (isAll && !wasAll && !(S.projXP || {})[u.id]){ S.projXP = S.projXP || {}; S.projXP[u.id] = 1; addXP(50); toast('أكملت المشروع: +50 XP', 'star'); }
+    save(); buzz(10);
+    t.classList.toggle('on', a[+d.i]); $('.bx', t).innerHTML = a[+d.i] ? icon('check') : '';
+    checkAch(); return;
   }
   switch (d.act){
     case 'back': back(); break;
-    case 'nextq': Q.i++; Q.answered = false; renderQ(); $('#quiz').scrollIntoView({behavior:'smooth', block:'start'}); break;
+    case 'drawer': openDrawer(); break;
+    case 'share': share(); break;
+    case 'nextq': Q.i++; Q.answered = false; renderQ(); $('#quiz').scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'start'}); break;
     case 'finish': finish(); break;
-    case 'retry': closeSheet(); Q.i = 0; Q.score = 0; Q.answered = false; Q.marks = []; renderQ(); $('#quiz').scrollIntoView({behavior:'smooth'}); break;
-    case 'gonext': closeSheet(); show('lesson', d.id, false); break;
-    case 'tounit': closeSheet(); stack.length = 0; stack.push({name:'home'}); show('unit', d.id, false); break;
+    case 'retry': closeSheet(); Object.assign(Q, {i:0, score:0, answered:false, marks:[]}); renderQ(); $('#quiz').scrollIntoView({behavior:'smooth'}); break;
+    case 'gonext': closeSheet(); show('lesson', d.id, 'fwd'); stack.pop(); break;
+    case 'tounit': closeSheet(); stack.length = 0; stack.push({name:'path'}); show('unit', d.id, 'back'); break;
+    case 'backup': {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+      copyText('GN1:' + code); toast('نُسخ رمز النسخة الاحتياطية', 'save'); break;
+    }
+    case 'restore': {
+      const v = prompt('الصق رمز النسخة الاحتياطية هنا:');
+      if (!v) break;
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(v.trim().replace(/^GN1:/, '')))));
+        if (typeof data !== 'object' || !data.done) throw 0;
+        S = Object.assign({}, DEF, data); save(); applyPrefs(); toast('تمت استعادة تقدّمك'); tab('home');
+      } catch (err) { toast('الرمز غير صحيح. انسخه كاملاً وحاول مجدداً', 'alert'); }
+      break;
+    }
     case 'reset':
-      if (confirm('سيُمسح كل تقدمك ونقاطك. متأكد؟')){
-        Object.assign(S, {done:{}, quiz:{}, proj:{}, xp:0, streak:0, lastDay:'', last:null}); save(); toast('تم مسح التقدم'); renderSet();
+      if (confirm('سيُمسح كل تقدّمك ونقاطك وإنجازاتك. متأكد؟')){
+        const keep = {theme:S.theme, fs:S.fs, goal:S.goal, haptic:S.haptic, motion:S.motion};
+        S = Object.assign({}, DEF, JSON.parse(JSON.stringify(keep))); save(); toast('تم مسح التقدّم'); pathDrawn = false; tab('home');
       }
       break;
   }
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'fs'){ S.fs = +e.target.value; save(); applyPrefs(); }
+  if (e.target.id === 'fs'){ S.fs = +e.target.value; save(); applyPrefs(); $('#fsv').textContent = ar(Math.round(S.fs * 100)) + '٪'; }
+  if (e.target.id === 'q') fillRef(e.target.value);
 });
 window.addEventListener('scroll', () => {
-  const rb = $('#rb'); if (!rb || cur.name !== 'lesson') return;
+  const rb = $('#rb'); if (!rb || !cur || cur.name !== 'lesson') return;
   const max = document.documentElement.scrollHeight - innerHeight;
   rb.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 100) + '%';
+}, {passive:true});
+window.addEventListener('resize', movePill);
+matchMedia('(prefers-color-scheme: light)').addEventListener && matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => S.theme === 'auto' && applyPrefs());
+
+/* سحب القائمة الجانبية من الحافة اليمنى */
+let tx0 = null, ty0 = 0;
+document.addEventListener('touchstart', e => { const t = e.touches[0]; tx0 = t.clientX; ty0 = t.clientY; }, {passive:true});
+document.addEventListener('touchend', e => {
+  if (tx0 == null) return; const t = e.changedTouches[0], dx = t.clientX - tx0, dy = Math.abs(t.clientY - ty0);
+  const drawerOn = $('#drawer').classList.contains('on');
+  if (!drawerOn && tx0 > innerWidth - 28 && dx < -60 && dy < 50 && cur && TABS.includes(cur.name)) openDrawer();
+  else if (drawerOn && dx > 60 && dy < 50) closeDrawer();
+  tx0 = null;
 }, {passive:true});
 
 /* زر الرجوع في أندرويد */
@@ -1343,7 +2418,9 @@ if (App) App.addListener('backButton', () => { if (!back()) App.exitApp(); });
 window.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 
 applyPrefs();
-show('home', null, false);
+checkAch();
+show('home', null, 'tab');
+window.__GN = {S: () => S, show, tab, back};
 })();
 </script>
 </body>

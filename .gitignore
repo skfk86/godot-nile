@@ -4,3 +4,5 @@ android/
 *.keystore
 src/fonts/
 src/fonts.css
+signing-secrets.txt
+*.secrets.txt
