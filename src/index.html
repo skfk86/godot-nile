@@ -504,6 +504,34 @@ input[type=range]{accent-color:var(--nile);width:100%}
 .nums div{padding:12px 4px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line);text-align:center}
 .nums b{display:block;font-size:1.3em;font-weight:900;color:var(--nile2)}
 .nums span{font-size:.7em;color:var(--muted);font-weight:700}
+.acc-hero{text-align:center;padding:14px 22px 0}
+.acc-hero .avatar{width:84px;height:84px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2em;font-weight:900;color:var(--on-nile);
+  background:linear-gradient(140deg,var(--nile),color-mix(in srgb,var(--nile) 50%,var(--reed)));box-shadow:0 10px 30px color-mix(in srgb,var(--nile) 35%,transparent);animation:pop3 .6s var(--spring)}
+.acc-hero .avatar.ghost{background:var(--raise);color:var(--nile2);border:1px solid var(--line);box-shadow:none}
+.acc-hero .avatar svg{width:38px;height:38px}
+.acc-hero h2{font-size:1.4em;font-weight:900}
+.acc-hero p{color:var(--muted);margin:4px auto 10px;max-width:38ch}
+.acc-hero .lat{direction:ltr}
+.auth{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9em;color:var(--muted)}
+.fld input{font:inherit;font-size:1.05em;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld input[dir=ltr]{text-align:left}
+.fld input:focus{border-color:var(--nile);box-shadow:0 0 0 3px color-mix(in srgb,var(--nile) 22%,transparent)}
+.aerr{display:none;padding:10px 12px;border-radius:var(--r-m);background:color-mix(in srgb,var(--clay) 14%,transparent);color:var(--clay);font-weight:700;font-size:.9em}
+.aerr.on{display:block;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:.82em;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn svg{color:var(--nile2)}
+.linkbtn{color:var(--muted);font-weight:700;font-size:.9em;padding:6px;align-self:center}
+.linkbtn.strong{color:var(--nile2)}
+.btn:disabled{opacity:.55}
+.prochip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-weight:900;font-size:1em;color:var(--on-sand);background:var(--sand)}
+.sheet .medal.pro{color:var(--on-sand);background:linear-gradient(140deg,var(--sand),color-mix(in srgb,var(--sand) 60%,var(--clay)))}
+.perks{list-style:none;text-align:right;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:9px}
+.perks li{display:flex;gap:10px;align-items:flex-start}
+.perks li svg{color:var(--reed);flex:none;margin-top:3px}
+.sheet .fine{font-size:.78em;color:var(--dim);margin:12px 0 0}
 .foot{text-align:center;color:var(--dim);font-size:.76em;margin:26px 20px 8px}
 
 .toast{position:fixed;bottom:calc(var(--nav-h) + 26px + var(--safe-b));left:50%;transform:translate(-50%,20px);opacity:0;z-index:60;display:flex;align-items:center;gap:8px;
@@ -527,6 +555,7 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
   <section class="screen" id="s-ref"></section>
   <section class="screen" id="s-set"></section>
   <section class="screen" id="s-about"></section>
+  <section class="screen" id="s-acct"></section>
 </div>
 
 <nav class="nav" aria-label="التنقل الرئيسي"><div class="in"><span class="pill" id="pill"></span>
@@ -601,9 +630,15 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.9v2.4h3A9 9 0 0 0 21 12.2z"/><path d="M12 21c2.5 0 4.6-.8 6.2-2.3l-3-2.4c-.8.6-1.9.9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.6v2.4A9 9 0 0 0 12 21z"/><path d="M6.7 13.3a5.4 5.4 0 0 1 0-3.5V7.4H3.6a9 9 0 0 0 0 8.2z"/><path d="M12 6.5c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9 9 0 0 0 3.6 7.4l3.1 2.4C7.4 8.2 9.5 6.5 12 6.5z"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
 </svg>
 
+<script src="config.js"></script>
 <script>
 /* ======================================================
    منهج جودو نايل — Godot 4 بالعربي
@@ -3419,7 +3454,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
@@ -3429,10 +3464,296 @@ let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
 for (const k of ['done','quiz','proj','ch','days','ach','fav']) if (typeof S[k] !== 'object' || !S[k]) S[k] = {};
 if (!S.qa) S.qa = {r:0, t:0};
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { saveLocal(); schedSync(); };
 const dayKey = (d = new Date()) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
 
 const UNITS = COURSE.units;
+/* ============ الحساب والمزامنة والاشتراك والإعلانات ============ */
+/* كل ميزة هنا مطفأة ما لم يضبطها البناء عبر window.GN_CFG (config.js تكتبه GitHub Actions من الأسرار). */
+const CFG = Object.assign({firebase:null, google:false, premium:false, sku:'', freeLevel:1, ads:null}, window.GN_CFG || {});
+const CAP = window.Capacitor;
+const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const plug = n => CAP && CAP.Plugins ? CAP.Plugins[n] : null;
+const AUTH_ON = !!(CFG.firebase && CFG.firebase.apiKey && CFG.firebase.projectId);
+const PREMIUM_ON = !!(CFG.premium && CFG.sku);
+const ADS_ON = !!(CFG.ads && CFG.ads.on && CFG.ads.inter);
+const FBV = '12.19.0';
+const PKEYS = ['done','quiz','proj','projXP','ch','ach','fav','xp','streak','best','lastDay','days','qa'];
+let fb = null, fbLoading = null, user = null, syncT = 0, syncState = '', acctMode = 'in', acctBusy = false;
+
+/* ---------- Firebase (يُحمَّل عند الحاجة فقط) ---------- */
+function fbInit(){
+  if (fb) return Promise.resolve(fb);
+  if (fbLoading) return fbLoading;
+  const mod = m => import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}.js`);
+  fbLoading = Promise.all([mod('app'), mod('auth'), mod('firestore')]).then(([A, U, F]) => {
+    const app = A.initializeApp(CFG.firebase);
+    const auth = U.initializeAuth(app, {persistence:[U.indexedDBLocalPersistence, U.browserLocalPersistence]});
+    fb = {U, F, auth, db: F.getFirestore(app)};
+    U.onAuthStateChanged(auth, u => {
+      const was = user && user.uid;
+      user = u;
+      if (u){ S.uid = u.uid; saveLocal(); if (was !== u.uid) pull(); }
+      else if (S.uid){ delete S.uid; saveLocal(); }
+      refreshAcct();
+    });
+    return fb;
+  }).catch(e => { fbLoading = null; throw e; });
+  return fbLoading;
+}
+const AUTH_ERR = {
+  'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة',
+  'auth/wrong-password':'البريد أو كلمة المرور غير صحيحة',
+  'auth/user-not-found':'لا يوجد حساب بهذا البريد. أنشئ حساباً جديداً',
+  'auth/email-already-in-use':'هذا البريد مسجَّل من قبل. سجّل الدخول بدلاً من ذلك',
+  'auth/weak-password':'كلمة المرور قصيرة. استخدم 6 أحرف أو أكثر',
+  'auth/invalid-email':'صيغة البريد غير صحيحة',
+  'auth/missing-password':'اكتب كلمة المرور',
+  'auth/network-request-failed':'لا يوجد اتصال بالإنترنت',
+  'auth/too-many-requests':'محاولات كثيرة. انتظر قليلاً ثم حاول',
+  'auth/requires-recent-login':'لأمانك: سجّل الخروج ثم الدخول مجدداً، ثم كرّر العملية',
+  'auth/popup-closed-by-user':'أُلغي تسجيل الدخول',
+  'auth/cancelled-popup-request':'أُلغي تسجيل الدخول',
+  'gn/offline':'لا يوجد اتصال بالإنترنت',
+  'gn/no-google':'الدخول بحساب Google غير متاح في هذه النسخة'
+};
+const authMsg = e => AUTH_ERR[e && e.code] || (e && /cancel/i.test(String(e.message || e)) ? 'أُلغي تسجيل الدخول' : 'تعذّر الاتصال. حاول مرة أخرى');
+
+/* ---------- المزامنة: نجمع أفضل ما في الهاتف والسحابة ---------- */
+function pick(s){ const o = {}; PKEYS.forEach(k => { if (s[k] != null) o[k] = s[k]; }); return o; }
+function mergeProgress(a, b){
+  const o = {};
+  for (const k of ['done','ch','ach','fav','projXP']) o[k] = Object.assign({}, b[k] || {}, a[k] || {});
+  o.quiz = {}; o.days = {}; o.proj = {};
+  for (const k of new Set([...Object.keys(a.quiz || {}), ...Object.keys(b.quiz || {})])) o.quiz[k] = Math.max((a.quiz || {})[k] || 0, (b.quiz || {})[k] || 0);
+  for (const k of new Set([...Object.keys(a.days || {}), ...Object.keys(b.days || {})])) o.days[k] = Math.max((a.days || {})[k] || 0, (b.days || {})[k] || 0);
+  for (const k of new Set([...Object.keys(a.proj || {}), ...Object.keys(b.proj || {})])){
+    const x = (a.proj || {})[k] || [], y = (b.proj || {})[k] || [], n = Math.max(x.length, y.length), r = [];
+    for (let i = 0; i < n; i++) r[i] = !!(x[i] || y[i]);
+    o.proj[k] = r;
+  }
+  o.xp = Math.max(a.xp || 0, b.xp || 0);
+  o.best = Math.max(a.best || 0, b.best || 0);
+  const la = a.lastDay || '', lb = b.lastDay || '';
+  o.lastDay = la >= lb ? la : lb; o.streak = la >= lb ? (a.streak || 0) : (b.streak || 0);
+  const qa = a.qa || {r:0, t:0}, qb = b.qa || {r:0, t:0};
+  o.qa = qa.t >= qb.t ? qa : qb;
+  return o;
+}
+async function pull(){
+  if (!user) return;
+  syncState = 'جارٍ المزامنة…'; refreshAcct();
+  try {
+    const {F, db} = await fbInit();
+    const snap = await F.getDoc(F.doc(db, 'users', user.uid));
+    if (snap.exists()){
+      const remote = JSON.parse(snap.data().p || '{}');
+      Object.assign(S, mergeProgress(pick(S), remote));
+      saveLocal(); checkAch();
+      if (cur && ['home','path','stats','unit'].includes(cur.name)) show(cur.name, cur.arg, 'tab');
+    }
+    await push();
+  } catch (e) { syncState = 'تعذّرت المزامنة، سنحاول لاحقاً'; refreshAcct(); }
+}
+async function push(){
+  if (!user) return;
+  try {
+    const {F, db} = await fbInit();
+    await F.setDoc(F.doc(db, 'users', user.uid), {p: JSON.stringify(pick(S)), t: F.serverTimestamp(), v: VERSION});
+    S.syncAt = Date.now(); saveLocal();
+    syncState = '';
+  } catch (e) { syncState = 'تعذّرت المزامنة، سنحاول لاحقاً'; }
+  refreshAcct();
+}
+function schedSync(){ if (!user) return; clearTimeout(syncT); syncT = setTimeout(push, 4000); }
+
+/* ---------- تسجيل الدخول ---------- */
+async function doAuth(kind){
+  if (acctBusy) return;
+  const v = id => ($('#' + id) || {}).value || '';
+  const email = v('ae').trim(), pass = v('ap'), name = v('an').trim();
+  const err = $('#aerr'); const say = m => { if (err){ err.textContent = m; err.classList.toggle('on', !!m); } };
+  if (kind !== 'google' && kind !== 'reset'){
+    if (!email) return say('اكتب بريدك الإلكتروني');
+    if (pass.length < 6) return say('كلمة المرور 6 أحرف على الأقل');
+    if (kind === 'up' && !name) return say('اكتب اسمك كما تحب أن يظهر');
+  }
+  if (kind === 'reset' && !email) return say('اكتب بريدك أولاً ثم اضغط "نسيت كلمة المرور"');
+  if (!navigator.onLine) return say(AUTH_ERR['gn/offline']);
+  acctBusy = true; say(''); $$('#s-acct .btn').forEach(b => b.disabled = true);
+  try {
+    const {U, auth} = await fbInit();
+    if (kind === 'in') await U.signInWithEmailAndPassword(auth, email, pass);
+    else if (kind === 'up'){ const c = await U.createUserWithEmailAndPassword(auth, email, pass); await U.updateProfile(c.user, {displayName: name}); }
+    else if (kind === 'reset'){ await U.sendPasswordResetEmail(auth, email); toast('أرسلنا رابط تغيير كلمة المرور إلى بريدك', 'check'); }
+    else if (kind === 'google'){
+      if (NATIVE){
+        const FA = plug('FirebaseAuthentication');
+        if (!CFG.google || !FA) throw {code:'gn/no-google'};
+        const r = await FA.signInWithGoogle();
+        await U.signInWithCredential(auth, U.GoogleAuthProvider.credential(r.credential && r.credential.idToken));
+      } else await U.signInWithPopup(auth, new U.GoogleAuthProvider());
+    }
+    if (kind !== 'reset'){ buzz([15, 40, 15]); toast('أهلاً ' + ((auth.currentUser && auth.currentUser.displayName) || '') + '، تقدّمك يُحفظ في حسابك الآن', 'check'); }
+  } catch (e) { say(authMsg(e)); buzz(40); }
+  acctBusy = false;
+  refreshAcct();
+}
+async function signOutNow(){
+  if (!fb) return;
+  try { await push(); } catch (e) {}
+  try { const FA = plug('FirebaseAuthentication'); if (FA && NATIVE) await FA.signOut(); } catch (e) {}
+  await fb.U.signOut(fb.auth);
+  toast('سجّلت الخروج. تقدّمك باقٍ على هذا الهاتف', 'check');
+}
+async function deleteAccount(){
+  if (!user || !confirm('سيُحذف حسابك ونسخة تقدّمك من السحابة نهائياً. يبقى التقدّم على هذا الهاتف فقط. متأكد؟')) return;
+  try {
+    const {F, U, db} = await fbInit();
+    await F.deleteDoc(F.doc(db, 'users', user.uid));
+    await U.deleteUser(user);
+    try { const FA = plug('FirebaseAuthentication'); if (FA && NATIVE) await FA.signOut(); } catch (e) {}
+    toast('حُذف حسابك وبياناته من السحابة', 'trash');
+  } catch (e) { toast(authMsg(e), 'alert'); }
+}
+function refreshAcct(){
+  if (cur && cur.name === 'acct') renderAcct(null, $('#s-acct'), true);
+  if (cur && cur.name === 'set'){ const r = $('#acctrow'); if (r) r.innerHTML = acctRowInner(); }
+}
+const initials = u => ((u.displayName || u.email || '؟').trim()[0] || '؟').toUpperCase();
+function acctRowInner(){
+  return `<span class="ic">${icon(user ? 'user' : 'cloud','i s')}</span><span class="tx"><b>${user ? esc(user.displayName || 'حسابك') : 'الحساب والمزامنة'}</b><span>${user ? esc(user.email || '') : 'سجّل الدخول لتحفظ تقدّمك في السحابة'}</span></span>${icon('chev','i s')}`;
+}
+function renderAcct(_, el, quiet){
+  if (!AUTH_ON){ el.innerHTML = subTop('الحساب') + `<div class="empty">تسجيل الدخول غير مفعّل في هذه النسخة.</div>`; return; }
+  if (!fb && !fbLoading && navigator.onLine) fbInit().then(refreshAcct).catch(() => refreshAcct());
+  let h = subTop('الحساب');
+  if (user){
+    const when = S.syncAt ? new Date(S.syncAt).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short'}) : '';
+    h += `<div class="acc-hero"><div class="avatar">${esc(initials(user))}</div><h2>${esc(user.displayName || 'مطوّر ألعاب')}</h2><p class="lat">${esc(user.email || '')}</p>
+      <span class="chip ${syncState ? 'sand' : 'reed'}">${icon(syncState ? 'clock' : 'cloud','i s')}${syncState || (when ? 'آخر مزامنة ' + when : 'متزامن')}</span></div>
+      <div class="glabel">تقدّمك</div>
+      <div class="card group">
+        <button class="srow" data-act="syncnow"><span class="ic">${icon('restore','i s')}</span><span class="tx"><b>زامن الآن</b><span>دروسك ونقاطك وإنجازاتك ومفضلتك</span></span>${icon('chev','i s')}</button>
+        ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جودو نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح كل المستويات'}</span></span>${icon('chev','i s')}</button>` : ''}
+      </div>
+      <div class="glabel">الحساب</div>
+      <div class="card group">
+        <button class="srow" data-act="signout"><span class="ic">${icon('logout','i s')}</span><span class="tx"><b>تسجيل الخروج</b><span>يبقى تقدّمك على هذا الهاتف</span></span></button>
+        <button class="srow danger" data-act="delacct"><span class="ic">${icon('trash','i s')}</span><span class="tx"><b>حذف الحساب</b><span>يحذف الحساب ونسخته السحابية نهائياً</span></span></button>
+      </div>`;
+  } else {
+    const up = acctMode === 'up';
+    h += `<div class="acc-hero"><div class="avatar ghost">${icon('cloud')}</div><h2>${up ? 'أنشئ حسابك' : 'سجّل الدخول'}</h2>
+      <p>احفظ تقدّمك في السحابة وتابع من أي هاتف. التطبيق يعمل بدون حساب أيضاً.</p></div>
+      <div class="pad auth">
+        ${CFG.google || !NATIVE ? `<button class="btn ghost gbtn" data-act="google">${icon('google','i s')}المتابعة بحساب Google</button><div class="or"><span>أو بالبريد</span></div>` : ''}
+        ${up ? `<label class="fld"><span>الاسم</span><input id="an" autocomplete="name" maxlength="40" placeholder="مثلاً: محمد"></label>` : ''}
+        <label class="fld"><span>البريد الإلكتروني</span><input id="ae" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+        <label class="fld"><span>كلمة المرور</span><input id="ap" type="password" dir="ltr" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="6 أحرف على الأقل"></label>
+        <div class="aerr" id="aerr" role="alert"></div>
+        <button class="btn" data-act="${up ? 'signup' : 'signin'}">${up ? 'أنشئ الحساب' : 'سجّل الدخول'}</button>
+        ${up ? '' : `<button class="linkbtn" data-act="resetpw">نسيت كلمة المرور؟</button>`}
+        <button class="linkbtn strong" data-act="acctmode">${up ? 'لديك حساب؟ سجّل الدخول' : 'جديد هنا؟ أنشئ حساباً'}</button>
+      </div>`;
+  }
+  h += `<div class="foot">نحفظ بريدك واسمك وتقدّمك في التعلّم فقط، ولا نشاركها مع أحد.</div>`;
+  const keep = quiet && ['ae','ap','an'].reduce((o, id) => { const i = $('#' + id); if (i) o[id] = i.value; return o; }, {});
+  el.innerHTML = h;
+  if (keep) for (const id in keep){ const i = $('#' + id); if (i) i.value = keep[id]; }
+  if (!quiet) animateIn(el);
+}
+
+/* ---------- اشتراك Google Play (برو) ---------- */
+let iap = null, proPrice = '';
+const isPro = () => !PREMIUM_ON || (S.proUntil || 0) > Date.now();
+const proLockedUnit = u => PREMIUM_ON && !u.soon && (u.lvl || 1) > CFG.freeLevel && !isPro();
+const proLockedLesson = id => { const x = READY.find(y => y.l.id === id); return !!(x && proLockedUnit(x.u)); };
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function iapInit(){
+  if (!PREMIUM_ON || !NATIVE) return;
+  try {
+    if (!window.CdvPurchase){ await loadScript('iap/capacitor-plugin.js'); await loadScript('iap/store.js'); }
+    const {store, ProductType, Platform} = window.CdvPurchase;
+    iap = store;
+    store.register([{id: CFG.sku, type: ProductType.PAID_SUBSCRIPTION, platform: Platform.GOOGLE_PLAY}]);
+    store.when()
+      .approved(t => t.verify())
+      .verified(r => r.finish())
+      .productUpdated(p => { if (p.id === CFG.sku){ const o = p.getOffer && p.getOffer(); const ph = o && o.pricingPhases && o.pricingPhases[o.pricingPhases.length - 1]; proPrice = (ph && ph.price) || (p.pricing && p.pricing.price) || proPrice; } proCheck(); })
+      .receiptUpdated(proCheck);
+    await store.initialize([Platform.GOOGLE_PLAY]);
+    proCheck();
+  } catch (e) { iap = null; }
+}
+function proCheck(){
+  if (!iap) return;
+  if (iap.owned(CFG.sku)){
+    const was = isPro();
+    S.proUntil = Date.now() + 3 * 864e5; saveLocal();
+    if (!was){ toast('مرحباً بك في برو! فُتحت كل المستويات', 'crown'); if (cur && ['path','unit','home'].includes(cur.name)) show(cur.name, cur.arg, 'tab'); }
+  }
+}
+function paywall(){
+  const lv2 = UNITS.filter(u => (u.lvl || 1) > CFG.freeLevel);
+  const ready = lv2.filter(u => !u.soon).reduce((n, u) => n + u.lessons.length, 0);
+  if (isPro()){
+    openSheet(`<div class="grab"></div><div class="medal">${icon('crown')}</div><h3>أنت مشترك في برو</h3><p>شكراً لأنك تدعم محتوى عربياً لصناعة الألعاب.</p>
+      ${iap ? `<button class="btn ghost" data-act="manage">إدارة الاشتراك في Google Play</button>` : ''}<button class="btn ghost" data-act="closesheet">رجوع</button>`);
+    return;
+  }
+  openSheet(`<div class="grab"></div><div class="medal pro">${icon('crown')}</div>
+    <h3>جودو نايل برو</h3><p>المستوى المبتدئ مجاني دائماً. اشترك لتكمل الطريق إلى الاحتراف.</p>
+    <ul class="perks">
+      <li>${icon('check','i s')}<span>المستويان المتوسط والمحترف: ${ar(lv2.length)} وحدات${ready ? `، منها ${ar(ready)} درساً جاهزاً الآن` : ''}</span></li>
+      <li>${icon('check','i s')}<span>مشروع التخرج: لعبة استراتيجية كاملة باسمك</span></li>
+      <li>${icon('check','i s')}<span>كل وحدة جديدة تصلك فور نزولها</span></li>
+      ${ADS_ON ? `<li>${icon('check','i s')}<span>بدون إعلانات</span></li>` : ''}
+    </ul>
+    <button class="btn" data-act="buy">${icon('crown','i s')}اشترك${proPrice ? ' · ' + esc(proPrice) : ''}</button>
+    <button class="btn ghost" data-act="restorepro">استعادة اشتراك سابق</button>
+    <p class="fine">يتجدد تلقائياً عبر Google Play، ويمكنك إلغاؤه في أي وقت من حسابك في المتجر.</p>`);
+}
+async function buyPro(){
+  if (!iap){ toast(NATIVE ? 'المتجر غير متاح الآن. تأكد من الإنترنت وحساب Google Play' : 'الاشتراك متاح في تطبيق أندرويد', 'alert'); return; }
+  const p = iap.get(CFG.sku), o = p && p.getOffer();
+  if (!o){ toast('تعذّر تحميل الاشتراك من Google Play. حاول بعد قليل', 'alert'); return; }
+  const err = await o.order();
+  if (err && err.code !== window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED) toast('لم يكتمل الاشتراك: ' + (err.message || ''), 'alert');
+  else if (!err) closeSheet();
+}
+
+/* ---------- إعلانات AdMob (مطفأة افتراضياً) ---------- */
+let adReady = false, adCount = 0;
+const adsActive = () => ADS_ON && NATIVE && !!plug('AdMob') && !(PREMIUM_ON && isPro());
+async function adsInit(){
+  if (!adsActive()) return;
+  const A = plug('AdMob');
+  try {
+    await A.initialize({initializeForTesting: !!CFG.ads.test});
+    try { const ci = await A.requestConsentInfo(); if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') await A.showConsentForm(); } catch (e) {}
+    prepAd();
+  } catch (e) {}
+}
+async function prepAd(){
+  adReady = false;
+  try { await plug('AdMob').prepareInterstitial({adId: CFG.ads.inter, isTesting: !!CFG.ads.test}); adReady = true; } catch (e) {}
+}
+function maybeAd(){
+  if (!adsActive() || !adReady) return;
+  if (++adCount < (CFG.ads.every || 3)) return;
+  adCount = 0; adReady = false;
+  plug('AdMob').showInterstitial().catch(() => {}).finally(() => setTimeout(prepAd, 1500));
+}
+
+function cloudBoot(){
+  if (AUTH_ON && S.uid && navigator.onLine) fbInit().catch(() => {});
+  if (AUTH_ON) window.addEventListener('online', () => { if (S.uid) fbInit().then(() => user && push()).catch(() => {}); });
+  iapInit();
+  adsInit();
+}
+
 const ALL = [];
 UNITS.forEach((u, ui) => u.lessons.forEach((l, li) => ALL.push({u, ui, l, li})));
 const READY = ALL.filter(x => !x.u.soon);
@@ -3586,13 +3907,14 @@ const TABS = ['home','path','stats','ref','set'];
 const stack = [];
 let cur = null;
 function show(name, arg, dir = 'fwd'){
+  if (name === 'lesson' && proLockedLesson(arg)){ closeSheet(); paywall(); buzz(20); return; }
   if (dir === 'fwd' && cur) stack.push(cur);
   cur = {name, arg};
   closeDrawer(true);
   codeStore = [];
   $$('.screen').forEach(s => { s.classList.remove('on','in-fwd','in-back','in-tab'); });
   const el = $('#s-' + name);
-  ({home:renderHome, path:renderPath, unit:renderUnit, lesson:renderLesson, stats:renderStats, ref:renderRef, set:renderSet, about:renderAbout})[name](arg, el);
+  ({home:renderHome, path:renderPath, unit:renderUnit, lesson:renderLesson, stats:renderStats, ref:renderRef, set:renderSet, about:renderAbout, acct:renderAcct})[name](arg, el);
   el.classList.add('on');
   if (!reduce()) el.classList.add('in-' + dir);
   document.body.classList.toggle('reading', name === 'lesson');
@@ -3628,7 +3950,7 @@ const streakChip = () => `<span class="chip sand">${icon('fire','i s')}${ar(live
 /* ============ القائمة الجانبية ============ */
 function renderDrawer(){
   const lv = level(S.xp), inLv = S.xp % 100;
-  const active = cur ? (TABS.includes(cur.name) || cur.name === 'about' ? cur.name : stackRoot()) : 'home';
+  const active = cur ? (TABS.includes(cur.name) || cur.name === 'about' || cur.name === 'acct' ? cur.name : stackRoot()) : 'home';
   const item = (id, ic, t) => `<button class="ditem ${active === id ? 'on' : ''}" data-${id === 'about' ? 'go' : 'tab'}="${id}">${icon(ic)}${t}</button>`;
   $('#drawer').innerHTML = `<div class="dhead">${logo('mark')}<h3>جودو نايل</h3><p>من الصفر إلى مطوّر ألعاب محترف</p>
     <div class="dlvl"><span>المستوى ${ar(lv)}</span><div class="bar"><i style="width:${inLv}%"></i></div><span>${rank(lv)}</span></div></div>
@@ -3636,10 +3958,12 @@ function renderDrawer(){
       ${item('home','home','الرئيسية')}${item('path','route','مسار التعلّم')}${item('stats','chart','الإحصائيات والإنجازات')}
       ${item('ref','book','المرجع')}${item('set','gear','الإعدادات')}
       <div class="dsep"></div>
+      ${AUTH_ON ? `<button class="ditem ${active === 'acct' ? 'on' : ''}" data-go="acct">${icon(user ? 'user' : 'cloud')}${user ? 'حسابي' : 'تسجيل الدخول'}</button>` : ''}
+      ${PREMIUM_ON && !isPro() ? `<button class="ditem" data-act="pro">${icon('crown')}جودو نايل برو</button>` : ''}
       ${item('about','info','عن التطبيق')}
       <button class="ditem" data-act="share">${icon('share')}شارك التطبيق</button>
     </nav>
-    <div class="dfoot">الإصدار ${VERSION} · بدون إعلانات وبدون حساب</div>`;
+    <div class="dfoot">الإصدار ${VERSION}${ADS_ON ? '' : ' · بدون إعلانات'}</div>`;
 }
 function openDrawer(){ renderDrawer(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); buzz(8); }
 function closeDrawer(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); }
@@ -3743,7 +4067,7 @@ function renderUnit(id, el){
   const d = u.lessons.filter(l => S.done[l.id]).length;
   const chals = u.lessons.reduce((n, l) => n + (l.blocks ? l.blocks.filter(b => b.t === 'challenge').length : 0), 0);
   let out = subTop(u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(ui + 1));
-  out += `<div class="uhead" style="--c:${u.color}"><div class="tagline"><span>${LEVELS[u.lvl].name}</span><span>${ar(u.lessons.length)} دروس</span>${chals ? `<span>${ar(chals)} تحديات</span>` : ''}${u.project && u.project.portfolio ? '<span>لعبة لمعرض أعمالك</span>' : ''}</div>
+  out += `<div class="uhead" style="--c:${u.color}"><div class="tagline"><span>${LEVELS[u.lvl].name}</span><span>${ar(u.lessons.length)} دروس</span>${chals ? `<span>${ar(chals)} تحديات</span>` : ''}${u.project && u.project.portfolio ? '<span>لعبة لمعرض أعمالك</span>' : ''}${proLockedUnit(u) ? `<button class="prochip" data-act="pro">${icon('crown','i s')}برو</button>` : ''}</div>
     <h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p>
     ${u.soon ? '' : `<div class="meter"><span>${ar(d)}/${ar(u.lessons.length)}</span><div class="bar"><i style="width:${d / u.lessons.length * 100}%"></i></div><span>${ar(Math.round(d / u.lessons.length * 100))}٪</span></div>`}</div>`;
   if (u.soon) out += `<div class="card soonnote">${icon('clock')}<div>هذه الوحدة قيد الكتابة وتصلك في تحديث قريب. هذا ما ستتعلمه فيها:</div></div>`;
@@ -3993,6 +4317,10 @@ function renderSet(_, el){
   const seg = (key, opts) => `<div class="seg">${opts.map(([v, t]) => `<button data-set="${key}" data-v="${v}" class="${String(S[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const sw = key => `<button class="sw ${S[key] ? 'on' : ''}" data-sw="${key}" role="switch" aria-checked="${!!S[key]}" aria-label="${key}"></button>`;
   el.innerHTML = mainTop('الإعدادات') + `
+  ${AUTH_ON || PREMIUM_ON ? `<div class="glabel">حسابك</div><div class="card group">
+    ${AUTH_ON ? `<button class="srow" id="acctrow" data-go="acct">${acctRowInner()}</button>` : ''}
+    ${PREMIUM_ON ? `<button class="srow" data-act="pro"><span class="ic">${icon('crown','i s')}</span><span class="tx"><b>جودو نايل برو</b><span>${isPro() ? 'مشترك، شكراً لدعمك' : 'افتح المستويين المتوسط والمحترف'}</span></span>${icon('chev','i s')}</button>` : ''}
+  </div>` : ''}
   <div class="glabel">المظهر</div>
   <div class="card group">
     <div class="srow"><span class="ic">${icon('sun','i s')}</span><span class="tx"><b>السمة</b><span>داكن مريح للعين ليلاً</span></span>${seg('theme', [['dark','داكن'],['light','فاتح'],['auto','تلقائي']])}</div>
@@ -4016,10 +4344,18 @@ function renderSet(_, el){
     <button class="srow" data-go="about"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>عن جودو نايل</b><span>الإصدار ${VERSION}</span></span>${icon('chev','i s')}</button>
     <button class="srow" data-act="share"><span class="ic">${icon('share','i s')}</span><span class="tx"><b>شارك التطبيق</b><span>مع صديق يحب الألعاب</span></span>${icon('chev','i s')}</button>
   </div>
-  <div class="foot">تقدّمك محفوظ على هاتفك فقط</div>`;
+  <div class="foot">${user ? 'تقدّمك محفوظ على هاتفك وفي حسابك' : 'تقدّمك محفوظ على هاتفك'}</div>`;
 }
 
 /* ============ عن التطبيق ============ */
+function privacyText(){
+  const a = [];
+  a.push('تقدّمك ونقاطك محفوظة على هاتفك، والدروس تعمل بدون إنترنت.');
+  a.push(AUTH_ON ? 'الحساب اختياري: إن سجّلت الدخول نحفظ بريدك واسمك ونسخة من تقدّمك في Firebase لتتابع من أي هاتف، ويمكنك حذفها مع الحساب في أي وقت.' : 'لا يلزمك حساب.');
+  if (PREMIUM_ON) a.push('الاشتراك يتم عبر Google Play، ولا نرى بيانات الدفع.');
+  a.push(ADS_ON ? 'النسخة المجانية تعرض إعلانات من Google AdMob، وقد تجمع معرّف الإعلانات حسب موافقتك.' : 'لا إعلانات.');
+  return a.join(' ');
+}
 function renderAbout(_, el){
   const codes = ALL.reduce((n, x) => n + (x.l.blocks ? x.l.blocks.filter(b => b.t === 'code').length : 0), 0);
   el.innerHTML = subTop('عن التطبيق') + `<div class="about">${logo('mark')}<h2>جودو نايل</h2><div class="ver">الإصدار ${VERSION}</div>
@@ -4027,7 +4363,7 @@ function renderAbout(_, el){
     <div class="nums"><div><b data-count="${UNITS.length}">0</b><span>وحدة</span></div><div><b data-count="${READY.length}">0</b><span>درساً جاهزاً</span></div>
       <div><b data-count="${CHALLENGES.length}">0</b><span>تحدياً</span></div><div><b data-count="${codes}">0</b><span>مثال كود</span></div></div>
     <div class="card abox"><h4>${icon('route','i s')}كيف تتعلّم هنا</h4><p>اقرأ الدرس وجرّب كل كود في محرر Godot على حاسوبك أو هاتفك، ثم أجب الاختبار وحل التحدي. في آخر كل وحدة لعبة صغيرة تبنيها وتضيفها لمعرض أعمالك.</p></div>
-    <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>لا حساب ولا إعلانات ولا جمع بيانات. تقدّمك ونقاطك محفوظة على هاتفك فقط، والتطبيق يعمل بدون إنترنت.</p></div>
+    <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>${privacyText()}</p></div>
     <div class="card abox"><h4>${icon('heart','i s')}شكر</h4><p>محرك Godot مفتوح المصدر بترخيص MIT ويطوّره مجتمع ضخم من المتطوعين. جودو نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</p></div>
     <div class="pad" style="margin-top:16px"><button class="btn" data-act="share">${icon('share','i s')}شارك التطبيق</button></div>
     <div class="foot">صُنع في السودان بحب للمطورين العرب</div>`;
@@ -4083,8 +4419,21 @@ document.addEventListener('click', e => {
     case 'nextq': Q.i++; Q.answered = false; renderQ(); $('#quiz').scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'start'}); break;
     case 'finish': finish(); break;
     case 'retry': closeSheet(); Object.assign(Q, {i:0, score:0, answered:false, marks:[]}); renderQ(); $('#quiz').scrollIntoView({behavior:'smooth'}); break;
-    case 'gonext': closeSheet(); show('lesson', d.id, 'fwd'); stack.pop(); break;
-    case 'tounit': closeSheet(); stack.length = 0; stack.push({name:'path'}); show('unit', d.id, 'back'); break;
+    case 'gonext': closeSheet(); show('lesson', d.id, 'fwd'); stack.pop(); maybeAd(); break;
+    case 'tounit': closeSheet(); stack.length = 0; stack.push({name:'path'}); show('unit', d.id, 'back'); maybeAd(); break;
+    case 'signin': doAuth('in'); break;
+    case 'signup': doAuth('up'); break;
+    case 'google': doAuth('google'); break;
+    case 'resetpw': doAuth('reset'); break;
+    case 'acctmode': acctMode = acctMode === 'up' ? 'in' : 'up'; renderAcct(null, $('#s-acct')); break;
+    case 'signout': signOutNow(); break;
+    case 'delacct': deleteAccount(); break;
+    case 'syncnow': syncState = 'جارٍ المزامنة…'; refreshAcct(); pull(); break;
+    case 'pro': paywall(); break;
+    case 'buy': buyPro(); break;
+    case 'restorepro': if (iap){ iap.restorePurchases().then(() => { proCheck(); toast(isPro() ? 'استُعيد اشتراكك' : 'لا يوجد اشتراك سابق على حساب Google Play هذا', isPro() ? 'crown' : 'info'); }); } else buyPro(); break;
+    case 'manage': if (iap) iap.manageSubscriptions(); break;
+    case 'closesheet': closeSheet(); break;
     case 'backup': {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
       copyText('GN1:' + code); toast('نُسخ رمز النسخة الاحتياطية', 'save'); break;
@@ -4095,13 +4444,13 @@ document.addEventListener('click', e => {
       try {
         const data = JSON.parse(decodeURIComponent(escape(atob(v.trim().replace(/^GN1:/, '')))));
         if (typeof data !== 'object' || !data.done) throw 0;
-        S = Object.assign({}, DEF, data); save(); applyPrefs(); toast('تمت استعادة تقدّمك'); tab('home');
+        S = Object.assign({}, DEF, data, {uid:S.uid, proUntil:S.proUntil}); save(); applyPrefs(); toast('تمت استعادة تقدّمك'); tab('home');
       } catch (err) { toast('الرمز غير صحيح. انسخه كاملاً وحاول مجدداً', 'alert'); }
       break;
     }
     case 'reset':
       if (confirm('سيُمسح كل تقدّمك ونقاطك وإنجازاتك. متأكد؟')){
-        const keep = {theme:S.theme, fs:S.fs, goal:S.goal, haptic:S.haptic, motion:S.motion, fav:S.fav};
+        const keep = {theme:S.theme, fs:S.fs, goal:S.goal, haptic:S.haptic, motion:S.motion, fav:S.fav, uid:S.uid, proUntil:S.proUntil};
         S = Object.assign({}, DEF, JSON.parse(JSON.stringify(keep))); save(); toast('تم مسح التقدّم'); pathDrawn = false; tab('home');
       }
       break;
@@ -4133,12 +4482,16 @@ document.addEventListener('touchend', e => {
 /* زر الرجوع في أندرويد */
 const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
 if (App) App.addListener('backButton', () => { if (!back()) App.exitApp(); });
-window.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') back();
+  if (e.key === 'Enter' && e.target.closest && e.target.closest('.auth')){ e.preventDefault(); doAuth(acctMode === 'up' ? 'up' : 'in'); }
+});
 
 applyPrefs();
 checkAch();
 show('home', null, 'tab');
-window.__GN = {S: () => S, show, tab, back};
+cloudBoot();
+window.__GN = {S: () => S, show, tab, back, mergeProgress, paywall, CFG};
 })();
 </script>
 </body>

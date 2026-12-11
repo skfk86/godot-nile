@@ -12,6 +12,10 @@ on:
         description: 'بناء نسخة موقّعة (APK + AAB)'
         type: boolean
         default: false
+      smoke:
+        description: 'اختبار بناء كل الإضافات بقيم وهمية (للمطوّر)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -55,6 +59,27 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      # الحساب والاشتراك والإعلانات: كل ميزة تعمل فقط إن ضُبطت قيمها في Settings > Secrets and variables > Actions
+      - name: Optional features (sign-in, subscription, ads)
+        id: feat
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          PREMIUM_SKU: ${{ vars.PREMIUM_SKU }}
+          FREE_LEVEL: ${{ vars.FREE_LEVEL }}
+          ADS_ENABLED: ${{ vars.ADS_ENABLED }}
+          ADS_EVERY: ${{ vars.ADS_EVERY }}
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+          ADMOB_INTERSTITIAL: ${{ vars.ADMOB_INTERSTITIAL }}
+          SMOKE: ${{ inputs.smoke == true }}
+        run: |
+          node scripts/ci-features.cjs
+          npm install --no-audit --no-fund
+          if [ -d node_modules/capacitor-plugin-cdv-purchase ]; then
+            mkdir -p src/iap
+            cp node_modules/capacitor-plugin-cdv-purchase/www/capacitor-plugin.js node_modules/capacitor-plugin-cdv-purchase/www/store.js src/iap/
+          fi
+
       - name: Bundle Cairo font (works offline)
         continue-on-error: true
         run: |
@@ -83,6 +108,28 @@ jobs:
 
       - name: Create Android project
         run: '[ -d android ] || npx cap add android'
+
+      - name: Native setup for optional features
+        env:
+          ADMOB_APP_ID: ${{ steps.feat.outputs.admob_app_id }}
+        run: |
+          if [ -f google-services.json ]; then
+            cp google-services.json android/app/google-services.json
+            grep -q "com.google.gms:google-services" android/build.gradle || { echo "::error::android/build.gradle lacks the google-services classpath"; exit 1; }
+            sed -i '/^ext {/a\    rgcfaIncludeGoogle = true' android/variables.gradle
+            grep -n rgcfaIncludeGoogle android/variables.gradle
+          fi
+          if [ -n "$ADMOB_APP_ID" ]; then
+            node -e '
+              const fs = require("fs"), f = "android/app/src/main/AndroidManifest.xml";
+              let m = fs.readFileSync(f, "utf8");
+              if (!m.includes("gms.ads.APPLICATION_ID")) {
+                m = m.replace(/(<application[\s\S]*?>)/, `$1\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${process.env.ADMOB_APP_ID}"/>`);
+                fs.writeFileSync(f, m);
+              }
+              if (!m.includes("gms.ads.APPLICATION_ID")) process.exit(1);'
+            grep -n "APPLICATION_ID" android/app/src/main/AndroidManifest.xml
+          fi
 
       - name: App icon and splash screen
         run: >
@@ -150,6 +197,10 @@ jobs:
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
               -pass env:KS_PASS -in signing/release.jks.enc -out release.jks
           fi
+          # بصمات مفتاح التوقيع (ليست سرية): أضف SHA-1 و SHA-256 في Firebase لتعمل ميزة الدخول بحساب Google
+          FP=$(keytool -list -v -keystore release.jks -storepass "$KS_PASS" -alias godotnile | grep -E "SHA1:|SHA256:" | sed 's/^[[:space:]]*//')
+          echo "$FP"
+          { echo "### بصمات مفتاح التوقيع"; echo '```'; echo "$FP"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build release APK and AAB
         if: env.IS_RELEASE == 'true'
