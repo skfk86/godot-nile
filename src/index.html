@@ -1613,31 +1613,635 @@ func _on_body_entered(body: Node2D) -> void:
     }
   },
 
+  /* ================= الوحدة 6 ================= */
+  {
+    id: 'u6', icon: 'layout', color: '#4fc1c9', lvl: 2,
+    title: 'الواجهات والصوت',
+    desc: 'عُقد Control والحاويات، Autoload للبيانات العامة، شاشة المعلومات، القوائم والإيقاف المؤقت، الصوت، وواجهة عربية بثيم خاص.',
+    lessons: [
+    {
+      id: 'u6l1', title: 'Control والحاويات Containers', mins: 11,
+      blocks: [
+        {t:'p', h:'كل الواجهات في Godot مبنية من عُقد <code>Control</code> (الأيقونة الخضراء): <code>Label</code> و<code>Button</code> و<code>TextureRect</code> و<code>ProgressBar</code> وغيرها. السر في ترتيبها ليس السحب اليدوي، بل <b>الحاويات</b> التي ترتّب أبناءها تلقائياً على أي حجم شاشة.'},
+        {t:'list', items:[
+          '<code>VBoxContainer</code> و<code>HBoxContainer</code>: ترتيب عمودي أو أفقي.',
+          '<code>MarginContainer</code>: هوامش حول المحتوى.',
+          '<code>CenterContainer</code>: يضع ابنه في المنتصف.',
+          '<code>GridContainer</code>: شبكة بعدد أعمدة تحدده.',
+          '<code>PanelContainer</code>: خلفية للمحتوى (مثل البطاقة).'
+        ]},
+        {t:'h', h:'قائمة رئيسية في دقيقتين'},
+        {t:'tree', nodes:[
+          ['MainMenu','Control',0],
+          ['CenterContainer','CenterContainer',1],
+          ['VBoxContainer','VBoxContainer',2],
+          ['Title','Label',3],
+          ['StartButton','Button',3],
+          ['QuitButton','Button',3]
+        ]},
+        {t:'steps', items:[
+          'حدد MainMenu، ومن شريط الأدوات اختر <b>Anchor Preset ← Full Rect</b> ليملأ الشاشة. افعل نفس الشيء مع CenterContainer.',
+          'اكتب نص الأزرار في خاصية Text، وفعّل <b>Access as Unique Name</b> على الزرين.',
+          'من <b>Theme Overrides ← Constants ← Separation</b> في VBoxContainer اجعل المسافة 16.',
+          'أعطِ الأزرار <b>Custom Minimum Size</b> مثل 260×56 لتكون سهلة الضغط بالإصبع.'
+        ]},
+        {t:'code', cap:'main_menu.gd', c:
+`extends Control
+
+@onready var start_button: Button = %StartButton
+@onready var quit_button: Button = %QuitButton
+
+func _ready() -> void:
+    start_button.pressed.connect(_on_start_pressed)
+    quit_button.pressed.connect(get_tree().quit)
+    start_button.grab_focus()   # يعمل بلوحة المفاتيح ويد التحكم
+
+func _on_start_pressed() -> void:
+    get_tree().change_scene_to_file("res://game.tscn")`},
+        {t:'tip', h:'<b>Size Flags</b> تحدد كيف يتصرف الابن داخل الحاوية: <code>Expand</code> ليأخذ المساحة الفارغة و<code>Fill</code> ليملأها. معظم مشاكل "الزر صغير أو في مكان غريب" حلها هنا.'},
+        {t:'warn', h:'لا تضع عُقد Control داخل حاوية ثم تحاول تحريكها بالـ position، الحاوية ستعيدها لمكانها. داخل الحاويات تحكم بالترتيب عبر Size Flags والحجم الأدنى فقط.'}
+      ],
+      quiz: [
+        {q:'ما فائدة الحاويات Containers؟', o:['تسريع اللعبة','ترتيب العناصر تلقائياً على أي حجم شاشة','تشغيل الصوت'], a:1, e:'الحاوية ترتب أبناءها وتعيد ترتيبهم عند تغير الحجم.'},
+        {q:'أي حاوية تضع العناصر فوق بعضها عمودياً؟', o:['HBoxContainer','VBoxContainer','GridContainer'], a:1, e:'V من Vertical أي عمودي.'},
+        {type:'fill', q:'أكمل لتنتقل لمشهد اللعبة:', code:'get_tree().____("res://game.tscn")', o:['change_scene_to_file','load_scene','open'], a:0, e:'change_scene_to_file تبدل المشهد الحالي بمشهد من ملف.'}
+      ]
+    },
+    {
+      id: 'u6l2', title: 'Autoload: بيانات تعيش طوال اللعبة', mins: 9,
+      blocks: [
+        {t:'p', h:'عند تبديل المشهد، كل العُقد القديمة تُحذف ومعها متغيراتها. فأين تحفظ النقاط وأفضل نتيجة والإعدادات؟ في <b>Autoload</b>: سكربت يحمّله Godot مرة واحدة عند تشغيل اللعبة ويبقى حياً حتى إغلاقها، وتصل إليه من أي مكان باسمه.'},
+        {t:'code', cap:'game.gd', c:
+`extends Node
+
+signal score_changed(new_score: int)
+
+var high_score := 0
+var score := 0:
+    set(value):
+        score = value
+        score_changed.emit(score)
+
+func reset() -> void:
+    score = 0`},
+        {t:'steps', items:[
+          'احفظ السكربت في <code>res://autoload/game.gd</code>.',
+          'افتح <b>Project Settings</b> ← تبويب <b>Globals</b> ← <b>Autoload</b> (في الإصدارات الأقدم اسم التبويب Autoload مباشرة).',
+          'اختر الملف واكتب الاسم <code>Game</code> واضغط Add.',
+          'الآن من أي سكربت: <code>Game.score += 10</code>.'
+        ]},
+        {t:'p', h:'لاحظ <code>set(value)</code> تحت المتغير: هذا <b>Setter</b> يعمل تلقائياً كلما تغيرت القيمة، فيرسل الإشارة بدون أن تتذكر ذلك في كل مكان.'},
+        {t:'warn', h:'Autoload أداة قوية يسهل استغلالها بشكل سيئ. ضع فيه ما هو عام فعلاً (النقاط، الإعدادات، تبديل المشاهد). لا تجعله مخزناً لكل شيء، وإلا صار مشروعك كتلة واحدة متشابكة.'},
+        {t:'challenge', h:'أضف للـ Autoload متغير <code>lives := 3</code> مع إشارة <code>lives_changed</code>، ودالة <code>lose_life()</code> تنقص حياة وإذا وصلت صفراً تنقل اللاعب لمشهد <code>game_over.tscn</code>.', hint:'استخدم Setter مثل score، وداخل lose_life افحص lives <= 0 ثم change_scene_to_file.', sol:
+`signal lives_changed(lives: int)
+
+var lives := 3:
+    set(value):
+        lives = value
+        lives_changed.emit(lives)
+
+func lose_life() -> void:
+    lives -= 1
+    if lives <= 0:
+        high_score = max(high_score, score)
+        get_tree().change_scene_to_file("res://ui/game_over.tscn")`}
+      ],
+      quiz: [
+        {q:'لماذا تضيع النقاط عند تبديل المشهد إذا حفظتها في سكربت اللاعب؟', o:['خطأ في Godot','لأن عُقد المشهد القديم تُحذف','لأن المتغيرات تُحذف كل ثانية'], a:1, e:'تبديل المشهد يحذف شجرته كاملة.'},
+        {q:'متى يعمل الـ Setter المكتوب تحت المتغير؟', o:['مرة واحدة عند البداية','كلما تغيرت قيمة المتغير','عند حفظ اللعبة'], a:1, e:'set(value) تُستدعى مع كل تعيين جديد للمتغير.'}
+      ]
+    },
+    {
+      id: 'u6l3', title: 'شاشة المعلومات HUD', mins: 9,
+      blocks: [
+        {t:'p', h:'إذا وضعت Label النقاط داخل المرحلة مباشرة، ستتحرك مع الكاميرا وتختفي. الحل <code>CanvasLayer</code>: طبقة رسم مستقلة تبقى ثابتة فوق اللعبة مهما تحركت الكاميرا.'},
+        {t:'tree', nodes:[
+          ['HUD','CanvasLayer',0],
+          ['MarginContainer','MarginContainer',1],
+          ['HBoxContainer','HBoxContainer',2],
+          ['ScoreLabel','Label',3],
+          ['HealthBar','ProgressBar',3]
+        ]},
+        {t:'code', cap:'hud.gd', c:
+`extends CanvasLayer
+
+@onready var score_label: Label = %ScoreLabel
+
+func _ready() -> void:
+    Game.score_changed.connect(_on_score_changed)
+    _on_score_changed(Game.score)   # اعرض القيمة الحالية فوراً
+
+func _on_score_changed(value: int) -> void:
+    score_label.text = "النقاط: %d" % value
+    score_label.pivot_offset = score_label.size / 2
+    var tween := create_tween()
+    tween.tween_property(score_label, "scale", Vector2(1.25, 1.25), 0.08)
+    tween.tween_property(score_label, "scale", Vector2.ONE, 0.12)`},
+        {t:'list', items:[
+          'خاصية <code>layer</code> في CanvasLayer تحدد الترتيب: الأكبر يُرسم فوق.',
+          '<code>pivot_offset</code> يجعل التكبير من منتصف النص بدل زاويته.',
+          'الواجهة لا تسأل عن النقاط كل إطار، بل تستمع للإشارة. أخف وأنظف.'
+        ]},
+        {t:'tip', h:'لشريط صحة جميل استخدم <code>TextureProgressBar</code> مع صور للخلفية والتعبئة، أو <code>ProgressBar</code> مع StyleBoxFlat بزوايا دائرية.'}
+      ],
+      quiz: [
+        {q:'لماذا نضع الواجهة داخل CanvasLayer؟', o:['لتتحرك مع الكاميرا','لتبقى ثابتة فوق اللعبة مهما تحركت الكاميرا','لتسريع الفيزياء'], a:1, e:'CanvasLayer طبقة مستقلة عن الكاميرا.'},
+        {q:'ما الأفضل لتحديث Label النقاط؟', o:['تحديثه في _process كل إطار','الاستماع لإشارة score_changed'], a:1, e:'الإشارة تحدّث النص فقط عند تغير القيمة.'}
+      ]
+    },
+    {
+      id: 'u6l4', title: 'القوائم والإيقاف المؤقت', mins: 10,
+      blocks: [
+        {t:'p', h:'<code>get_tree().paused = true</code> يوقف كل العُقد. لكن قائمة الإيقاف نفسها يجب أن تعمل! هنا يأتي <code>process_mode</code>: يحدد هل تعمل العقدة والشجرة متوقفة أم لا.'},
+        {t:'list', items:[
+          '<code>PROCESS_MODE_INHERIT</code>: مثل الأب (الافتراضي).',
+          '<code>PROCESS_MODE_PAUSABLE</code>: تتوقف مع الإيقاف.',
+          '<code>PROCESS_MODE_WHEN_PAUSED</code>: تعمل فقط أثناء الإيقاف.',
+          '<code>PROCESS_MODE_ALWAYS</code>: تعمل دائماً.'
+        ]},
+        {t:'code', cap:'pause_menu.gd', c:
+`extends Control
+
+func _ready() -> void:
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    hide()
+    %ResumeButton.pressed.connect(toggle_pause)
+    %MenuButton.pressed.connect(_on_menu_pressed)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("ui_cancel"):
+        toggle_pause()
+        get_viewport().set_input_as_handled()
+
+func toggle_pause() -> void:
+    get_tree().paused = not get_tree().paused
+    visible = get_tree().paused
+    if visible:
+        %ResumeButton.grab_focus()
+
+func _on_menu_pressed() -> void:
+    get_tree().paused = false   # مهم قبل مغادرة المشهد
+    get_tree().change_scene_to_file("res://ui/main_menu.tscn")`},
+        {t:'warn', h:'استخدمنا <code>ALWAYS</code> وليس <code>WHEN_PAUSED</code>، لأن القائمة تحتاج تسمع زر Esc وهي مخفية واللعبة شغالة لتفتح نفسها.'},
+        {t:'warn', h:'انسَ <code>get_tree().paused = false</code> قبل تبديل المشهد، وستبدأ المرحلة التالية متجمدة. خطأ شائع جداً.'},
+        {t:'challenge', h:'اصنع Autoload باسم <code>Fader</code> يغطي الشاشة بلون أسود يتلاشى، ودالة <code>change_scene(path)</code> تُظلم الشاشة ثم تبدّل المشهد ثم تُنيرها.', hint:'Fader مشهد CanvasLayer (layer عالية) فيه ColorRect بحجم الشاشة وmouse_filter = Ignore. استخدم Tween على modulate:a و await tween.finished.', sol:
+`extends CanvasLayer
+
+@onready var rect: ColorRect = $ColorRect
+
+func _ready() -> void:
+    layer = 100
+    rect.modulate.a = 0.0
+    rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func change_scene(path: String) -> void:
+    rect.mouse_filter = Control.MOUSE_FILTER_STOP
+    var tween := create_tween()
+    tween.tween_property(rect, "modulate:a", 1.0, 0.25)
+    await tween.finished
+    get_tree().change_scene_to_file(path)
+    tween = create_tween()
+    tween.tween_property(rect, "modulate:a", 0.0, 0.25)
+    await tween.finished
+    rect.mouse_filter = Control.MOUSE_FILTER_IGNORE`}
+      ],
+      quiz: [
+        {q:'ما الـ process_mode المناسب لقائمة إيقاف تفتح نفسها بزر Esc؟', o:['PAUSABLE','WHEN_PAUSED','ALWAYS'], a:2, e:'تحتاج تعمل قبل الإيقاف (لتفتح) وأثناءه.'},
+        {q:'ماذا يحدث إذا بدّلت المشهد والشجرة ما زالت متوقفة؟', o:['لا شيء','المشهد الجديد يبدأ متجمداً','تُغلق اللعبة'], a:1, e:'paused خاصية للشجرة كلها وتبقى بعد التبديل.'},
+        {type:'fill', q:'أكمل لإيقاف اللعبة:', code:'get_tree().____ = true', o:['paused','stopped','frozen'], a:0, e:'get_tree().paused يوقف كل العُقد القابلة للإيقاف.'}
+      ]
+    },
+    {
+      id: 'u6l5', title: 'الصوت والموسيقى', mins: 10,
+      blocks: [
+        {t:'list', items:[
+          '<code>AudioStreamPlayer</code>: صوت بدون موقع، للموسيقى والواجهات.',
+          '<code>AudioStreamPlayer2D</code>: صوت له مكان، يعلو ويخفت حسب بُعده عن الكاميرا.',
+          'استخدم <b>OGG</b> للموسيقى (حجم صغير) و<b>WAV</b> للمؤثرات القصيرة (بدون تأخير).',
+          'للموسيقى المتكررة: حدد الملف ← تبويب <b>Import</b> ← فعّل <b>Loop</b> ← Reimport.'
+        ]},
+        {t:'code', cap:'player.gd', c:
+`@onready var jump_sfx: AudioStreamPlayer2D = $JumpSfx
+
+func jump() -> void:
+    velocity.y = JUMP_VELOCITY
+    jump_sfx.pitch_scale = randf_range(0.9, 1.1)   # كل قفزة تختلف قليلاً
+    jump_sfx.play()`},
+        {t:'h', h:'قنوات الصوت Audio Buses'},
+        {t:'p', h:'افتح لوحة <b>Audio</b> في الأسفل، وأضف قناتين: <code>Music</code> و<code>SFX</code>. ثم في كل AudioStreamPlayer اختر القناة من خاصية <b>Bus</b>. الآن تقدر تتحكم بصوت الموسيقى وحده:'},
+        {t:'code', cap:'settings_menu.gd', c:
+`func _ready() -> void:
+    %MusicSlider.value_changed.connect(_set_volume.bind("Music"))
+    %SfxSlider.value_changed.connect(_set_volume.bind("SFX"))
+
+func _set_volume(value: float, bus_name: String) -> void:
+    var bus := AudioServer.get_bus_index(bus_name)
+    AudioServer.set_bus_volume_db(bus, linear_to_db(value))
+    AudioServer.set_bus_mute(bus, value < 0.01)`},
+        {t:'info', h:'اجعل الـ Slider من 0 إلى 1. الأذن تسمع الصوت بشكل لوغاريتمي، لذلك نحوّل بـ <code>linear_to_db</code> بدل استخدام الديسيبل مباشرة.'},
+        {t:'tip', h:'لأصوات مجانية: موقع Kenney.nl فيه حزم صوت وصور مجانية تماماً حتى للاستخدام التجاري، وsfxr/jsfxr لتوليد أصوات ألعاب كلاسيكية.'}
+      ],
+      quiz: [
+        {q:'أي عقدة تعطي صوتاً يخفت كلما ابتعد مصدره؟', o:['AudioStreamPlayer','AudioStreamPlayer2D','AudioBus'], a:1, e:'النسخة 2D لها موقع في العالم.'},
+        {q:'لماذا نستخدم linear_to_db مع شريط الصوت؟', o:['لأن الأذن تسمع الصوت بشكل لوغاريتمي','لتسريع اللعبة','لأن Godot لا يقبل الأرقام'], a:0, e:'التحويل يجعل الشريط يتصرف بشكل طبيعي للأذن.'},
+        {type:'fill', q:'أكمل لتغيير طبقة الصوت عشوائياً:', code:'sfx.____ = randf_range(0.9, 1.1)', o:['pitch_scale','volume','speed'], a:0, e:'pitch_scale يغير حدة الصوت وسرعته.'}
+      ]
+    },
+    {
+      id: 'u6l6', title: 'ثيم كامل وواجهة عربية', mins: 11,
+      blocks: [
+        {t:'p', h:'بدل تلوين كل زر وحده، اصنع مورد <code>Theme</code> واحداً يحدد شكل كل الأزرار والنصوص والأشرطة في اللعبة. غيّره مرة، يتغير كل شيء.'},
+        {t:'steps', items:[
+          'في FileSystem: زر أيمن ← <b>New Resource</b> ← <b>Theme</b>، واحفظه <code>ui_theme.tres</code>.',
+          'في محرر الثيم أضف نوع <b>Button</b>، ومن تبويب StyleBox اختر <b>normal</b> ← <b>New StyleBoxFlat</b>. لوّنه واجعل Corner Radius حوالي 12.',
+          'كرر لحالات <b>hover</b> و<b>pressed</b> و<b>focus</b> بدرجات أفتح وأغمق.',
+          'اسحب ملف خط عربي (مثلاً Cairo أو Tajawal بصيغة ttf) إلى <b>Default Font</b> في الثيم، وحدد <b>Default Font Size</b>.',
+          'ضع الثيم في عقدة الجذر للواجهة، أو للمشروع كله من <b>Project Settings ← GUI ← Theme ← Custom</b>.'
+        ]},
+        {t:'h', h:'العربية في Godot 4'},
+        {t:'list', items:[
+          'Godot 4 يدعم تشكيل الحروف العربية والكتابة من اليمين لليسار داخلياً، لكن تحتاج <b>خطاً يحتوي حروفاً عربية</b>، وإلا ستظهر مربعات بعد التصدير.',
+          'لقلب اتجاه الواجهة كلها: خاصية <code>layout_direction</code> في عقدة الجذر = <b>RTL</b>، فتنعكس الحاويات والمحاذاة.',
+          'النصوص المختلطة (عربي مع كود أو أرقام) تُعرض صحيحة تلقائياً.'
+        ]},
+        {t:'code', cap:'main_menu.gd', c:
+`func _ready() -> void:
+    layout_direction = Control.LAYOUT_DIRECTION_RTL
+    $CenterContainer/VBoxContainer/Title.text = "تفادَ النيازك"`},
+        {t:'tip', h:'لدعم العربية والإنجليزية معاً، استخدم ملف ترجمة CSV ودالة <code>tr("KEY_START")</code>، ثم <code>TranslationServer.set_locale("ar")</code>. هكذا تنشر لعبتك لجمهور أوسع.'},
+        {t:'challenge', h:'اصنع ثيماً بلون أساسي واحد تختاره، فيه حالات الزر الأربع، وطبّقه على قائمتك الرئيسية مع خط عربي واتجاه RTL.', hint:'ابدأ بـ StyleBoxFlat للحالة normal، ثم Duplicate لها وغيّر اللون للحالات الأخرى. في focus اجعل الخلفية شفافة مع Border Width بلون فاتح.', sol:
+`# يمكن بناء نفس الثيم بالكود (مفيد لفهم ما يحدث):
+func make_theme(color: Color) -> Theme:
+    var theme := Theme.new()
+    var normal := StyleBoxFlat.new()
+    normal.bg_color = color
+    normal.set_corner_radius_all(12)
+    normal.content_margin_left = 16
+    normal.content_margin_right = 16
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = color.lightened(0.15)
+    var pressed := normal.duplicate() as StyleBoxFlat
+    pressed.bg_color = color.darkened(0.2)
+    theme.set_stylebox("normal", "Button", normal)
+    theme.set_stylebox("hover", "Button", hover)
+    theme.set_stylebox("pressed", "Button", pressed)
+    theme.default_font = load("res://fonts/Cairo-Bold.ttf")
+    theme.default_font_size = 26
+    return theme`}
+      ],
+      quiz: [
+        {q:'ظهرت الحروف العربية مربعات بعد التصدير. ما السبب الأرجح؟', o:['Godot لا يدعم العربية','الخط المستخدم لا يحتوي حروفاً عربية','الملف تالف'], a:1, e:'استورد خطاً عربياً واجعله الخط الافتراضي في الثيم.'},
+        {q:'أي خاصية تقلب اتجاه الواجهة كلها لليمين؟', o:['text_direction','layout_direction = RTL','rotation'], a:1, e:'layout_direction يعكس ترتيب الحاويات والمحاذاة.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: تفادَ النيازك بواجهة كاملة',
+      steps: [
+        'أضف Autoload باسم Game فيه score وhigh_score وإشارة score_changed.',
+        'اصنع قائمة رئيسية فيها: ابدأ، الإعدادات، خروج.',
+        'أضف HUD يعرض النقاط وأفضل نتيجة وينبض عند التغيير.',
+        'أضف قائمة إيقاف تفتح بزر Esc.',
+        'أضف إعدادات بشريطي الموسيقى والمؤثرات على قناتين منفصلتين.',
+        'أضف موسيقى متكررة وصوت اصطدام وصوت نقاط.',
+        'اصنع شاشة "انتهت اللعبة" بالسكربت التالي.',
+        'تحدٍّ: انتقالات متلاشية بين كل المشاهد باستخدام Fader.'
+      ],
+      code:
+`extends Control
+
+@onready var result: Label = %ResultLabel
+
+func _ready() -> void:
+    Game.high_score = max(Game.high_score, Game.score)
+    result.text = "نقاطك: %d\\nأفضل نتيجة: %d" % [Game.score, Game.high_score]
+    %RetryButton.pressed.connect(_on_retry)
+    %MenuButton.pressed.connect(_on_menu)
+    %RetryButton.grab_focus()
+
+func _on_retry() -> void:
+    Game.reset()
+    get_tree().change_scene_to_file("res://game.tscn")
+
+func _on_menu() -> void:
+    get_tree().change_scene_to_file("res://ui/main_menu.tscn")`
+    }
+  },
+
+  /* ================= الوحدة 7 ================= */
+  {
+    id: 'u7', icon: 'phone', color: '#8fbf4f', lvl: 2,
+    title: 'الحفظ والهاتف والنشر',
+    desc: 'حفظ البيانات، الموارد المخصصة، التحكم باللمس، شاشات الهواتف المختلفة، التصدير لأندرويد، والنشر على Google Play وitch.io.',
+    lessons: [
+    {
+      id: 'u7l1', title: 'الحفظ والتحميل', mins: 11,
+      blocks: [
+        {t:'p', h:'كل لعبة تحتاج تحفظ شيئاً: أفضل نتيجة، المراحل المفتوحة، الإعدادات. المسار <code>user://</code> مجلد خاص بلعبتك على جهاز اللاعب، يبقى بعد إغلاق اللعبة ويعمل على أندرويد والحاسوب.'},
+        {t:'code', cap:'save_system.gd', c:
+`extends Node
+
+const SAVE_PATH := "user://save.json"
+
+func save_game(data: Dictionary) -> void:
+    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+    if file == null:
+        push_error("تعذر الحفظ: %s" % FileAccess.get_open_error())
+        return
+    file.store_string(JSON.stringify(data))
+
+func load_game() -> Dictionary:
+    if not FileAccess.file_exists(SAVE_PATH):
+        return {}
+    var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+    return data if data is Dictionary else {}`},
+        {t:'code', cap:'الاستخدام', c:
+`save_game({"high_score": 1200, "level": 3, "coins": 57})
+
+var data := load_game()
+var best := int(data.get("high_score", 0))   # JSON يرجع الأرقام float`},
+        {t:'warn', h:'JSON يحوّل كل الأرقام إلى <code>float</code>. استخدم <code>int()</code> عند القراءة، و<code>get(key, default)</code> دائماً حتى لا تنهار اللعبة إذا كان المفتاح غير موجود في حفظ قديم.'},
+        {t:'h', h:'الإعدادات بـ ConfigFile'},
+        {t:'code', c:
+`func save_settings(music: float, sfx: float) -> void:
+    var config := ConfigFile.new()
+    config.set_value("audio", "music", music)
+    config.set_value("audio", "sfx", sfx)
+    config.save("user://settings.cfg")
+
+func load_music_volume() -> float:
+    var config := ConfigFile.new()
+    if config.load("user://settings.cfg") != OK:
+        return 1.0
+    return config.get_value("audio", "music", 1.0)`},
+        {t:'info', h:'الملف يُغلق تلقائياً عندما يخرج المتغير <code>file</code> من النطاق. وتقدر تفتح مجلد user:// من المحرر: <b>Project ← Open User Data Folder</b>.'},
+        {t:'warn', h:'لا تحفظ بصيغة <code>.tres</code> ثم تحمّل ملفات يقدر اللاعب يعدّلها أو يتبادلها، لأن ملفات الموارد يمكن أن تحتوي كوداً يُنفَّذ. JSON وConfigFile أأمن لملفات الحفظ.'}
+      ],
+      quiz: [
+        {q:'أين تُحفظ بيانات اللاعب بشكل صحيح؟', o:['res://save.json','user://save.json','C:/save.json'], a:1, e:'res:// للقراءة فقط بعد التصدير، وuser:// للكتابة.'},
+        {q:'قرأت high_score من JSON فوجدته 1200.0. لماذا؟', o:['خطأ في الحفظ','JSON يحفظ كل الأرقام كأعداد عشرية','Godot يضيف .0 دائماً'], a:1, e:'استخدم int() عند القراءة.'},
+        {type:'fill', q:'أكمل لفتح الملف للكتابة:', code:'var file := FileAccess.open(SAVE_PATH, FileAccess.____)', o:['WRITE','READ','SAVE'], a:0, e:'FileAccess.WRITE ينشئ الملف أو يستبدله.'}
+      ]
+    },
+    {
+      id: 'u7l2', title: 'Resources من صنعك', mins: 10,
+      blocks: [
+        {t:'p', h:'عندك 10 أنواع أعداء تختلف فقط في السرعة والصورة والضرر. بدل 10 مشاهد، اصنع <b>مورداً مخصصاً</b> يحمل البيانات، ومشهد عدو واحد يقرأها. هذا أسلوب المحترفين لفصل البيانات عن المنطق.'},
+        {t:'code', cap:'enemy_data.gd', c:
+`class_name EnemyData
+extends Resource
+
+@export var display_name := "نيزك"
+@export var speed := 200.0
+@export var damage := 1
+@export var texture: Texture2D
+@export_range(0.0, 1.0) var spawn_chance := 0.5`},
+        {t:'steps', items:[
+          'بعد حفظ السكربت، زر أيمن في FileSystem ← <b>New Resource</b> ← ابحث عن <b>EnemyData</b>.',
+          'احفظه <code>small_meteor.tres</code> واملأ قيمه من Inspector. اصنع <code>big_meteor.tres</code> و<code>gold_meteor.tres</code>.',
+          'في سكربت العدو أضف <code>@export var data: EnemyData</code> واسحب أي ملف إليه.'
+        ]},
+        {t:'code', cap:'meteor.gd', c:
+`extends Area2D
+
+@export var data: EnemyData
+
+func _ready() -> void:
+    $Sprite2D.texture = data.texture
+
+func _physics_process(delta: float) -> void:
+    position.y += data.speed * delta`},
+        {t:'warn', h:'الموارد مشتركة: كل الأعداء التي تستخدم نفس الملف تشير لنفس الكائن. إذا غيّرت <code>data.speed</code> وقت اللعب ستتغير سرعة الجميع. للتعديل الفردي استخدم <code>data = data.duplicate()</code> أو فعّل <b>Local to Scene</b>.'},
+        {t:'challenge', h:'اجعل المولّد يحمل مصفوفة <code>@export var types: Array[EnemyData]</code>، ويختار نوعاً عشوائياً حسب <code>spawn_chance</code> لكل نوع.', hint:'اجمع كل الاحتمالات، اختر رقماً عشوائياً بين 0 والمجموع، ثم امشِ على المصفوفة واطرح حتى يصبح الرقم أقل من احتمال النوع الحالي.', sol:
+`@export var types: Array[EnemyData]
+
+func pick_type() -> EnemyData:
+    var total := 0.0
+    for t in types:
+        total += t.spawn_chance
+    var roll := randf() * total
+    for t in types:
+        if roll < t.spawn_chance:
+            return t
+        roll -= t.spawn_chance
+    return types.back()`}
+      ],
+      quiz: [
+        {q:'ما فائدة Resource مخصص مثل EnemyData؟', o:['تسريع الرسم','فصل البيانات عن المنطق واستخدام مشهد واحد لأنواع كثيرة','حفظ اللعبة'], a:1, e:'مشهد واحد + ملفات بيانات مختلفة.'},
+        {q:'غيّرت data.speed لعدو واحد فتغيرت سرعة كل الأعداء. لماذا؟', o:['خطأ في Godot','لأنهم يشتركون في نفس المورد','لأن speed ثابت'], a:1, e:'استخدم duplicate() أو Local to Scene للنسخ الفردية.'}
+      ]
+    },
+    {
+      id: 'u7l3', title: 'التحكم باللمس', mins: 11,
+      blocks: [
+        {t:'p', h:'على الهاتف لا توجد لوحة مفاتيح. أسهل حل: <code>TouchScreenButton</code> ترسم زراً على الشاشة وتربطه بفعل من Input Map، فيبقى كودك القديم <code>Input.is_action_just_pressed("jump")</code> يعمل كما هو.'},
+        {t:'list', items:[
+          'ضع TouchScreenButton داخل CanvasLayer، واختر له صورة في Texture Normal.',
+          'اكتب اسم الفعل في خاصية <b>Action</b> مثل <code>jump</code>.',
+          'خاصية <b>Visibility Mode = Touchscreen Only</b> تخفيه على الحاسوب.',
+          'لتجربة اللمس بالفأرة: <b>Project Settings ← Input Devices ← Pointing ← Emulate Touch From Mouse</b>.'
+        ]},
+        {t:'h', h:'عصا تحكم افتراضية'},
+        {t:'code', cap:'joystick.gd', c:
+`class_name VirtualJoystick
+extends Control
+
+@export var radius := 80.0
+var direction := Vector2.ZERO
+var touch_index := -1
+
+@onready var knob: Control = $Knob
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        if event.pressed and touch_index == -1 and get_global_rect().has_point(event.position):
+            touch_index = event.index
+            _update(event.position)
+        elif not event.pressed and event.index == touch_index:
+            touch_index = -1
+            _update(global_position + size / 2)
+    elif event is InputEventScreenDrag and event.index == touch_index:
+        _update(event.position)
+
+func _update(pos: Vector2) -> void:
+    var center := global_position + size / 2
+    var offset := (pos - center).limit_length(radius)
+    knob.position = size / 2 + offset - knob.size / 2
+    direction = offset / radius`},
+        {t:'code', cap:'player.gd', c:
+`@export var joystick: VirtualJoystick   # اسحب العصا إليه من Inspector
+
+func _physics_process(_delta: float) -> void:
+    var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+    if dir == Vector2.ZERO and joystick:
+        dir = joystick.direction
+    velocity = dir * speed
+    move_and_slide()`},
+        {t:'p', h:'نحفظ <code>touch_index</code> لأن الهاتف يدعم عدة أصابع: إصبع على العصا وآخر على زر القفز في نفس الوقت.'},
+        {t:'h', h:'زر الرجوع في أندرويد'},
+        {t:'code', c:
+`# أوقف الخروج التلقائي من:
+# Project Settings > Application > Config > Quit On Go Back
+@onready var pause_menu = $HUD/PauseMenu
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+        pause_menu.toggle_pause()`}
+      ],
+      quiz: [
+        {q:'ما أسهل طريقة لزر قفز على الهاتف بدون تغيير كود الحركة؟', o:['كتابة كود لمس جديد','TouchScreenButton مربوط بفعل jump','زر Button عادي'], a:1, e:'TouchScreenButton يضغط الفعل كأنه لوحة مفاتيح.'},
+        {q:'لماذا نحفظ touch_index في العصا؟', o:['لأن الهاتف يدعم عدة أصابع معاً','لتسريع اللمس','لا داعي له'], a:0, e:'هكذا لا يحرك إصبع زر القفز العصا بالخطأ.'},
+        {type:'fill', q:'أكمل لتحديد طول المتجه بحد أقصى:', code:'var offset := (pos - center).____(radius)', o:['limit_length','clamp','normalized'], a:0, e:'limit_length يقصّر المتجه إذا تجاوز الطول المحدد.'}
+      ]
+    },
+    {
+      id: 'u7l4', title: 'شاشات الهواتف المختلفة', mins: 9,
+      blocks: [
+        {t:'p', h:'هواتف اللاعبين بأحجام ونسب مختلفة. بدون إعداد صحيح ستجد أشرطة سوداء أو واجهة مقطوعة. كل هذا في <b>Project Settings ← Display ← Window</b>:'},
+        {t:'list', items:[
+          '<b>Viewport Width/Height</b>: الدقة التي تصمم عليها، مثلاً 720×1280 للعبة عمودية.',
+          '<b>Stretch Mode = canvas_items</b>: يكبّر اللعبة بنعومة لأي شاشة.',
+          '<b>Stretch Aspect = expand</b>: يستغل المساحة الإضافية بدل الأشرطة السوداء.',
+          '<b>Handheld ← Orientation</b>: عمودي أو أفقي على الهاتف.',
+          'لألعاب Pixel Art: <b>Stretch Mode = viewport</b> مع <b>Scale Mode = integer</b> لتبقى البكسلات حادة.'
+        ]},
+        {t:'p', h:'مع <code>expand</code> تصبح المساحة المرئية أكبر على بعض الهواتف، لذلك ثبّت الواجهة بـ <b>Anchors</b> في الزوايا ولا تعتمد على إحداثيات ثابتة.'},
+        {t:'h', h:'المنطقة الآمنة (النتوء والكاميرا)'},
+        {t:'code', cap:'safe_margin.gd', c:
+`extends MarginContainer
+
+func _ready() -> void:
+    var safe := DisplayServer.get_display_safe_area()
+    var win := DisplayServer.window_get_size()
+    var ratio := get_viewport_rect().size.y / float(win.y)
+    add_theme_constant_override("margin_top", int(safe.position.y * ratio) + 12)
+    add_theme_constant_override("margin_bottom", int((win.y - safe.end.y) * ratio) + 12)`},
+        {t:'tip', h:'جرّب نسباً مختلفة بدون هاتف: من <b>Project Settings ← Display ← Window ← Size</b> غيّر <b>Window Width/Height Override</b> مؤقتاً، أو اسحب حافة نافذة اللعبة أثناء التشغيل.'}
+      ],
+      quiz: [
+        {q:'أي إعداد يستغل المساحة الإضافية في الشاشات الطويلة بدل الأشرطة السوداء؟', o:['Stretch Aspect = keep','Stretch Aspect = expand','Stretch Mode = disabled'], a:1, e:'expand يوسّع المنطقة المرئية.'},
+        {q:'لعبة Pixel Art تظهر ضبابية عند التكبير. ما الحل؟', o:['viewport مع Scale Mode = integer','زيادة دقة الصور','تصغير الشاشة'], a:0, e:'التكبير بأعداد صحيحة يحافظ على حدة البكسلات.'}
+      ]
+    },
+    {
+      id: 'u7l5', title: 'التصدير لأندرويد', mins: 12,
+      blocks: [
+        {t:'h', h:'التجهيز مرة واحدة'},
+        {t:'steps', items:[
+          'ثبّت <b>OpenJDK 17</b> و<b>Android SDK</b> (أسهل طريق: Android Studio، أو أدوات سطر الأوامر فقط).',
+          'في Godot: <b>Editor ← Editor Settings ← Export ← Android</b>، وحدد مسار Java SDK ومسار Android SDK.',
+          'من <b>Editor ← Manage Export Templates</b> نزّل قوالب التصدير لنفس إصدار محررك.'
+        ]},
+        {t:'h', h:'إعداد التصدير'},
+        {t:'steps', items:[
+          '<b>Project ← Export ← Add ← Android</b>. أي سطر أحمر يخبرك بالناقص.',
+          '<b>Package ← Unique Name</b>: معرّف فريد مثل <code>com.yourname.meteors</code>، لا تغيّره بعد النشر أبداً.',
+          '<b>Version ← Code</b>: رقم صحيح تزيده مع كل رفع للمتجر. و<b>Name</b> مثل 1.0.0.',
+          'أضف أيقونات اللعبة في قسم <b>Launcher Icons</b>.',
+          'اضغط <b>Export Project</b> واختر APK لتجربته على هاتفك.'
+        ]},
+        {t:'tip', h:'وصّل هاتفك بكابل USB مع تفعيل "تصحيح USB"، وستظهر أيقونة أندرويد أعلى المحرر: ضغطة واحدة تثبّت اللعبة وتشغّلها على هاتفك مباشرة.'},
+        {t:'h', h:'نسخة المتجر: AAB موقّع'},
+        {t:'list', items:[
+          'Google Play يطلب صيغة <b>AAB</b>. فعّل <b>Gradle Build ← Use Gradle Build</b> وثبّت القالب من <b>Project ← Install Android Build Template</b>، ثم اختر Export Format = AAB.',
+          'اصنع مفتاح توقيع خاصاً بك مرة واحدة واحفظه:'
+        ]},
+        {t:'code', lang:'sh', cap:'terminal', c:
+`keytool -genkeypair -v -keystore release.keystore -alias meteors \\
+  -keyalg RSA -keysize 2048 -validity 10000`},
+        {t:'p', h:'ثم في إعداد التصدير ← <b>Keystore ← Release</b> حدد الملف واسم المستخدم (alias) وكلمة المرور.'},
+        {t:'warn', h:'المفتاح وكلمة مروره هما هوية لعبتك. إذا ضاعا لا تقدر تحدّث اللعبة. احفظ نسخة في مكان آمن، ولا ترفعهما أبداً لمستودع عام.'},
+        {t:'info', h:'للمحترفين: تقدر تصدّر بدون فتح المحرر، مثلاً على GitHub Actions: <code>godot --headless --export-release "Android" build/game.aab</code>. هكذا يُبنى كل إصدار تلقائياً.'}
+      ],
+      quiz: [
+        {q:'أي صيغة يطلبها Google Play للنشر؟', o:['APK','AAB','ZIP'], a:1, e:'APK للتجربة، وAAB للمتجر.'},
+        {q:'ماذا يحدث إذا ضاع مفتاح التوقيع؟', o:['لا شيء','لا تقدر تحدّث اللعبة المنشورة بنفس المفتاح','تُحذف اللعبة'], a:1, e:'احفظ المفتاح وكلمة المرور في مكان آمن دائماً.'},
+        {q:'ما الذي يجب زيادته مع كل رفع جديد للمتجر؟', o:['Unique Name','Version Code','اسم اللعبة'], a:1, e:'المتجر يرفض رفع Version Code مكرر أو أقل.'}
+      ]
+    },
+    {
+      id: 'u7l6', title: 'النشر على Google Play وitch.io', mins: 10,
+      blocks: [
+        {t:'h', h:'itch.io: أسرع طريق لأول جمهور'},
+        {t:'steps', items:[
+          'من Export أضف <b>Web</b> وصدّر إلى مجلد، ثم اضغط الملفات في ZIP.',
+          'في itch.io أنشئ مشروعاً جديداً، اختر <b>Kind of project = HTML</b> وارفع الملف وفعّل <b>This file will be played in the browser</b>.',
+          'ارفع ملف APK أيضاً لمن يريد التثبيت على أندرويد.'
+        ]},
+        {t:'info', h:'من Godot 4.3 يأتي تصدير الويب بدون خيوط Threads افتراضياً، فيعمل على itch.io بدون إعدادات خاصة.'},
+        {t:'h', h:'Google Play'},
+        {t:'list', items:[
+          'حساب مطوّر برسوم تسجيل لمرة واحدة.',
+          'الحسابات الشخصية الجديدة يُطلب منها غالباً <b>اختبار مغلق</b> مع عدد من المختبرين لعدة أيام قبل النشر العام. راجع الشروط الحالية في Play Console.',
+          'صفحة المتجر: أيقونة 512×512، صورة مميزة 1024×500، لقطات شاشة، ووصف قصير وطويل.',
+          '<b>رابط سياسة خصوصية</b> مطلوب، ونموذج <b>أمان البيانات</b>، وتصنيف المحتوى، والفئة العمرية المستهدفة.'
+        ]},
+        {t:'h', h:'قائمة فحص قبل النشر'},
+        {t:'steps', items:[
+          'جرّبها على هاتف ضعيف: هل تعمل بسلاسة؟',
+          'الحفظ يعمل بعد إغلاق اللعبة وفتحها؟',
+          'زر الرجوع في أندرويد يوقف اللعبة ولا يخرج فجأة؟',
+          'إعدادات الصوت محفوظة؟ والنصوص العربية سليمة؟',
+          'الأيقونة وشاشة البداية واسم اللعبة نهائية؟'
+        ]},
+        {t:'tip', h:'انشر مبكراً ولو كانت اللعبة صغيرة. لعبة صغيرة منشورة تعلّمك وتقنع من يوظّفك أكثر من لعبة كبيرة لم تكتمل.'}
+      ],
+      quiz: [
+        {q:'ما الصيغة التي ترفعها على itch.io ليلعبها الناس في المتصفح؟', o:['تصدير Web مضغوط ZIP','ملف tscn','ملف AAB'], a:0, e:'HTML5 داخل ZIP مع خيار التشغيل في المتصفح.'},
+        {q:'ما الذي يطلبه Google Play إلزامياً في صفحة المتجر؟', o:['فيديو دعائي','رابط سياسة خصوصية','حساب على itch.io'], a:1, e:'سياسة الخصوصية ونموذج أمان البيانات مطلوبان.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: نسخة الهاتف من تفادَ النيازك',
+      steps: [
+        'اجعل اللعبة عمودية 720×1280 مع canvas_items وexpand.',
+        'أضف عصا التحكم الافتراضية واجعلها تظهر على الهاتف فقط.',
+        'احفظ أفضل نتيجة وإعدادات الصوت بالسكربت التالي وConfigFile.',
+        'اجعل زر الرجوع يفتح قائمة الإيقاف.',
+        'أضف 3 أنواع نيازك بموارد EnemyData.',
+        'صدّر APK وثبّته على هاتفك وأرسله لصديق ليجربه.',
+        'تحدٍّ: انشرها على itch.io وضع الرابط في سيرتك الذاتية.'
+      ],
+      code:
+`extends Node
+# Autoload باسم Game
+
+signal score_changed(new_score: int)
+
+const SAVE_PATH := "user://save.json"
+
+var high_score := 0
+var score := 0:
+    set(value):
+        score = value
+        score_changed.emit(score)
+
+func _ready() -> void:
+    high_score = int(_load().get("high_score", 0))
+
+func submit_score() -> void:
+    if score <= high_score:
+        return
+    high_score = score
+    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+    if file:
+        file.store_string(JSON.stringify({"high_score": high_score}))
+
+func reset() -> void:
+    score = 0
+
+func _load() -> Dictionary:
+    if not FileAccess.file_exists(SAVE_PATH):
+        return {}
+    var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+    return data if data is Dictionary else {}`
+    }
+  },
+
   /* ================= الوحدات القادمة ================= */
-  { id:'u6', icon:'layout', color:'#4fc1c9', soon:true, lvl:2,
-    title:'الواجهات والصوت',
-    desc:'Control والحاويات، شاشة المعلومات HUD، القوائم وتبديل المشاهد، الصوت والموسيقى، وAutoload.',
-    lessons:[
-      {id:'u6l1', title:'Control والحاويات Containers'},
-      {id:'u6l2', title:'شاشة المعلومات HUD بـ CanvasLayer'},
-      {id:'u6l3', title:'القوائم والإيقاف المؤقت وتبديل المشاهد'},
-      {id:'u6l4', title:'الصوت والموسيقى وقنوات الصوت Bus'},
-      {id:'u6l5', title:'Autoload: بيانات عامة لكل اللعبة'},
-      {id:'u6l6', title:'الثيمات Theme وتصميم واجهة عربية'}
-    ], project:{title:'مشروع: قائمة رئيسية وإعدادات وإيقاف مؤقت للعبة النيازك', steps:[]}
-  },
-  { id:'u7', icon:'phone', color:'#8fbf4f', soon:true, lvl:2,
-    title:'الحفظ والهاتف والنشر',
-    desc:'حفظ البيانات، Resources مخصصة، التحكم باللمس، والتصدير لأندرويد والنشر على Google Play.',
-    lessons:[
-      {id:'u7l1', title:'الحفظ والتحميل بـ FileAccess وJSON'},
-      {id:'u7l2', title:'Resources من صنعك'},
-      {id:'u7l3', title:'التحكم باللمس وعصا التحكم الافتراضية'},
-      {id:'u7l4', title:'شاشات الهواتف المختلفة: Stretch والأبعاد'},
-      {id:'u7l5', title:'التصدير لأندرويد خطوة بخطوة'},
-      {id:'u7l6', title:'النشر على Google Play و itch.io'}
-    ], project:{title:'لعبة لمعرض أعمالك: نسخة الهاتف من تفادَ النيازك', steps:[]}
-  },
   { id:'u8', icon:'layers', color:'#5b8def', soon:true, lvl:3,
     title:'هندسة الألعاب الاحترافية',
     desc:'آلة الحالات، التصميم بالمكوّنات، ناقل الأحداث، الوراثة وclass_name، وتنظيم المشاريع الكبيرة.',
@@ -1768,7 +2372,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
