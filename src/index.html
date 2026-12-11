@@ -2973,18 +2973,326 @@ func _start_invincibility() -> void:
     }
   },
 
-  /* ================= الوحدات القادمة ================= */
-  { id:'u9', icon:'bug', color:'#e58a5a', soon:true, lvl:3,
-    title:'التصحيح والأداء',
-    desc:'المصحح ونقاط التوقف، قراءة الأخطاء، الـ Profiler، إعادة استخدام الكائنات، وتحسين الأداء على الهواتف الضعيفة.',
-    lessons:[
-      {id:'u9l1', title:'المصحح Debugger ونقاط التوقف'},
-      {id:'u9l2', title:'قراءة الأخطاء وإصلاح أشهرها'},
-      {id:'u9l3', title:'Profiler والـ Monitors'},
-      {id:'u9l4', title:'إعادة الاستخدام Object Pooling'},
-      {id:'u9l5', title:'تحسين الأداء على الهاتف'}
-    ], project:{title:'تحدي: خذ لعبة بطيئة واجعلها 60 إطاراً', steps:[]}
+  /* ================= الوحدة 9 ================= */
+  {
+    id: 'u9', icon: 'bug', color: '#e58a5a', lvl: 3,
+    title: 'التصحيح والأداء',
+    desc: 'المصحح ونقاط التوقف، قراءة الأخطاء وإصلاح أشهرها، الـ Profiler والـ Monitors، إعادة استخدام الكائنات، وتحسين الأداء على الهواتف الضعيفة.',
+    lessons: [
+    {
+      id: 'u9l1', title: 'المصحح Debugger ونقاط التوقف', mins: 11,
+      blocks: [
+        {t:'p', h:'المبتدئ يملأ كوده بـ <code>print()</code> ويخمّن. المحترف <b>يوقف اللعبة</b> في السطر المشبوه وينظر داخلها: قيمة كل متغير، ومن استدعى الدالة، وما الذي يحدث سطراً بسطر. هذا هو المصحح، وهو مدمج في Godot ولا يحتاج إعداداً.'},
+        {t:'h', h:'نقطة التوقف Breakpoint'},
+        {t:'steps', items:[
+          'في محرر السكربت انقر يسار رقم السطر (أو اضغط <b>F9</b>) فتظهر نقطة حمراء.',
+          'شغّل اللعبة. عندما يصل التنفيذ لهذا السطر تتجمد اللعبة ويفتح Godot لوحة <b>Debugger</b> بالأسفل.',
+          'في الجهة اليمنى من اللوحة ترى <b>Stack Trace</b>: سلسلة الدوال التي أوصلتك هنا. انقر أي سطر فيها لتنتقل له.',
+          'وتحتها المتغيرات: <b>Locals</b> متغيرات الدالة، و<b>Members</b> متغيرات السكربت. افتح أي واحد لترى ما بداخله.',
+          'تحرّك سطراً بسطر: <b>Step Over</b> (F10) ينفذ السطر، و<b>Step Into</b> (F11) يدخل داخل الدالة المستدعاة، و<b>Continue</b> (F12) يكمل التشغيل.'
+        ]},
+        {t:'code', cap:'نقطة توقف من الكود', c:
+`func take_damage(amount: int) -> void:
+    if amount > 100:
+        breakpoint   # يتوقف هنا فقط عندما يحدث الشيء الغريب
+    health -= amount`},
+        {t:'tip', h:'نقطة التوقف المشروطة بهذه الطريقة أقوى من النقطة الحمراء: بدل أن تتوقف 300 مرة في الثانية، تتوقف فقط في الحالة التي تبحث عنها.'},
+        {t:'h', h:'أدوات أخرى في جيبك'},
+        {t:'list', items:[
+          '<code>print_debug(x)</code>: مثل print لكن يضيف اسم الملف ورقم السطر.',
+          '<code>push_warning("...")</code> و<code>push_error("...")</code>: تظهر في تبويب Errors مع مكانها، ولا توقف اللعبة.',
+          '<code>assert(health >= 0, "الصحة سالبة!")</code>: توقف اللعبة إذا كان الشرط خاطئاً. تعمل في نسخة التطوير فقط وتُحذف من النسخة النهائية.',
+          'تبويب <b>Remote</b> أعلى لوحة Scene أثناء التشغيل: شجرة اللعبة الحية. حدد أي عقدة وعدّل خصائصها في المفتش والتشغيل مستمر.',
+          'قائمة <b>Debug ← Visible Collision Shapes</b>: ترى أشكال التصادم أثناء اللعب. نصف مشاكل "لماذا لا يلمس" تُحل من هنا.'
+        ]},
+        {t:'warn', h:'لا تترك <code>breakpoint</code> أو print كثيرة في كود ستنشره. print داخل <code>_process</code> وحدها تبطئ اللعبة على الهاتف لأنها تكتب للسجل 60 مرة في الثانية.'},
+        {t:'challenge', h:'عندك عدو يختفي أحياناً بلا سبب. ضع شرطاً يوقف اللعبة فقط عندما تصبح <code>global_position.y</code> أكبر من 2000، ثم من Stack Trace اعرف أي دالة حرّكته.', hint:'ضع الشرط مع breakpoint في بداية _physics_process. عند التوقف افتح Members لترى velocity، وتتبع Stack Trace.', sol:
+`func _physics_process(delta: float) -> void:
+    if global_position.y > 2000.0:
+        breakpoint
+    velocity.y += GRAVITY * delta
+    move_and_slide()
+
+# الغالب: العدو سقط خارج الخريطة لأن شكل تصادمه
+# لا يلمس الأرض. فعّل Visible Collision Shapes وتأكد،
+# أو احذفه عند خروجه من الشاشة:
+# if global_position.y > 2000.0:
+#     queue_free()`}
+      ],
+      quiz: [
+        {q:'ما الفرق بين Step Over وStep Into؟', o:['لا فرق','Step Over ينفذ السطر كاملاً، وStep Into يدخل داخل الدالة المستدعاة','Step Into يكمل التشغيل'], a:1, e:'Step Into للنزول داخل دالة تشك فيها.'},
+        {q:'أين ترى شجرة اللعبة وهي تعمل؟', o:['تبويب Local','تبويب Remote في لوحة Scene','لوحة FileSystem'], a:1, e:'Remote تعرض العُقد الحية بقيمها الحالية.'},
+        {type:'fill', q:'أكمل لتوقف اللعبة إذا أصبحت الصحة سالبة:', code:'____(health >= 0, "الصحة سالبة!")', o:['assert','check','breakpoint'], a:0, e:'assert توقف التنفيذ عندما يكون الشرط خاطئاً، في نسخة التطوير فقط.'}
+      ]
+    },
+    {
+      id: 'u9l2', title: 'قراءة الأخطاء وإصلاح أشهرها', mins: 12,
+      blocks: [
+        {t:'p', h:'رسالة الخطأ الحمراء ليست عدوك، بل أصدق صديق لك: تخبرك <b>ماذا</b> حدث و<b>أين</b>. اقرأها كاملة قبل أن تلمس الكود. انقر عليها في تبويب Errors لتقفز للسطر المسؤول.'},
+        {t:'h', h:'1. الوصول لشيء غير موجود (null)'},
+        {t:'code', cap:'الخطأ', c:
+`Invalid access to property or key 'position' on a base object of type 'null instance'.`},
+        {t:'p', h:'المعنى: حاولت قراءة <code>position</code> من متغير قيمته null (فارغ). الأسباب الشائعة: مسار <code>$Player</code> خاطئ، أو العقدة لم تجهز بعد، أو حُذفت.'},
+        {t:'code', cap:'الإصلاح', c:
+`@onready var player: Player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(delta: float) -> void:
+    if not is_instance_valid(player):
+        return   # اللاعب مات أو لم يوجد
+    look_at(player.global_position)`},
+        {t:'h', h:'2. العقدة غير موجودة'},
+        {t:'code', cap:'الخطأ', c:
+`Node not found: "Sprite" (relative to "/root/Level/Player").`},
+        {t:'p', h:'المسار في <code>$Sprite</code> لا يطابق اسم العقدة (ربما اسمها Sprite2D). الحل الأمتن: فعّل <b>Access as Unique Name</b> على العقدة واستخدم <code>%Sprite2D</code>، فيبقى صالحاً حتى لو نقلتها داخل الشجرة.'},
+        {t:'h', h:'3. تعديل الفيزياء أثناء حسابها'},
+        {t:'code', cap:'الخطأ', c:
+`Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.`},
+        {t:'code', cap:'الإصلاح', c:
+`func _on_body_entered(body: Node2D) -> void:
+    # بدل: $CollisionShape2D.disabled = true
+    $CollisionShape2D.set_deferred("disabled", true)
+    # وبدل: add_child(bullet)
+    add_child.call_deferred(bullet)`},
+        {t:'p', h:'داخل إشارات التصادم يكون محرك الفيزياء في منتصف عمله. <code>set_deferred</code> و<code>call_deferred</code> تؤجلان التعديل لنهاية الإطار.'},
+        {t:'h', h:'4. دالة غير موجودة'},
+        {t:'code', cap:'الخطأ', c:
+`Invalid call. Nonexistent function 'take_damage' in base 'StaticBody2D'.`},
+        {t:'p', h:'استدعيت دالة على جسم لا يملكها، مثل جدار اصطدمت به رصاصتك. افحص قبل الاستدعاء: <code>if body.has_method("take_damage")</code> أو <code>if body is Enemy</code>.'},
+        {t:'h', h:'5. أخطاء قبل التشغيل (Parser)'},
+        {t:'list', items:[
+          '<code>Identifier "x" not declared in the current scope</code>: متغير لم تعرّفه أو أخطأت في كتابة اسمه، أو عرّفته داخل دالة أخرى.',
+          '<code>Cannot infer the type of "x" variable</code>: استخدمت <code>:=</code> مع قيمة نوعها غير معروف. اكتب النوع صراحة: <code>var x: int = dict["a"]</code>.',
+          '<code>Mixed use of tabs and spaces for indentation</code>: انسخ الكود من مصدر واحد، أو من قائمة Edit اختر <b>Convert Indent To Tabs</b>.'
+        ]},
+        {t:'tip', h:'منهج من ثلاث خطوات لأي خطأ: <b>اقرأ</b> الرسالة كاملة، <b>اقفز</b> للسطر بالنقر عليها، ثم <b>اسأل</b> أي قيمة في هذا السطر يمكن أن تكون null أو خاطئة؟ ضع نقطة توقف وتأكد بدل التخمين.'},
+        {t:'info', h:'كل هذه الأخطاء وغيرها مشروحة في قسم <b>المرجع ← أخطاء شائعة</b> داخل التطبيق، مع السبب والحل.'}
+      ],
+      quiz: [
+        {q:'ماذا تعني "on a base object of type null instance"؟', o:['الكود بطيء','المتغير الذي تقرأ منه فارغ null','الملف تالف'], a:1, e:'العقدة غير موجودة أو حُذفت أو لم تجهز.'},
+        {q:'كيف تعطّل شكل تصادم داخل إشارة body_entered بدون خطأ؟', o:['$Shape.disabled = true','$Shape.set_deferred("disabled", true)','queue_free()'], a:1, e:'التعديل المؤجل ينتظر حتى ينتهي محرك الفيزياء.'},
+        {type:'fill', q:'أكمل لتتأكد أن اللاعب ما زال موجوداً:', code:'if ____(player):', o:['is_instance_valid','has_node','exists'], a:0, e:'is_instance_valid تعيد false إذا كان null أو محذوفاً.'}
+      ]
+    },
+    {
+      id: 'u9l3', title: 'Profiler والـ Monitors', mins: 11,
+      blocks: [
+        {t:'p', h:'"لعبتي بطيئة" ليست تشخيصاً. السؤال الصحيح: <b>ما الذي يأكل الوقت؟</b> لكي تعمل اللعبة بـ 60 إطاراً في الثانية يجب أن ينتهي كل إطار في <b>16.6 ملي ثانية</b>. الـ Profiler يخبرك أين تذهب كل ملي ثانية.'},
+        {t:'h', h:'الـ Monitors: نظرة عامة'},
+        {t:'p', h:'شغّل اللعبة وافتح <b>Debugger ← Monitors</b>. فعّل المربعات لترى رسماً حياً:'},
+        {t:'list', items:[
+          '<b>Time ← FPS</b>: عدد الإطارات في الثانية.',
+          '<b>Time ← Process</b> و<b>Physics Process</b>: كم يأخذ كودك في كل إطار.',
+          '<b>Object ← Nodes</b>: عدد العُقد. إذا ظل يرتفع ولا ينزل فهناك عُقد لا تُحذف.',
+          '<b>Object ← Orphan Nodes</b>: عُقد أزلتها من الشجرة بـ <code>remove_child</code> ولم تحذفها. يجب أن يكون قريباً من صفر.',
+          '<b>Raster ← Total Draw Calls</b>: أوامر الرسم. الأقل أفضل على الهاتف.'
+        ]},
+        {t:'h', h:'الـ Profiler: من المتهم؟'},
+        {t:'steps', items:[
+          'افتح <b>Debugger ← Profiler</b> واضغط <b>Start</b>، ثم العب المقطع البطيء عشر ثوانٍ واضغط Stop.',
+          'في الرسم انقر على قمة عالية (إطار بطيء).',
+          'في القائمة اليسرى رتّب حسب <b>Self</b>: الدالة في الأعلى هي التي تستهلك أكثر وقت بنفسها.',
+          'اختر <b>Measure ← Frame Time</b> لترى الملي ثواني، أو <b>Average Time</b> للمتوسط.'
+        ]},
+        {t:'code', cap:'عدّاد إطارات داخل اللعبة', c:
+`extends Label
+# fps_label.gd: ضعه في CanvasLayer أثناء التطوير
+
+func _process(_delta: float) -> void:
+    var fps := Engine.get_frames_per_second()
+    var nodes := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+    text = "FPS %d | عُقد %d" % [fps, nodes]
+    modulate = Color.GREEN if fps >= 55 else Color.RED`},
+        {t:'tip', h:'قِس على <b>هاتف حقيقي ضعيف</b>، لا على حاسوبك. ما يعمل بـ 300 إطار على الحاسوب قد يعمل بـ 25 على هاتف بسعر متوسط. وفعّل Remote Debug من أيقونة الهاتف أعلى المحرر لترى الـ Profiler من الهاتف مباشرة.'},
+        {t:'warn', h:'لا تحسّن شيئاً قبل أن تقيسه. أغلب وقت المبتدئين يضيع في تحسين كود لا يستهلك 1٪ من الإطار، بينما المشكلة في 500 عقدة نسوا حذفها.'}
+      ],
+      quiz: [
+        {q:'كم ملي ثانية لديك لكل إطار لتحقق 60 إطاراً؟', o:['60','16.6','100'], a:1, e:'1000 ÷ 60 ≈ 16.6 ملي ثانية.'},
+        {q:'عدد العُقد يرتفع باستمرار ولا ينزل. ماذا يعني؟', o:['طبيعي','هناك عُقد تُنشأ ولا تُحذف، مثل رصاصات خرجت من الشاشة','الهاتف قديم'], a:1, e:'تسرب عُقد: احذف ما يخرج من الشاشة.'},
+        {type:'fill', q:'أكمل لقراءة عدد الإطارات:', code:'var fps := Engine.____()', o:['get_fps','get_frames_per_second','frames'], a:1, e:'Engine.get_frames_per_second().'}
+      ]
+    },
+    {
+      id: 'u9l4', title: 'إعادة الاستخدام Object Pooling', mins: 12,
+      blocks: [
+        {t:'p', h:'لعبة إطلاق نار تُنشئ 20 رصاصة في الثانية وتحذفها. <code>instantiate()</code> و<code>queue_free()</code> سريعان في Godot، لكن مع مئات الرصاصات والجسيمات على هاتف ضعيف ستلاحظ تقطّعاً صغيراً. الحل: <b>مسبح الكائنات</b>. تنشئ 50 رصاصة مرة واحدة في البداية، وتعيد استخدامها: تخفيها بدل حذفها، وتظهرها بدل إنشائها.'},
+        {t:'code', cap:'bullet.gd', c:
+`class_name Bullet
+extends Area2D
+
+const SPEED := 700.0
+
+var active := false
+var direction := Vector2.RIGHT
+
+func fire(from: Vector2, dir: Vector2) -> void:
+    global_position = from
+    direction = dir
+    rotation = dir.angle()
+    active = true
+    show()
+    set_deferred("monitoring", true)
+
+func deactivate() -> void:
+    active = false
+    hide()
+    set_deferred("monitoring", false)
+
+func _physics_process(delta: float) -> void:
+    if not active:
+        return
+    position += direction * SPEED * delta
+
+func _on_screen_exited() -> void:   # من VisibleOnScreenNotifier2D
+    deactivate()`},
+        {t:'code', cap:'bullet_pool.gd', c:
+`class_name BulletPool
+extends Node
+
+const BULLET_SCENE := preload("res://actors/bullet/bullet.tscn")
+
+@export var size := 50
+
+var _bullets: Array[Bullet] = []
+
+func _ready() -> void:
+    for i in size:
+        var b := BULLET_SCENE.instantiate() as Bullet
+        add_child(b)
+        b.deactivate()
+        _bullets.append(b)
+
+func get_bullet() -> Bullet:
+    for b in _bullets:
+        if not b.active:
+            return b
+    return null   # المسبح ممتلئ: تجاهل الطلقة أو كبّر size`},
+        {t:'code', cap:'player.gd', c:
+`@onready var pool: BulletPool = %BulletPool
+
+func shoot() -> void:
+    var b := pool.get_bullet()
+    if b:
+        b.fire(%Muzzle.global_position, Vector2.RIGHT.rotated(rotation))`},
+        {t:'tip', h:'ضع BulletPool كعقدة في مشهد المرحلة، لا داخل اللاعب، حتى لا تتحرك الرصاصات مع اللاعب عندما يتحرك.'},
+        {t:'warn', h:'المسبح يضيف تعقيداً: عليك أن تعيد ضبط كل شيء في <code>fire()</code> (الصحة، اللون، المؤقتات) لأن الرصاصة تحمل بقايا استخدامها السابق. استخدمه فقط عندما يُظهر الـ Profiler أن الإنشاء والحذف مشكلة فعلاً، غالباً مع رصاص كثيف أو جسيمات يدوية.'},
+        {t:'challenge', h:'عدّل <code>get_bullet()</code> بحيث إذا امتلأ المسبح يُنشئ رصاصة جديدة ويضيفها، لكن بحد أقصى 200 رصاصة كي لا تنفجر الذاكرة.', hint:'بعد الحلقة: إذا كان _bullets.size() أقل من 200 أنشئ واحدة كما في _ready وأضفها وأعدها.', sol:
+`const MAX_SIZE := 200
+
+func get_bullet() -> Bullet:
+    for b in _bullets:
+        if not b.active:
+            return b
+    if _bullets.size() >= MAX_SIZE:
+        return null
+    var b := BULLET_SCENE.instantiate() as Bullet
+    add_child(b)
+    b.deactivate()
+    _bullets.append(b)
+    return b`}
+      ],
+      quiz: [
+        {q:'ما فكرة مسبح الكائنات؟', o:['حذف الكائنات أسرع','إنشاء الكائنات مرة واحدة وإعادة استخدامها بإخفائها وإظهارها','تخزين الكائنات في ملف'], a:1, e:'لا إنشاء ولا حذف أثناء اللعب.'},
+        {q:'متى تستحق إضافة مسبح؟', o:['دائماً لكل شيء','عندما يُظهر الـ Profiler أن الإنشاء والحذف المتكرر يسبب بطئاً','أبداً'], a:1, e:'قِس أولاً. المسبح تعقيد إضافي.'},
+        {type:'fill', q:'أكمل لإيقاف كشف التصادم للرصاصة بأمان:', code:'set_deferred("____", false)', o:['visible','monitoring','process'], a:1, e:'monitoring يحدد هل تكشف Area2D الأجسام.'}
+      ]
+    },
+    {
+      id: 'u9l5', title: 'تحسين الأداء على الهاتف', mins: 12,
+      blocks: [
+        {t:'p', h:'أغلب لاعبيك سيلعبون على هواتف متوسطة أو ضعيفة. اللعبة التي تحترم هواتفهم تُقيَّم بخمس نجوم، والتي تسخّنها تُحذف في ساعة. هذه القائمة مرتبة من الأكثر أثراً.'},
+        {t:'h', h:'1. اختر المُصيّر المناسب'},
+        {t:'p', h:'من <b>Project Settings ← Rendering ← Renderer</b>: لألعاب 2D على الهاتف اختر <b>Compatibility</b>. يعمل على أقدم الأجهزة ويجمع الرسومات المتشابهة في أمر رسم واحد تلقائياً. اترك <b>Mobile</b> لمن يحتاج مؤثرات ثلاثية الأبعاد.'},
+        {t:'h', h:'2. لا تعمل ما لا يُرى'},
+        {t:'code', cap:'enemy.gd', c:
+`# أضف VisibleOnScreenEnabler2D كابن للعدو:
+# يوقف معالجة العدو تلقائياً عندما يخرج من الشاشة
+# ويعيدها عندما يعود. بدون سطر كود واحد.
+
+# أو بنفسك مع VisibleOnScreenNotifier2D:
+func _on_screen_exited() -> void:
+    set_physics_process(false)
+
+func _on_screen_entered() -> void:
+    set_physics_process(true)`},
+        {t:'h', h:'3. احفظ ما تبحث عنه'},
+        {t:'code', cap:'قبل وبعد', c:
+`# بطيء: يبحث في الشجرة 60 مرة في الثانية
+func _process(_delta: float) -> void:
+    $UI/Score.text = str(get_node("/root/Game").score)
+
+# سريع: ابحث مرة، وحدّث فقط عند التغيير
+@onready var score_label: Label = %Score
+
+func _ready() -> void:
+    Game.score_changed.connect(func(s: int): score_label.text = str(s))`},
+        {t:'h', h:'4. اكتب الأنواع'},
+        {t:'p', h:'في Godot 4 الكود المكتوب بأنواع صريحة (<code>var speed: float</code> و<code>-> void</code>) <b>أسرع فعلاً</b> لأن المحرك يتخطى فحص النوع وقت التشغيل. فعّل من Project Settings ← Debug ← GDScript التحذير <b>Untyped Declaration</b> ليذكّرك.'},
+        {t:'h', h:'5. قائمة سريعة'},
+        {t:'list', items:[
+          '<b>الصور</b>: اجمع الصور الصغيرة في Sprite Sheet واحدة، ولا تستخدم صورة 4096 لأيقونة تظهر بحجم 64.',
+          '<b>الإضاءة</b>: كل <code>PointLight2D</code> تعيد رسم ما تلمسه. ضوءان أو ثلاثة كحد أقصى على الهاتف.',
+          '<b>الجسيمات</b>: <code>CPUParticles2D</code> أضمن على الهواتف القديمة، وقلّل Amount.',
+          '<b>الفيزياء</b>: لا تجعل كل شيء RigidBody2D. الزينة التي لا تتحرك لا تحتاج جسماً أصلاً.',
+          '<b>البطارية</b>: لتطبيقات القوائم والألعاب الهادئة فعّل <b>Application ← Run ← Low Processor Mode</b> ليتوقف الرسم عندما لا يتغير شيء.'
+        ]},
+        {t:'info', h:'الهدف ليس أعلى رقم FPS، بل <b>ثبات</b> الإطارات. لعبة ثابتة على 60 أفضل من لعبة تقفز بين 90 و40. ويمكنك تثبيت الحد بـ <code>Engine.max_fps = 60</code> لتوفير البطارية.'}
+      ],
+      quiz: [
+        {q:'أي مُصيّر أنسب للعبة 2D على هواتف متنوعة؟', o:['Forward+','Mobile','Compatibility'], a:2, e:'Compatibility يعمل على أقدم الأجهزة وهو الأخف في 2D.'},
+        {q:'ما فائدة VisibleOnScreenEnabler2D؟', o:['يكبّر العقدة','يوقف معالجة العقدة عندما تخرج من الشاشة','يظهر العقدة دائماً'], a:1, e:'الأعداء البعيدون لا يستهلكون شيئاً.'},
+        {type:'fill', q:'أكمل لتثبيت الإطارات على 60 وتوفير البطارية:', code:'Engine.____ = 60', o:['fps','max_fps','target'], a:1, e:'max_fps يضع حداً أعلى للإطارات.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'تحدي الأداء: خذ لعبة بطيئة واجعلها 60 إطاراً',
+      steps: [
+        'افتح لعبة النيازك من الوحدة 5، واجعلها تُنشئ 30 نيزكاً في الثانية لتصبح بطيئة عمداً.',
+        'أضف عدّاد FPS والعُقد من هذه الوحدة، وسجّل الرقم على هاتفك قبل أي تعديل.',
+        'استخدم الـ Profiler لتجد أكثر ثلاث دوال استهلاكاً.',
+        'احذف النيازك التي تخرج من الشاشة، وتأكد أن عدد العُقد صار ثابتاً.',
+        'أضف مسبحاً للنيازك، واكتب الأنواع في كل السكربتات، وغيّر المُصيّر إلى Compatibility.',
+        'سجّل الرقم بعد التعديل، واكتب في وصف المشروع: قبل كذا إطاراً، بعد كذا. هذا ما يحب أصحاب الشركات رؤيته.'
+      ],
+      code:
+`extends Node2D
+# meteor_spawner.gd: مُنشئ نيازك بمسبح وأنواع صريحة
+
+const METEOR_SCENE := preload("res://actors/meteor/meteor.tscn")
+const POOL_SIZE := 80
+
+@export var spawn_rate := 30.0   # نيزك في الثانية
+
+var _pool: Array[Meteor] = []
+var _timer := 0.0
+
+@onready var _screen: Rect2 = get_viewport_rect()
+
+func _ready() -> void:
+    for i in POOL_SIZE:
+        var m := METEOR_SCENE.instantiate() as Meteor
+        add_child(m)
+        m.deactivate()
+        _pool.append(m)
+
+func _process(delta: float) -> void:
+    _timer += delta
+    var interval := 1.0 / spawn_rate
+    while _timer >= interval:
+        _timer -= interval
+        _spawn()
+
+func _spawn() -> void:
+    for m in _pool:
+        if not m.active:
+            var x := randf_range(0.0, _screen.size.x)
+            m.launch(Vector2(x, -40.0), randf_range(150.0, 320.0))
+            return`
+    }
   },
+
+  /* ================= الوحدات القادمة ================= */
   { id:'u10', icon:'sparkle', color:'#d36bd8', soon:true, lvl:3,
     title:'المؤثرات والشيدر',
     desc:'الجسيمات، الإضاءة ثنائية الأبعاد، أساسيات لغة الشيدر، و"Game Feel" الذي يميز اللعبة الاحترافية.',
@@ -4061,6 +4369,29 @@ const FIGS = (() => {
     B(206, 106, 120, 56, 'fgt', 10) + T(266, 126, 'Slime', 'ft fc') + T(266, 142, 'move(): قفز', 'fm') + T(266, 156, 'die(): ينقسم', 'fm') +
     T(170, 188, 'extends Enemy: يرث كل شيء ويستبدل ما يريد', 'fm')};
 
+  F.frame = {h:180, cap:'ميزانية الإطار: 16.6 ملي ثانية لكل شيء لتحقق 60 إطاراً', svg:
+    T(170, 18, 'إطار سريع', 'ft') +
+    `<rect x="20" y="28" width="300" height="26" rx="6" class="fr"/>` +
+    `<rect x="20" y="28" width="90" height="26" rx="6" class="fnt"/>` + T(65, 46, 'كودك 5ms', 'fm') +
+    `<rect x="110" y="28" width="60" height="26" class="fgt"/>` + T(140, 46, 'فيزياء', 'fm') +
+    `<rect x="170" y="28" width="80" height="26" class="fst"/>` + T(210, 46, 'رسم', 'fm') +
+    L(320, 22, 320, 62, 'fls', '') + T(316, 76, '16.6ms', 'fm fc', 'end') +
+    T(170, 104, 'إطار بطيء: يتأخر ويظهر التقطّع', 'ft') +
+    `<rect x="20" y="114" width="300" height="26" rx="6" class="fr"/>` +
+    `<rect x="20" y="114" width="210" height="26" rx="6" class="fkt"/>` + T(125, 132, '400 عدو بلا حذف', 'fm') +
+    `<rect x="230" y="114" width="60" height="26" class="fgt"/><rect x="290" y="114" width="50" height="26" rx="6" class="fst"/>` +
+    L(320, 108, 320, 148, 'fls', '') + T(170, 170, 'الـ Profiler يخبرك أي جزء يأكل الوقت', 'fm')};
+
+  F.pool = {h:184, cap:'مسبح الكائنات: لا إنشاء ولا حذف أثناء اللعب، فقط إخفاء وإظهار', svg:
+    B(14, 20, 140, 112, 'fr', 12) + T(84, 40, 'BulletPool', 'ft fc') +
+    [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${28 + (i % 4) * 30}" y="${54 + Math.floor(i / 4) * 34}" width="22" height="22" rx="5" class="${i < 3 ? 'fs' : 'fl fd'}"/>`).join('') +
+    T(84, 150, 'المضيئة: مستخدمة الآن', 'fm') +
+    P('M156 60 C200 40 230 40 262 60', 'fls', 'fs') + T(210, 34, 'fire()', 'fm fc') +
+    P('M262 104 C230 124 200 124 158 104', 'fln', 'fa') + T(210, 138, 'deactivate()', 'fm fc') +
+    `<rect x="264" y="56" width="62" height="52" rx="10" class="fnt"/>` + T(295, 86, 'الشاشة', 'ft') +
+    `<circle r="6" class="fs"><animate attributeName="cx" values="270;320" dur="1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="82;82" dur="1.2s" repeatCount="indefinite"/></circle>` +
+    T(170, 176, 'خرجت الرصاصة؟ أعدها للمسبح بدل queue_free', 'fm')};
+
   return F;
 })();
 
@@ -4073,7 +4404,8 @@ const FIG_AT = {
   u5l1:[['tilemap', 0]], u5l2:[['instantiate', 0]], u5l3:[['timer', 0]], u5l4:[['anim', 0]], u5l5:[['easing', 0]],
   u6l1:[['containers', 1]], u6l3:[['canvas', 0]], u6l4:[['pause', 1]], u6l5:[['buses', 3]],
   u7l1:[['save', 0]], u7l2:[['resource', 0]], u7l3:[['joystick', 5]], u7l4:[['stretch', 0]], u7l5:[['export', 0]],
-  u8l2:[['fsm', 0]], u8l3:[['components', 0]], u8l4:[['eventbus', 0]], u8l5:[['inherit', 0]]
+  u8l2:[['fsm', 0]], u8l3:[['components', 0]], u8l4:[['eventbus', 0]], u8l5:[['inherit', 0]],
+  u9l3:[['frame', 0]], u9l4:[['pool', 0]]
 };
 
 </script>
@@ -4087,7 +4419,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
