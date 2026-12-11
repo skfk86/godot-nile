@@ -2367,19 +2367,613 @@ func _load() -> Dictionary:
     }
   },
 
-  /* ================= الوحدات القادمة ================= */
-  { id:'u8', icon:'layers', color:'#5b8def', soon:true, lvl:3,
-    title:'هندسة الألعاب الاحترافية',
-    desc:'آلة الحالات، التصميم بالمكوّنات، ناقل الأحداث، الوراثة وclass_name، وتنظيم المشاريع الكبيرة.',
-    lessons:[
-      {id:'u8l1', title:'تنظيم مشروع كبير: المجلدات والتسمية'},
-      {id:'u8l2', title:'آلة الحالات State Machine'},
-      {id:'u8l3', title:'التصميم بالمكوّنات Composition'},
-      {id:'u8l4', title:'ناقل الأحداث Event Bus'},
-      {id:'u8l5', title:'class_name والوراثة والواجهات'},
-      {id:'u8l6', title:'AnimationTree وآلة حالات الحركة'}
-    ], project:{title:'لعبة لمعرض أعمالك: مغامرة جانبية بشخصية متعددة الحالات', steps:[]}
+  /* ================= الوحدة 8 ================= */
+  {
+    id: 'u8', icon: 'layers', color: '#5b8def', lvl: 3,
+    title: 'هندسة الألعاب الاحترافية',
+    desc: 'تنظيم المشاريع الكبيرة، آلة الحالات، التصميم بالمكوّنات، ناقل الأحداث، الوراثة وclass_name، وAnimationTree.',
+    lessons: [
+    {
+      id: 'u8l1', title: 'تنظيم مشروع كبير: المجلدات والتسمية', mins: 9,
+      blocks: [
+        {t:'p', h:'اللعبة الصغيرة تتحمل الفوضى، أما اللعبة التي ستعمل عليها شهوراً فتنهار تحت وزنها. الفرق بين الهاوي والمحترف ليس الكود الذكي، بل أن يجد أي ملف في ثوانٍ وأن يفهم كوده بعد ستة أشهر. أول قرار: <b>رتّب حسب الميزة لا حسب النوع</b>.'},
+        {t:'code', cap:'هيكل المشروع', c:
+`res://
+    autoload/          # game.gd, events.gd, fader.tscn
+    actors/
+        player/        # player.tscn, player.gd, player.png, states/
+        enemies/
+            bat/       # bat.tscn, bat.gd, bat.png
+    components/        # health_component.gd, hitbox_component.gd
+    levels/            # level_01.tscn, level_02.tscn
+    ui/                # hud.tscn, pause_menu.tscn, theme.tres
+    audio/             # music/, sfx/
+    data/              # enemies/*.tres, items/*.tres`},
+        {t:'p', h:'لاحظ أن كل ما يخص الخفاش في مجلد واحد: المشهد والسكربت والصورة. عندما تحذف الخفاش تحذف مجلداً واحداً، وعندما تبحث عنه تجده كله في مكان واحد. الترتيب حسب النوع (مجلد لكل الصور ومجلد لكل السكربتات) يجبرك على القفز بين خمسة مجلدات لتعدّل عدواً واحداً.'},
+        {t:'h', h:'قواعد التسمية الرسمية في Godot'},
+        {t:'list', items:[
+          'الملفات والمجلدات: <code>snake_case</code> مثل <code>health_component.gd</code>. أندرويد يفرّق بين الحروف الكبيرة والصغيرة، وخطأ واحد هنا يعمل على حاسوبك ويتعطل على الهاتف.',
+          'العُقد و<code>class_name</code>: <code>PascalCase</code> مثل <code>Player</code> و<code>HealthComponent</code>.',
+          'المتغيرات والدوال والإشارات: <code>snake_case</code> مثل <code>max_speed</code> و<code>take_damage()</code> و<code>health_changed</code>.',
+          'الثوابت والـ enum: <code>CONSTANT_CASE</code> مثل <code>MAX_SPEED</code>.',
+          'الخاص بالسكربت يبدأ بشرطة سفلية: <code>_velocity</code> و<code>_on_timer_timeout()</code>.'
+        ]},
+        {t:'h', h:'ترتيب أجزاء السكربت'},
+        {t:'code', cap:'enemy.gd', c:
+`class_name Enemy
+extends CharacterBody2D
+## عدو يطارد اللاعب. (التعليق بـ ## يظهر في توثيق F1)
+
+signal died
+
+enum Mode { PATROL, CHASE }
+
+const GRAVITY := 980.0
+
+@export var speed := 80.0
+@export var damage := 1
+
+var mode := Mode.PATROL
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+
+func _ready() -> void:
+    pass
+
+
+func _physics_process(delta: float) -> void:
+    pass
+
+
+func take_damage(amount: int) -> void:
+    pass
+
+
+func _change_mode(new_mode: Mode) -> void:
+    mode = new_mode`},
+        {t:'tip', h:'الترتيب الرسمي: class_name ثم extends ثم الإشارات ثم enum ثم الثوابت ثم @export ثم المتغيرات ثم @onready ثم دوال Godot المدمجة ثم دوالك العامة ثم الخاصة. عندما يتبع كل ملف نفس الترتيب تقرأ أي سكربت بنظرة.'},
+        {t:'warn', h:'لا تنقل الملفات بمدير ملفات نظامك. انقلها من لوحة FileSystem داخل Godot ليحدّث كل المسارات التي تشير إليها، وإلا ستنكسر المشاهد.'}
+      ],
+      quiz: [
+        {q:'أي تنظيم أفضل لمشروع كبير؟', o:['مجلد لكل نوع: كل الصور معاً وكل السكربتات معاً','مجلد لكل ميزة: كل ما يخص العدو في مكان واحد','كل الملفات في res:// مباشرة'], a:1, e:'الترتيب حسب الميزة يجعل التعديل والحذف والبحث في مكان واحد.'},
+        {q:'لماذا نستخدم snake_case لأسماء الملفات؟', o:['لأنها أجمل','لأن أندرويد يفرّق بين الحروف الكبيرة والصغيرة','لأن Godot يرفض غيرها'], a:1, e:'ملف Player.gd يعمل على ويندوز حتى لو كتبت player.gd في الكود، ويتعطل على أندرويد.'},
+        {type:'fill', q:'أكمل لتسمية ثابت بالطريقة الصحيحة:', code:'const ____ := 400.0', o:['MaxSpeed','max_speed','MAX_SPEED'], a:2, e:'الثوابت بحروف كبيرة وشرطة سفلية.'}
+      ]
+    },
+    {
+      id: 'u8l2', title: 'آلة الحالات State Machine', mins: 14,
+      blocks: [
+        {t:'p', h:'شخصيتك تقف وتجري وتقفز وتسقط وتهاجم وتتأذى. لو كتبت كل ذلك في <code>_physics_process</code> واحدة ستمتلئ بشروط مثل <code>if is_attacking and not is_hurt and is_on_floor</code>، وكل ميزة جديدة تكسر ثلاثاً قديمة. الحل الاحترافي: <b>آلة الحالات</b>. الشخصية في حالة واحدة فقط في كل لحظة، وكل حالة تعرف متى تنتقل لغيرها.'},
+        {t:'h', h:'النسخة البسيطة: enum و match'},
+        {t:'code', cap:'player.gd', c:
+`enum State { IDLE, RUN, JUMP }
+var state := State.IDLE
+
+func _physics_process(delta: float) -> void:
+    match state:
+        State.IDLE:
+            if Input.get_axis("move_left", "move_right") != 0.0:
+                state = State.RUN
+        State.RUN:
+            if Input.is_action_just_pressed("jump"):
+                state = State.JUMP
+        State.JUMP:
+            if is_on_floor():
+                state = State.IDLE`},
+        {t:'p', h:'هذه كافية لعدو بثلاث حالات. لكن لشخصية رئيسية بعشر حالات تحتاج النسخة الاحترافية: <b>كل حالة عقدة بسكربت مستقل</b>، وعقدة <code>StateMachine</code> تدير الانتقال بينها.'},
+        {t:'tree', nodes:[
+          ['Player','CharacterBody2D',0],
+          ['AnimatedSprite2D','AnimatedSprite2D',1],
+          ['StateMachine','Node',1],
+          ['Idle','Node',2],
+          ['Run','Node',2],
+          ['Jump','Node',2],
+          ['Fall','Node',2]
+        ]},
+        {t:'code', cap:'state.gd', c:
+`class_name State
+extends Node
+## الأب لكل الحالات. كل حالة تكتب الدوال التي تحتاجها فقط.
+
+signal transitioned(next_state: String)
+
+var actor: CharacterBody2D
+
+func enter() -> void:
+    pass
+
+func exit() -> void:
+    pass
+
+func handle_input(_event: InputEvent) -> void:
+    pass
+
+func physics_update(_delta: float) -> void:
+    pass`},
+        {t:'code', cap:'state_machine.gd', c:
+`class_name StateMachine
+extends Node
+
+@export var initial_state: State
+
+var current: State
+var states: Dictionary = {}
+
+func _ready() -> void:
+    for child in get_children():
+        if child is State:
+            states[child.name.to_lower()] = child
+            child.actor = owner as CharacterBody2D
+            child.transitioned.connect(_on_transitioned)
+    await owner.ready   # ننتظر اللاعب حتى تجهز @onready عنده
+    current = initial_state
+    current.enter()
+
+func _unhandled_input(event: InputEvent) -> void:
+    if current:
+        current.handle_input(event)
+
+func _physics_process(delta: float) -> void:
+    if current:
+        current.physics_update(delta)
+
+func _on_transitioned(next_state: String) -> void:
+    var next: State = states.get(next_state.to_lower())
+    if next == null or next == current:
+        return
+    current.exit()
+    current = next
+    current.enter()`},
+        {t:'p', h:'اللاعب نفسه يصبح صغيراً: ثوابت ودوال مساعدة تستخدمها الحالات. ولأن الحالات تحتاج دوال <code>Player</code> الخاصة نصنع أباً وسيطاً <code>PlayerState</code> يعطيها <code>player</code> بنوعه الصحيح، فيكمل المحرر أسماء الدوال ويكتشف الأخطاء.'},
+        {t:'code', cap:'player.gd', c:
+`class_name Player
+extends CharacterBody2D
+
+const SPEED := 220.0
+const JUMP_VELOCITY := -420.0
+const GRAVITY := 1100.0
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+func apply_gravity(delta: float) -> void:
+    if not is_on_floor():
+        velocity.y += GRAVITY * delta
+
+func move_horizontal() -> float:
+    var dir := Input.get_axis("move_left", "move_right")
+    velocity.x = dir * SPEED
+    if dir != 0.0:
+        sprite.flip_h = dir < 0.0
+    return dir`},
+        {t:'code', cap:'states/player_state.gd', c:
+`class_name PlayerState
+extends State
+
+var player: Player:
+    get:
+        return actor as Player`},
+        {t:'code', cap:'states/idle.gd', c:
+`extends PlayerState
+
+func enter() -> void:
+    player.velocity.x = 0.0
+    player.sprite.play("idle")
+
+func physics_update(delta: float) -> void:
+    player.apply_gravity(delta)
+    player.move_and_slide()
+    if not player.is_on_floor():
+        transitioned.emit("fall")
+    elif Input.is_action_just_pressed("jump"):
+        transitioned.emit("jump")
+    elif Input.get_axis("move_left", "move_right") != 0.0:
+        transitioned.emit("run")`},
+        {t:'code', cap:'states/jump.gd', c:
+`extends PlayerState
+
+func enter() -> void:
+    player.velocity.y = Player.JUMP_VELOCITY
+    player.sprite.play("jump")
+
+func physics_update(delta: float) -> void:
+    player.apply_gravity(delta)
+    player.move_horizontal()
+    player.move_and_slide()
+    if player.velocity.y > 0.0:
+        transitioned.emit("fall")`},
+        {t:'tip', h:'اختر <b>StateMachine</b> في الشجرة واسحب عقدة <b>Idle</b> إلى خانة Initial State في المفتش. وأسماء العُقد هي أسماء الحالات، فـ <code>transitioned.emit("run")</code> تبحث عن عقدة اسمها Run.'},
+        {t:'info', h:'الفائدة الحقيقية تظهر عند الإضافة: لتضيف هجوماً تصنع عقدة Attack بسكربتها، وتضيف سطراً واحداً في Idle وRun ينقل إليها. لا شيء آخر يتغير ولا شيء قديم ينكسر.'},
+        {t:'challenge', h:'اكتب حالتي <b>Run</b> و<b>Fall</b> بنفس أسلوب Idle وJump، ثم أضف حالة <b>Dash</b>: اندفاع أفقي بسرعة 600 لمدة 0.15 ثانية عند الضغط على <code>dash</code>، يتجاهل الجاذبية، ثم يعود للسقوط.', hint:'في enter احفظ الاتجاه حسب flip_h وابدأ عداداً. في physics_update أنقص العداد بـ delta وعندما يصل صفراً انتقل إلى fall. لا تستدعِ apply_gravity واجعل velocity.y = 0.', sol:
+`extends PlayerState
+# states/dash.gd
+
+const DASH_SPEED := 600.0
+const DASH_TIME := 0.15
+
+var _time_left := 0.0
+
+func enter() -> void:
+    _time_left = DASH_TIME
+    var dir := -1.0 if player.sprite.flip_h else 1.0
+    player.velocity = Vector2(dir * DASH_SPEED, 0.0)
+    player.sprite.play("dash")
+
+func physics_update(delta: float) -> void:
+    _time_left -= delta
+    player.move_and_slide()
+    if _time_left <= 0.0:
+        transitioned.emit("fall")
+
+# وفي idle.gd و run.gd أضف قبل الشروط الأخرى:
+# if Input.is_action_just_pressed("dash"):
+#     transitioned.emit("dash")`}
+      ],
+      quiz: [
+        {q:'ما القاعدة الأساسية في آلة الحالات؟', o:['الشخصية في كل الحالات معاً','الشخصية في حالة واحدة فقط في كل لحظة','كل حالة تعمل في Thread مستقل'], a:1, e:'حالة واحدة نشطة، وكل حالة تقرر متى تنتقل.'},
+        {q:'لماذا ننتظر <code>await owner.ready</code> قبل تشغيل الحالة الأولى؟', o:['لأن الأبناء يجهزون قبل الأب، وقد تحتاج الحالة متغيرات @onready في اللاعب','لتسريع اللعبة','لأن Godot يفرض ذلك'], a:0, e:'_ready تُستدعى للأبناء أولاً، فاللاعب لم يجهز بعد عندما تجهز StateMachine.'},
+        {type:'fill', q:'أكمل لتنتقل الحالة إلى السقوط:', code:'transitioned.____("fall")', o:['connect','emit','call'], a:1, e:'الحالة تطلق إشارة، وStateMachine هي من تنفّذ الانتقال.'}
+      ]
+    },
+    {
+      id: 'u8l3', title: 'التصميم بالمكوّنات Composition', mins: 12,
+      blocks: [
+        {t:'p', h:'اللاعب له صحة، والعدو له صحة، والصندوق القابل للكسر له صحة. هل تكتب كود الصحة ثلاث مرات؟ أو تصنع أباً واحداً لكلهم؟ الصندوق ليس شخصية فلا يصح أن يرث منها. الحل في Godot: <b>المكوّنات</b>. عقدة صغيرة تفعل شيئاً واحداً، تضيفها لأي مشهد يحتاجه.'},
+        {t:'code', cap:'components/health_component.gd', c:
+`class_name HealthComponent
+extends Node
+
+signal health_changed(current: int, max_health: int)
+signal died
+
+@export var max_health := 3
+
+@onready var health := max_health
+
+func damage(amount: int) -> void:
+    if health <= 0:
+        return
+    health = maxi(health - amount, 0)
+    health_changed.emit(health, max_health)
+    if health == 0:
+        died.emit()
+
+func heal(amount: int) -> void:
+    health = mini(health + amount, max_health)
+    health_changed.emit(health, max_health)`},
+        {t:'p', h:'الآن من يضرب ومن يُضرب؟ نفصلهما في مكوّنين من نوع <code>Area2D</code>: <b>Hitbox</b> المنطقة التي تؤذي (سيف، رصاصة، شوك)، و<b>Hurtbox</b> المنطقة التي تتلقى الأذى.'},
+        {t:'code', cap:'components/hitbox_component.gd', c:
+`class_name HitboxComponent
+extends Area2D
+
+@export var damage := 1
+
+func _ready() -> void:
+    area_entered.connect(_on_area_entered)
+
+func _on_area_entered(area: Area2D) -> void:
+    var hurtbox := area as HurtboxComponent
+    if hurtbox:
+        hurtbox.take_hit(self)`},
+        {t:'code', cap:'components/hurtbox_component.gd', c:
+`class_name HurtboxComponent
+extends Area2D
+
+signal hit(hitbox: HitboxComponent)
+
+@export var health: HealthComponent
+
+func take_hit(hitbox: HitboxComponent) -> void:
+    hit.emit(hitbox)
+    if health:
+        health.damage(hitbox.damage)`},
+        {t:'tree', nodes:[
+          ['Bat','CharacterBody2D',0],
+          ['Sprite2D','Sprite2D',1],
+          ['HealthComponent','Node',1],
+          ['Hurtbox','HurtboxComponent',1],
+          ['CollisionShape2D','CollisionShape2D',2],
+          ['Hitbox','HitboxComponent',1],
+          ['CollisionShape2D','CollisionShape2D',2]
+        ]},
+        {t:'steps', items:[
+          'أضف المكوّنات كعُقد أبناء. لأن لكل منها <code>class_name</code> ستجدها في نافذة Add Node باسمها.',
+          'في المفتش اسحب عقدة HealthComponent إلى خانة Health في Hurtbox.',
+          'اجعل Hitbox الخفاش في طبقة <b>enemy_hitbox</b> وقناعها <b>player_hurtbox</b>، والعكس لسيف اللاعب. هكذا لا يؤذي الخفاش نفسه.',
+          'اربط إشارة <code>died</code> في HealthComponent بدالة تحذف الخفاش.'
+        ]},
+        {t:'code', cap:'bat.gd', c:
+`extends CharacterBody2D
+
+@onready var health: HealthComponent = $HealthComponent
+
+func _ready() -> void:
+    health.died.connect(queue_free)`},
+        {t:'tip', h:'اختبار المكوّن الجيد: هل يعمل لو نقلته لمشهد مختلف تماماً؟ HealthComponent لا يعرف شيئاً عن الخفاش ولا اللاعب، لذلك يعمل في الصندوق والباب والزعيم بدون تعديل حرف.'},
+        {t:'info', h:'القاعدة: <b>الوراثة لما "هو"</b> (الخفاش هو عدو) و<b>المكوّنات لما "عنده"</b> (الخفاش عنده صحة، عنده منطقة إيذاء). معظم ألعاب Godot الاحترافية تعتمد المكوّنات أكثر.'},
+        {t:'challenge', h:'اصنع <code>KnockbackComponent</code>: عندما تتلقى Hurtbox ضربة يدفع صاحبه بعيداً عن مصدر الضربة بقوة 300، ويومض باللون الأحمر 0.1 ثانية.', hint:'اجعله يستمع لإشارة hit في Hurtbox. الاتجاه: (owner.global_position - hitbox.global_position).normalized(). للوميض استخدم Tween على modulate.', sol:
+`class_name KnockbackComponent
+extends Node
+
+@export var hurtbox: HurtboxComponent
+@export var force := 300.0
+
+func _ready() -> void:
+    hurtbox.hit.connect(_on_hit)
+
+func _on_hit(hitbox: HitboxComponent) -> void:
+    var body := owner as CharacterBody2D
+    if body == null:
+        return
+    var dir := (body.global_position - hitbox.global_position).normalized()
+    body.velocity = dir * force
+    body.modulate = Color(1.0, 0.3, 0.3)
+    var tween := create_tween()
+    tween.tween_property(body, "modulate", Color.WHITE, 0.1)`}
+      ],
+      quiz: [
+        {q:'متى تختار المكوّنات بدل الوراثة؟', o:['عندما تعبّر عن "عنده" مثل عنده صحة','عندما تعبّر عن "هو" مثل هو عدو','لا فرق بينهما'], a:0, e:'الصحة شيء يملكه اللاعب والعدو والصندوق، فهي مكوّن.'},
+        {q:'ما الفرق بين Hitbox وHurtbox؟', o:['لا فرق','Hitbox تؤذي وHurtbox تتلقى الأذى','Hitbox للاعب فقط'], a:1, e:'فصلهما يسمح لنفس العدو أن يؤذي بجسمه ويتلقى الضرب في مكان آخر.'},
+        {type:'fill', q:'أكمل لتحويل المنطقة بأمان لنوعها:', code:'var hurtbox := area ____ HurtboxComponent', o:['is','as','to'], a:1, e:'as تعيد null إذا لم تكن من هذا النوع، فتفحصها بـ if.'}
+      ]
+    },
+    {
+      id: 'u8l4', title: 'ناقل الأحداث Event Bus', mins: 9,
+      blocks: [
+        {t:'p', h:'اللاعب جمع عملة. من يهتم؟ الواجهة تزيد العداد، ومدير الصوت يشغّل رنة، ونظام الإنجازات يعدّ. لو جعلت العملة تبحث عن كل هؤلاء بـ <code>get_node</code> ستتشابك اللعبة كخيوط الصوف. الحل: <b>ناقل أحداث</b>. Autoload لا يحتوي إلا إشارات، يطلقها أي أحد ويستمع لها أي أحد.'},
+        {t:'code', cap:'autoload/events.gd', c:
+`extends Node
+## Autoload باسم Events: إشارات اللعبة العامة فقط، بلا منطق.
+
+@warning_ignore("unused_signal")
+signal coin_collected(value: int)
+@warning_ignore("unused_signal")
+signal player_died
+@warning_ignore("unused_signal")
+signal boss_defeated(boss_name: String)`},
+        {t:'code', cap:'coin.gd', c:
+`extends Area2D
+
+@export var value := 1
+
+func _ready() -> void:
+    body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D) -> void:
+    if body is Player:
+        Events.coin_collected.emit(value)
+        queue_free()`},
+        {t:'code', cap:'hud.gd', c:
+`extends CanvasLayer
+
+var coins := 0
+
+@onready var coins_label: Label = %CoinsLabel
+
+func _ready() -> void:
+    Events.coin_collected.connect(_on_coin_collected)
+
+func _on_coin_collected(value: int) -> void:
+    coins += value
+    coins_label.text = str(coins)`},
+        {t:'p', h:'العملة لا تعرف بوجود HUD، والـ HUD لا يعرف بوجود العملات. احذف الـ HUD وستبقى اللعبة تعمل. أضف نظام إنجازات غداً بسطر <code>connect</code> واحد دون لمس العملة.'},
+        {t:'warn', h:'لا تجعل كل شيء يمر عبر الناقل. الأب يكلّم ابنه مباشرة، والابن يرسل إشارته لأبيه. الناقل فقط للأحداث التي تقطع المشهد كله: موت اللاعب، نهاية المرحلة، جمع شيء تهتم به الواجهة. إذا امتلأ بخمسين إشارة صار فوضى من نوع آخر.'},
+        {t:'tip', h:'<code>@warning_ignore("unused_signal")</code> يُسكت تحذير Godot بأن الإشارة لا تُطلق داخل هذا الملف. هذا طبيعي هنا لأنها تُطلق من ملفات أخرى.'},
+        {t:'challenge', h:'أضف إشارة <code>enemy_killed(enemy_type: String)</code> للناقل، واجعل HealthComponent الأعداء يطلقها عند الموت، ثم اصنع Autoload باسم <code>Achievements</code> يعرض رسالة "صياد الخفافيش" عند قتل 10 خفافيش.', hint:'Achievements يحتفظ بقاموس عدّادات حسب النوع. عند وصول "bat" إلى 10 اطبع الرسالة مرة واحدة واحفظ أنه فُتح.', sol:
+`extends Node
+# autoload/achievements.gd
+
+var kills: Dictionary = {}
+var unlocked: Dictionary = {}
+
+func _ready() -> void:
+    Events.enemy_killed.connect(_on_enemy_killed)
+
+func _on_enemy_killed(enemy_type: String) -> void:
+    kills[enemy_type] = kills.get(enemy_type, 0) + 1
+    if enemy_type == "bat" and kills[enemy_type] >= 10:
+        _unlock("bat_hunter", "صياد الخفافيش")
+
+func _unlock(id: String, title: String) -> void:
+    if unlocked.has(id):
+        return
+    unlocked[id] = true
+    print("إنجاز جديد: ", title)
+
+# وفي bat.gd:
+# health.died.connect(func(): Events.enemy_killed.emit("bat"))`}
+      ],
+      quiz: [
+        {q:'ما وظيفة ناقل الأحداث؟', o:['تخزين حفظ اللعبة','ربط أجزاء بعيدة عن بعضها دون أن يعرف أحدها الآخر','تسريع الرسم'], a:1, e:'من يطلق ومن يستمع لا يعرف أحدهما الآخر، فقط يعرفان الناقل.'},
+        {q:'متى لا تستخدم الناقل؟', o:['عندما يكلّم الأب ابنه المباشر','عند موت اللاعب','عند نهاية المرحلة'], a:0, e:'العلاقة المباشرة لا تحتاج وسيطاً.'},
+        {type:'fill', q:'أكمل لإطلاق حدث جمع العملة:', code:'Events.coin_collected.____(value)', o:['emit','connect','send'], a:0, e:'emit تطلق الإشارة لكل المستمعين.'}
+      ]
+    },
+    {
+      id: 'u8l5', title: 'class_name والوراثة', mins: 11,
+      blocks: [
+        {t:'p', h:'لديك خفاش يطير بموجة، وسلايم يقفز، وجمجمة تطارد. الثلاثة يتحركون ويؤذون ويموتون. نكتب ما يشتركون فيه مرة واحدة في أب اسمه <code>Enemy</code>، وكل ابن يكتب فقط ما يميّزه.'},
+        {t:'code', cap:'actors/enemies/enemy.gd', c:
+`class_name Enemy
+extends CharacterBody2D
+
+@export var speed := 80.0
+@export var damage := 1
+
+func _physics_process(delta: float) -> void:
+    move(delta)
+    move_and_slide()
+
+## كل عدو يكتب حركته الخاصة.
+func move(_delta: float) -> void:
+    push_error("%s لم يكتب move()" % name)
+
+func die() -> void:
+    queue_free()`},
+        {t:'code', cap:'actors/enemies/bat/bat.gd', c:
+`class_name Bat
+extends Enemy
+
+var _time := 0.0
+
+func move(delta: float) -> void:
+    _time += delta
+    velocity = Vector2(-speed, sin(_time * 4.0) * 60.0)
+
+func die() -> void:
+    $Sprite2D.modulate = Color.RED
+    await get_tree().create_timer(0.1).timeout
+    super()   # نفّذ die() الخاصة بالأب: queue_free`},
+        {t:'list', items:[
+          '<code>extends Enemy</code> يعني أن Bat يحمل كل متغيرات ودوال Enemy تلقائياً، ويبقى CharacterBody2D أيضاً.',
+          'كتابة دالة بنفس الاسم <b>تستبدل</b> دالة الأب (override).',
+          '<code>super()</code> داخل الدالة تستدعي نسخة الأب منها، و<code>super.die()</code> تستدعي دالة محددة من أي مكان.',
+          'الأب يستدعي <code>move()</code> في <code>_physics_process</code>، فينفَّذ تلقائياً move الخاصة بكل ابن.'
+        ]},
+        {t:'h', h:'السؤال عن النوع'},
+        {t:'code', cap:'sword.gd', c:
+`func _on_body_entered(body: Node2D) -> void:
+    if body is Enemy:          # Bat وSlime كلاهما Enemy
+        (body as Enemy).die()
+
+    # بديل لا يهتم بالنوع: هل يملك الدالة؟
+    if body.has_method("take_damage"):
+        body.take_damage(1)`},
+        {t:'tip', h:'<code>class_name</code> تجعل النوع متاحاً في كل المشروع: في <code>is</code> وفي <code>@export var target: Enemy</code> وفي نافذة Add Node. لا تحتاج <code>preload</code> لتستخدمه.'},
+        {t:'warn', h:'لا تتجاوز مستويين أو ثلاثة من الوراثة. شجرة مثل Entity ← Character ← Enemy ← FlyingEnemy ← Bat تصبح كابوساً عند أي تعديل في الأعلى. إذا وجدت نفسك تصنع مستوى رابعاً فالأرجح أنك تحتاج مكوّناً.'},
+        {t:'challenge', h:'اصنع <code>Slime</code> يرث من Enemy: يقفز نحو اللاعب كل ثانيتين بسرعة أفقية <code>speed</code> وقفزة -300، وتطبق عليه الجاذبية. عند الموت ينقسم لسلايمين صغيرين بنصف الحجم.', hint:'استخدم عداداً في move. الجاذبية: velocity.y += 980 * delta إذا لم يكن على الأرض. للانقسام: preload مشهد السلايم وأنشئ نسختين قبل super() واضبط scale.', sol:
+`class_name Slime
+extends Enemy
+
+const SLIME_SCENE := preload("res://actors/enemies/slime/slime.tscn")
+
+@export var can_split := true
+
+var _jump_timer := 2.0
+
+func move(delta: float) -> void:
+    if not is_on_floor():
+        velocity.y += 980.0 * delta
+        return
+    velocity.x = 0.0
+    _jump_timer -= delta
+    if _jump_timer <= 0.0:
+        _jump_timer = 2.0
+        var player := get_tree().get_first_node_in_group("player") as Node2D
+        var dir := signf(player.global_position.x - global_position.x) if player else -1.0
+        velocity = Vector2(dir * speed, -300.0)
+
+func die() -> void:
+    if can_split:
+        for offset in [-12.0, 12.0]:
+            var child := SLIME_SCENE.instantiate() as Slime
+            child.can_split = false
+            child.scale = scale * 0.5
+            child.position = position + Vector2(offset, 0.0)
+            get_parent().add_child.call_deferred(child)
+    super()`}
+      ],
+      quiz: [
+        {q:'ماذا تفعل <code>super()</code> داخل دالة مستبدلة؟', o:['تحذف الأب','تستدعي نسخة الأب من نفس الدالة','تنشئ نسخة جديدة'], a:1, e:'تنفذ كود الأب ثم تكمل، أو العكس حسب مكانها.'},
+        {q:'متى تكون الوراثة اختياراً خاطئاً؟', o:['عندما تصل لأربعة مستويات أو أكثر','عندما يكون الابن نوعاً من الأب','دائماً'], a:0, e:'الشجرة العميقة هشة. المكوّنات أمرن.'},
+        {type:'fill', q:'أكمل لتجعل Bat يرث من Enemy:', code:'class_name Bat\n____ Enemy', o:['inherits','extends','is'], a:1, e:'extends تحدد الأب.'}
+      ]
+    },
+    {
+      id: 'u8l6', title: 'AnimationTree وآلة حالات الحركة', mins: 12,
+      blocks: [
+        {t:'p', h:'عندما تكثر الحركات (وقوف، جري، قفز، سقوط، هجوم، هبوط) يصبح استدعاء <code>play()</code> من كل مكان مصدراً للأخطاء: حركة تقطع حركة، أو تبدأ من منتصفها. <code>AnimationTree</code> يرسم الحركات وانتقالاتها كمخطط، ويمزج بينها بنعومة.'},
+        {t:'steps', items:[
+          'اصنع حركاتك في <code>AnimationPlayer</code> كالمعتاد: idle وrun وjump وfall وattack.',
+          'أضف عقدة <b>AnimationTree</b> واجعل Anim Player يشير إلى AnimationPlayer.',
+          'في Tree Root اختر <b>AnimationNodeStateMachine</b>.',
+          'في محرر الشجرة بالأسفل: زر يمين ← Add Animation لكل حركة.',
+          'اسحب من حركة لأخرى لتصنع انتقالاً. انقر الانتقال واضبط Xfade Time إلى 0.1 للمزج.',
+          'اربط Start بـ idle، وفعّل <b>Active</b> في AnimationTree.'
+        ]},
+        {t:'code', cap:'player.gd', c:
+`@onready var anim_tree: AnimationTree = $AnimationTree
+@onready var playback: AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
+
+func update_animation() -> void:
+    if not is_on_floor():
+        playback.travel("jump" if velocity.y < 0.0 else "fall")
+    elif absf(velocity.x) > 10.0:
+        playback.travel("run")
+    else:
+        playback.travel("idle")
+
+func attack() -> void:
+    playback.start("attack")   # ابدأ فوراً حتى لو لم يوجد مسار`},
+        {t:'list', items:[
+          '<code>travel()</code> تمشي عبر الانتقالات المرسومة حتى تصل للحركة المطلوبة، وتحترم المزج.',
+          '<code>start()</code> تقفز مباشرة للحركة من بدايتها.',
+          '<code>get_current_node()</code> تخبرك بالحركة الحالية.'
+        ]},
+        {t:'h', h:'المزج حسب السرعة: BlendSpace1D'},
+        {t:'p', h:'بدل حركتي "مشي" و"جري" منفصلتين، اجعل عقدة run من نوع <b>BlendSpace1D</b>: ضع walk عند 0.3 وrun عند 1.0، وGodot يمزج بينهما حسب رقم ترسله.'},
+        {t:'code', cap:'player.gd', c:
+`func _physics_process(delta: float) -> void:
+    # ... الحركة كالمعتاد
+    anim_tree.set("parameters/run/blend_position", absf(velocity.x) / SPEED)
+    update_animation()`},
+        {t:'tip', h:'لترى المسار الصحيح لأي خاصية: حدد AnimationTree وابحث في المفتش تحت <b>Parameters</b>، ثم اسحب الخاصية إلى محرر الكود ليكتب مسارها كاملاً.'},
+        {t:'info', h:'آلة حالات الكود (الدرس السابق) تقرر <b>ماذا تفعل</b> الشخصية، وAnimationTree يقرر <b>كيف تبدو</b>. الحالة Jump تستدعي <code>playback.travel("jump")</code> في enter، وهكذا يتعاون النظامان.'}
+      ],
+      quiz: [
+        {q:'ما الفرق بين <code>travel()</code> و<code>start()</code>؟', o:['لا فرق','travel تمشي عبر الانتقالات مع المزج، وstart تقفز مباشرة','start أبطأ'], a:1, e:'travel تحترم المخطط، start تتجاوزه.'},
+        {q:'ما فائدة BlendSpace1D؟', o:['تشغيل صوتين','مزج حركتين حسب قيمة رقمية مثل السرعة','تكبير الشخصية'], a:1, e:'ترسل رقماً ويمزج Godot الحركات القريبة منه.'},
+        {type:'fill', q:'أكمل لتحصل على متحكم آلة الحالات:', code:'anim_tree.get("parameters/____")', o:['state','playback','machine'], a:1, e:'parameters/playback يعيد AnimationNodeStateMachinePlayback.'}
+      ]
+    }
+    ],
+    project: {
+      portfolio: true,
+      title: 'لعبة لمعرض أعمالك: مغامرة جانبية بشخصية متعددة الحالات',
+      steps: [
+        'رتّب المشروع حسب الميزة: actors وcomponents وlevels وui وautoload.',
+        'اصنع اللاعب بآلة حالات: Idle وRun وJump وFall وAttack وHurt.',
+        'أضف HealthComponent وHurtbox للاعب، وHitbox لسيفه يظهر أثناء الهجوم فقط.',
+        'اصنع Enemy أباً، وخفاشاً وسلايماً يرثان منه، وكلاهما بمكوّنات الصحة والإيذاء.',
+        'اربط العملات والموت بناقل الأحداث، واجعل HUD يستمع له.',
+        'أضف AnimationTree للاعب بانتقالات ناعمة.',
+        'تحدٍّ: حالة Hurt ترمي اللاعب للخلف وتعطيه ثانية من المناعة يومض فيها.'
+      ],
+      code:
+`extends PlayerState
+# states/hurt.gd: ضربة، ارتداد، ثم مناعة مؤقتة
+
+const KNOCKBACK := Vector2(260.0, -220.0)
+const INVINCIBLE_TIME := 1.0
+
+var _stun := 0.0
+
+func enter() -> void:
+    _stun = 0.3
+    var dir := 1.0 if player.sprite.flip_h else -1.0
+    player.velocity = Vector2(KNOCKBACK.x * dir, KNOCKBACK.y)
+    player.sprite.play("hurt")
+    _start_invincibility()
+
+func physics_update(delta: float) -> void:
+    _stun -= delta
+    player.apply_gravity(delta)
+    player.move_and_slide()
+    if _stun <= 0.0:
+        transitioned.emit("idle" if player.is_on_floor() else "fall")
+
+func _start_invincibility() -> void:
+    var hurtbox: HurtboxComponent = player.get_node("Hurtbox")
+    hurtbox.set_deferred("monitorable", false)
+    var tween := create_tween().set_loops(5)
+    tween.tween_property(player.sprite, "modulate:a", 0.3, INVINCIBLE_TIME / 10.0)
+    tween.tween_property(player.sprite, "modulate:a", 1.0, INVINCIBLE_TIME / 10.0)
+    await get_tree().create_timer(INVINCIBLE_TIME).timeout
+    hurtbox.set_deferred("monitorable", true)`
+    }
   },
+
+  /* ================= الوحدات القادمة ================= */
   { id:'u9', icon:'bug', color:'#e58a5a', soon:true, lvl:3,
     title:'التصحيح والأداء',
     desc:'المصحح ونقاط التوقف، قراءة الأخطاء، الـ Profiler، إعادة استخدام الكائنات، وتحسين الأداء على الهواتف الضعيفة.',
@@ -3429,6 +4023,44 @@ const FIGS = (() => {
     B(228, 118, 100, 36, 'fst', 10) + T(278, 135, 'AAB + مفتاح', 'ft s11') + T(278, 148, 'Google Play', 'fm fc') +
     T(170, 172, 'احفظ مفتاح التوقيع: بدونه لا تحديثات', 'fm')};
 
+  F.fsm = {h:206, cap:'آلة الحالات: الشخصية في حالة واحدة، وكل سهم شرط انتقال', svg:
+    B(14, 24, 86, 40, 'fnt', 10) + T(57, 48, 'Idle', 'ft fc') +
+    B(240, 24, 86, 40, 'fgt', 10) + T(283, 48, 'Run', 'ft fc') +
+    B(240, 124, 86, 40, 'fst', 10) + T(283, 148, 'Jump', 'ft fc') +
+    B(14, 124, 86, 40, 'fkt', 10) + T(57, 148, 'Fall', 'ft fc') +
+    L(102, 38, 236, 38) + T(169, 32, 'حركة', 'fm') +
+    L(238, 52, 104, 52) + T(169, 66, 'توقف', 'fm') +
+    L(283, 66, 283, 120) + T(290, 98, 'قفز', 'fm', 'start') +
+    L(102, 60, 238, 128) + T(176, 108, 'قفز', 'fm') +
+    L(238, 150, 104, 150) + T(169, 144, 'velocity.y > 0', 'fm fc') +
+    L(46, 122, 46, 68) + T(52, 98, 'is_on_floor', 'fm fc', 'start') +
+    `<rect width="94" height="48" rx="13" class="fls"><animate attributeName="x" values="10;236;236;10;10" keyTimes="0;0.25;0.5;0.75;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="20;20;120;120;20" keyTimes="0;0.25;0.5;0.75;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/></rect>` +
+    T(170, 194, 'الإطار الذهبي: الحالة النشطة الآن', 'fm')};
+
+  F.components = {h:200, cap:'المكوّنات: قطع صغيرة تضيفها لأي مشهد يحتاجها', svg:
+    [['Player', 14, 'fnt', ['Health', 'Hurtbox', 'Hitbox']], ['Bat', 126, 'fkt', ['Health', 'Hurtbox', 'Hitbox']], ['Box', 238, 'fst', ['Health', 'Hurtbox']]].map(([n, x, c, parts]) =>
+      B(x, 10, 88, 30, c, 8) + T(x + 44, 30, n, 'ft fc') +
+      parts.map((p, i) => P(`M${x + 12} 40 V${62 + i * 30} H${x + 20}`, 'fl') + B(x + 20, 50 + i * 30, 68, 24, ['fgt', 'fr', 'fr'][i], 6) + T(x + 54, 66 + i * 30, p, 'fm fc')).join('')
+    ).join('') +
+    T(170, 162, 'نفس HealthComponent في الثلاثة بلا تعديل', 'ft') +
+    T(170, 184, 'الوراثة لما "هو"، والمكوّنات لما "عنده"', 'fm')};
+
+  F.eventbus = {h:186, cap:'ناقل الأحداث: من يطلق لا يعرف من يستمع', svg:
+    B(14, 66, 74, 40, 'fst', 10) + T(51, 84, 'Coin', 'ft fc') + T(51, 98, 'emit', 'fm fc') +
+    P('M88 86 H118', 'fls', 'fs') +
+    B(120, 56, 96, 60, 'fnt', 12) + T(168, 80, 'Events', 'ft fc') + T(168, 96, 'Autoload', 'fm fc') +
+    [['HUD', 18, 'fgt'], ['Sound', 70, 'fr'], ['Achievements', 122, 'fr']].map(([n, y, c]) =>
+      L(216, 86, 244, y + 18) + B(246, y, 84, 36, c, 8) + T(288, y + 22, n, 'fm fc')).join('') +
+    `<circle r="5" class="fs"><animate attributeName="cx" values="88;118;216;244" dur="2.4s" repeatCount="indefinite"/><animate attributeName="cy" values="86;86;86;36" dur="2.4s" repeatCount="indefinite"/></circle>` +
+    T(170, 176, 'احذف HUD وستبقى العملة تعمل', 'fm')};
+
+  F.inherit = {h:196, cap:'الوراثة: ما يشترك فيه الأعداء في الأب، وما يميّز كل عدو في الابن', svg:
+    B(110, 10, 120, 58, 'fnt', 10) + T(170, 30, 'Enemy', 'ft fc') + T(170, 46, 'speed, damage', 'fm fc') + T(170, 60, 'move()  die()', 'fm fc') +
+    L(150, 70, 74, 104) + L(190, 70, 266, 104) +
+    B(14, 106, 120, 56, 'fkt', 10) + T(74, 126, 'Bat', 'ft fc') + T(74, 142, 'move(): موجة', 'fm') + T(74, 156, 'die(): super()', 'fm fc') +
+    B(206, 106, 120, 56, 'fgt', 10) + T(266, 126, 'Slime', 'ft fc') + T(266, 142, 'move(): قفز', 'fm') + T(266, 156, 'die(): ينقسم', 'fm') +
+    T(170, 188, 'extends Enemy: يرث كل شيء ويستبدل ما يريد', 'fm')};
+
   return F;
 })();
 
@@ -3440,7 +4072,8 @@ const FIG_AT = {
   u4l1:[['signals', 0]], u4l3:[['area', 0]], u4l4:[['groups', 0]], u4l5:[['nodepath', 0]],
   u5l1:[['tilemap', 0]], u5l2:[['instantiate', 0]], u5l3:[['timer', 0]], u5l4:[['anim', 0]], u5l5:[['easing', 0]],
   u6l1:[['containers', 1]], u6l3:[['canvas', 0]], u6l4:[['pause', 1]], u6l5:[['buses', 3]],
-  u7l1:[['save', 0]], u7l2:[['resource', 0]], u7l3:[['joystick', 5]], u7l4:[['stretch', 0]], u7l5:[['export', 0]]
+  u7l1:[['save', 0]], u7l2:[['resource', 0]], u7l3:[['joystick', 5]], u7l4:[['stretch', 0]], u7l5:[['export', 0]],
+  u8l2:[['fsm', 0]], u8l3:[['components', 0]], u8l4:[['eventbus', 0]], u8l5:[['inherit', 0]]
 };
 
 </script>
@@ -3454,7 +4087,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
