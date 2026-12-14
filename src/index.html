@@ -15,6 +15,7 @@
   --ink:#eaf1fa; --muted:#9db0c8; --dim:#64809f;
   --nile:#3d8fd6; --nile2:#68b0ee; --sand:#e8b04b; --reed:#5fbf8e; --clay:#e0645f;
   --on-nile:#fff; --on-sand:#2a1c02;
+  --plum:#b48cf0; --wall:#060c16; --phone:#0a1220; --kc:#93c8f6; --code-ink:#d9e6f6; --shc:#000; --sho:.35;
   --code-bg:#0a1424; --code-line:#1b2d48;
   --tk-kw:#ff7a8e; --tk-type:#5cf0c0; --tk-str:#ffe9a6; --tk-num:#a6f5dc; --tk-com:#6e83a0;
   --tk-ann:#ffb878; --tk-fn:#62b8ff; --tk-node:#7ed06f; --tk-sym:#b2cdf5;
@@ -28,6 +29,7 @@ html.light{
   --night:#eef3f8; --deep:#ffffff; --raise:#f4f8fc; --line:#d9e3ee; --line2:#c6d4e4;
   --ink:#12233a; --muted:#4e6582; --dim:#8699b1;
   --nile:#2d7cc4; --nile2:#2d7cc4; --sand:#b9800f; --reed:#24935c; --clay:#cc4a45;
+  --plum:#7a4fc4; --wall:#34465f; --phone:#22344b; --kc:#1d5e9c; --shc:#12233a; --sho:.16;
   --lift:0 1px 2px rgba(18,35,58,.05), 0 12px 26px -16px rgba(18,35,58,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -376,35 +378,71 @@ pre .ln:before{content:attr(data-n);display:inline-block;width:2.4em;padding-rig
 .badges-row .ach{flex:none;width:112px}
 
 
-/* ============ الرسوم التوضيحية ============ */
-.fig{margin:18px 0;padding:14px 12px 10px;border-radius:var(--r-l);background:var(--night);border:1px solid var(--line);animation:figIn .5s ease both}
-@keyframes figIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ============ الرسوم التوضيحية (الإصدار 2) ============ */
+.fig{position:relative;margin:20px 0;padding:14px 10px 10px;border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--lift);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--nile) 7%,var(--deep)),var(--deep));animation:figIn .55s var(--ease) both}
+@keyframes figIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 .fig svg{width:100%;height:auto;display:block;direction:ltr;overflow:visible}
-.fig figcaption{margin-top:10px;font-size:.84em;color:var(--muted);text-align:center;line-height:1.7}
+.fig figcaption{display:flex;gap:8px;align-items:baseline;margin:10px 6px 0;font-size:.86em;color:var(--muted);line-height:1.75}
+.fig figcaption .fno{flex:none;font-weight:800;color:var(--nile2);font-size:.92em}
+.fig .frep{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--muted);
+  background:color-mix(in srgb,var(--raise) 88%,transparent);border:1px solid var(--line);opacity:.75;transition:opacity .2s,color .2s}
+.fig .frep:active{color:var(--nile2);opacity:1}
+.fig .frep.spin svg{animation:fSpin .6s var(--ease)}
+@keyframes fSpin{to{transform:rotate(-360deg)}}
+html.still .fig .frep{display:none}
+@media (prefers-reduced-motion:reduce){.fig .frep{display:none}}
 .fig text{font-family:inherit}
-.fig .ft{fill:var(--ink);font-size:12px;font-weight:700}
-.fig .ftw{fill:#fff;font-size:12px;font-weight:800}
-.fig .fm{fill:var(--muted);font-size:10px}
-.fig .fc{font-family:ui-monospace,Menlo,Consolas,monospace}
-.fig .s9{font-size:9px}.fig .s10{font-size:10px}.fig .s11{font-size:11px}.fig .s13{font-size:13px}
-.fig .cs{fill:var(--sand)}.fig .ck{fill:var(--clay)}.fig .cg{fill:var(--reed)}
-.fig .fb{fill:var(--deep);stroke:var(--line)}
-.fig .fr{fill:var(--raise);stroke:var(--line)}
-.fig .fcell{fill:var(--raise);stroke:var(--line);stroke-width:.6}
-.fig .fdark{fill:#05080e}
-.fig .fn{fill:var(--nile)}.fig .fs{fill:var(--sand)}.fig .fg{fill:var(--reed)}.fig .fk{fill:var(--clay)}.fig .fm2{fill:var(--muted)}
-.fig .fnt{fill:color-mix(in srgb,var(--nile) 16%,var(--night));stroke:var(--nile)}
-.fig .fst{fill:color-mix(in srgb,var(--sand) 14%,var(--night));stroke:var(--sand)}
-.fig .fgt{fill:color-mix(in srgb,var(--reed) 14%,var(--night));stroke:var(--reed)}
-.fig .fkt{fill:color-mix(in srgb,var(--clay) 14%,var(--night));stroke:var(--clay)}
-.fig .fl{stroke:var(--dim);fill:none;stroke-width:1.2}
-.fig .fln{stroke:var(--nile2);fill:none;stroke-width:2}
-.fig .fln2{stroke:var(--nile2);fill:none;stroke-width:2.5}
-.fig .fls{stroke:var(--sand);fill:none;stroke-width:2}
-.fig .flr{stroke:var(--reed);fill:none;stroke-width:2}
-.fig .flc{stroke:var(--clay);fill:none;stroke-width:2}
-.fig .fd{stroke-dasharray:5 4}
-.fam-n{fill:var(--nile2)}.fam-s{fill:var(--sand)}.fam-k{fill:var(--clay)}.fam-g{fill:var(--reed)}
+/* نصوص */
+.fig .k-t{fill:var(--ink);font-size:13px;font-weight:700}
+.fig .k-ts{fill:var(--muted);font-size:11.5px;font-weight:600}
+.fig .k-ink{fill:var(--ink)}
+.fig .k-tc{fill:var(--kc);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600}
+.fig .k-codeink{fill:var(--code-ink)}
+.fig .k-tw{fill:#fff;font-size:12px;font-weight:800}
+.fig .k-b{font-weight:800}
+.fig .k-z10{font-size:10.5px}.fig .k-z11{font-size:11px}.fig .k-z12{font-size:12px}.fig .k-z13{font-size:13px}.fig .k-z14{font-size:14px}.fig .k-z16{font-size:16px}.fig .k-z20{font-size:20px}
+.fig .k-cN{fill:var(--nile2)}.fig .k-cS{fill:var(--sand)}.fig .k-cG{fill:var(--reed)}.fig .k-cK{fill:var(--clay)}.fig .k-cP{fill:var(--plum)}.fig .k-cM{fill:var(--dim)}
+.fig .k-halo{paint-order:stroke;stroke:var(--deep);stroke-width:4px;stroke-linejoin:round}
+/* أسطح */
+.fig .k-bg{fill:var(--night);stroke:var(--line)}
+.fig .k-surf{fill:var(--raise);stroke:var(--line2)}
+.fig .k-n{fill:color-mix(in srgb,var(--nile) 17%,var(--deep));stroke:var(--nile);stroke-width:1.4}
+.fig .k-s{fill:color-mix(in srgb,var(--sand) 16%,var(--deep));stroke:var(--sand);stroke-width:1.4}
+.fig .k-g{fill:color-mix(in srgb,var(--reed) 16%,var(--deep));stroke:var(--reed);stroke-width:1.4}
+.fig .k-k{fill:color-mix(in srgb,var(--clay) 16%,var(--deep));stroke:var(--clay);stroke-width:1.4}
+.fig .k-p{fill:color-mix(in srgb,var(--plum) 16%,var(--deep));stroke:var(--plum);stroke-width:1.4}
+.fig .k-N{fill:var(--nile)}.fig .k-S{fill:var(--sand)}.fig .k-G{fill:var(--reed)}.fig .k-K{fill:var(--clay)}.fig .k-P{fill:var(--plum)}.fig .k-M{fill:var(--dim)}
+.fig .k-wall{fill:var(--wall)}
+.fig .k-cell{fill:var(--raise);stroke:var(--line);stroke-width:.8}
+.fig .k-code{fill:var(--code-bg);stroke:var(--code-line)}
+.fig .k-hl{fill:color-mix(in srgb,var(--sand) 22%,transparent)}
+.fig .k-phone{fill:var(--phone);stroke:var(--line2)}
+.fig .k-screen{fill:var(--night)}
+.fig .k-notch{fill:var(--phone)}
+.fig .k-ghost{fill:none;stroke:var(--dim);stroke-dasharray:4 4}
+/* أيقونات عُقد Godot بألوانها الأصلية */
+.fig .k-i2{fill:#8da5f3}.fig .k-iu{fill:#8eef97}.fig .k-i3{fill:#fc7f7f}.fig .k-in{fill:#c9d2dd}.fig .k-ir{fill:#e8c06b}.fig .k-ia{fill:#c38ef1}.fig .k-iau{fill:#ff8ccc}
+html.light .fig .k-i2{fill:#4a6bd8}html.light .fig .k-iu{fill:#2f9e47}html.light .fig .k-i3{fill:#d64545}html.light .fig .k-in{fill:#7b8a9d}html.light .fig .k-ir{fill:#b9800f}html.light .fig .k-ia{fill:#8a4fd1}html.light .fig .k-iau{fill:#d4509a}
+.fig .k-ihole{fill:var(--raise)}
+/* خطوط */
+.fig .k-ln{stroke:var(--dim);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lN{stroke:var(--nile2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lS{stroke:var(--sand);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lG{stroke:var(--reed);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lK{stroke:var(--clay);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lP{stroke:var(--plum);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-lM{stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fig .k-thin{stroke-width:1.4}.fig .k-thick{stroke-width:3.2}
+.fig .k-dash{stroke-dasharray:6 5}
+.fig .k-flow{stroke-dasharray:6 6;animation:kFlow .9s linear infinite}
+@keyframes kFlow{to{stroke-dashoffset:-12}}
+.fig .k-sh{filter:url(#kSh)}
+.fig .k-glow{filter:url(#kGl)}
+.fig .k-fade{opacity:.45}
+.k-shf{flood-color:var(--shc);flood-opacity:var(--sho)}
+.fam-n{fill:var(--nile2)}.fam-s{fill:var(--sand)}.fam-k{fill:var(--clay)}.fam-g{fill:var(--reed)}.fam-p{fill:var(--plum)}.fam-m{fill:var(--dim)}
 
 /* ============ المرجع ============ */
 .search{display:flex;align-items:center;gap:10px;margin:4px 16px 0;padding:0 14px;border-radius:var(--r-m);background:var(--deep);border:1px solid var(--line);transition:border-color .2s}
@@ -577,10 +615,14 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
   </defs>
   <symbol id="logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="26" fill="url(#gm)"/><path d="M14 70c10-6 18-6 26 0s16 6 26 0 14-5 18-3" fill="none" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="48" cy="22" r="8"/><circle cx="30" cy="50" r="7"/><circle cx="66" cy="50" r="7"/></g><path d="M48 22 30 50M48 22l18 28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></symbol>
   <defs>
-    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fam-n"/></marker>
-    <marker id="fs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fam-s"/></marker>
-    <marker id="fk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fam-k"/></marker>
-    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fam-g"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-n"/></marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-s"/></marker>
+    <marker id="fk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-k"/></marker>
+    <marker id="fg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-g"/></marker>
+    <marker id="fp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-p"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-m"/></marker>
+    <filter id="kSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.6" class="k-shf"/></filter>
+    <filter id="kGl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
@@ -612,6 +654,7 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.4 1.2 1.3 2.4 2.5 2.8z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
@@ -648,7 +691,7 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
    ====================================================== */
 const COURSE = {
   title: 'جيم نايل',
-  version: 'Godot 4.3 فأحدث',
+  version: 'Godot 4.7',
   units: [
   /* ================= الوحدة 1 ================= */
   {
@@ -682,14 +725,14 @@ const COURSE = {
       id: 'u1l2', title: 'التثبيت وإنشاء أول مشروع', mins: 7,
       blocks: [
         {t:'h', h:'على الحاسوب'},
-        {t:'p', h:'حمّل Godot من موقعه الرسمي <code>godotengine.org</code>. اختر النسخة العادية <b>Standard</b> وليس نسخة .NET (تلك لمن يريد C#). البرنامج ملف واحد لا يحتاج تثبيتاً.'},
+        {t:'p', h:'حمّل Godot من موقعه الرسمي <code>godotengine.org</code>. اختر آخر إصدار مستقر (هذا الكورس مكتوب على <b>Godot 4.7</b>)، والنسخة العادية <b>Standard</b> وليس نسخة .NET (تلك لمن يريد C#). البرنامج ملف واحد لا يحتاج تثبيتاً.'},
         {t:'code', lang:'sh', cap:'على لينكس', c:
 `# فك الضغط ثم اجعل الملف قابلاً للتشغيل
 unzip Godot_v4.*_linux.x86_64.zip
 chmod +x Godot_v4.*_linux.x86_64
 ./Godot_v4.*_linux.x86_64`},
         {t:'h', h:'على الهاتف'},
-        {t:'p', h:'ابحث في Google Play عن <b>Godot Editor 4</b> وثبّته. الواجهة نفسها تقريباً، مع تحكم باللمس.'},
+        {t:'p', h:'ابحث في Google Play عن <b>Godot Editor 4</b> وثبّته. الواجهة نفسها تقريباً، مع تحكم باللمس، وتقدر تصدّر منه لعبة أندرويد مباشرة.'},
         {t:'h', h:'مدير المشاريع Project Manager'},
         {t:'steps', items:[
           'اضغط <b>Create</b> (أو <b>+ Create</b>).',
@@ -716,13 +759,14 @@ chmod +x Godot_v4.*_linux.x86_64
         {t:'p', h:'عندما يفتح المحرر تجد عدة لوحات. اعرف أسماءها جيداً لأننا سنستخدمها في كل درس.'},
         {t:'list', items:[
           '<b>Viewport</b> في الوسط: هنا ترى مشهدك وتحرّك العناصر.',
-          'أعلى الشاشة تبويبات <b>2D</b> و<b>3D</b> و<b>Script</b> (محرر الكود) و<b>AssetLib</b> (مكتبة إضافات مجانية). من Godot 4.4 يوجد أيضاً تبويب <b>Game</b> لعرض اللعبة داخل المحرر.',
+          'أعلى الشاشة تبويبات <b>2D</b> و<b>3D</b> و<b>Script</b> (محرر الكود) و<b>Game</b> الذي يعرض لعبتك وهي تعمل داخل المحرر. في Godot 4.7 صار تبويب المكتبة اسمه <b>Asset Store</b> (كان AssetLib): إضافات وأصول جاهزة تنزّلها لمشروعك.',
           '<b>Scene</b> يسار أعلى: شجرة العُقد في المشهد الحالي.',
           '<b>FileSystem</b> يسار أسفل: ملفات المشروع، وكلها تبدأ بالمسار <code>res://</code>.',
           '<b>Inspector</b> يمين: خصائص العقدة المحددة (الموضع، الصورة، اللون...).',
           '<b>Node</b> بجانب Inspector: الإشارات والمجموعات (سنحتاجها في الوحدة 4).',
           'اللوحة السفلية: <b>Output</b> لرسائل <code>print</code> والأخطاء، و<b>Debugger</b>، و<b>Animation</b>.'
         ]},
+        {t:'info', h:'من Godot 4.6 تأتي الواجهة بثيم <b>Modern</b> الجديد، وتقدر تسحب أي لوحة (Dock) وتضعها في أي جهة أو تفصلها في نافذة. وفي أدوات الـ Viewport صار <b>Select</b> (مفتاح <b>V</b>) للتحديد فقط، و<b>Transform</b> (مفتاح <b>Q</b>) للتحريك والتدوير والتكبير معاً. وإذا رأيت صورة لواجهة قديمة فالأسماء نفسها، فقط الشكل تغيّر.'},
         {t:'h', h:'تشغيل اللعبة'},
         {t:'list', items:[
           '<b>F5</b> أو زر التشغيل أعلى اليمين: يشغّل المشروع من المشهد الرئيسي.',
@@ -963,6 +1007,17 @@ clamp(150, 0, 100)      # 100
 randi_range(1, 6)       # رقم عشوائي من 1 إلى 6
 randf()                 # عشري عشوائي بين 0 و 1
 lerp(0.0, 10.0, 0.5)    # 5.0`},
+        {t:'h', h:'عدد غير محدد من المعاملات'},
+        {t:'code', cap:'Godot 4.5 فأحدث', c:
+`func total(...numbers: Array) -> int:
+    var sum := 0
+    for n in numbers:
+        sum += n
+    return sum
+
+print(total(5, 10))        # 15
+print(total(1, 2, 3, 4))   # 10`},
+        {t:'p', h:'النقاط الثلاث قبل اسم المعامل تجمع كل القيم المرسلة في مصفوفة واحدة. ويجب أن يكون هذا المعامل آخر معاملات الدالة.'},
         {t:'h', h:'الدوال المجهولة Lambda'},
         {t:'code', c:
 `var double := func(x): return x * 2
@@ -1169,7 +1224,13 @@ func _physics_process(_delta: float) -> void:
     for i in get_slide_collision_count():
         var collision := get_slide_collision(i)
         print("اصطدمت بـ ", collision.get_collider().name)`},
-        {t:'tip', h:'سمِّ الطبقات من Project Settings ← Layer Names ← 2D Physics، فتظهر بأسمائها بدل الأرقام.'}
+        {t:'tip', h:'سمِّ الطبقات من Project Settings ← Layer Names ← 2D Physics، فتظهر بأسمائها بدل الأرقام.'},
+        {t:'h', h:'منصات تقفز إليها من تحتها'},
+        {t:'p', h:'في CollisionShape2D فعّل <b>One Way Collision</b>: يصطدم اللاعب بالمنصة من جهة واحدة فقط، فيقفز من تحتها ويقف فوقها. ومن Godot 4.7 تختار هذه الجهة بنفسك بخاصية <code>one_way_collision_direction</code> (افتراضياً للأسفل)، فتصنع أبواباً وجدراناً تعبرها من جهة دون الأخرى.'},
+        {t:'code', c:
+`# اجعل المنصة تمرّر اللاعب للأسفل عند ضغط الأسفل + القفز
+if Input.is_action_pressed("ui_down") and Input.is_action_just_pressed("jump"):
+    position.y += 2   # انزل بكسلين فتسقط عبر المنصة`}
       ],
       quiz: [
         {q:'أي جسم يناسب عملة يجمعها اللاعب؟', o:['StaticBody2D','RigidBody2D','Area2D'], a:2, e:'Area2D يكتشف الدخول بدون أن يوقف اللاعب.'},
@@ -1698,6 +1759,15 @@ func float_up() -> void:
           '<code>set_trans</code> و<code>set_ease</code> يغيّران شكل الحركة: ارتداد، مطاط، تسارع.',
           'الشرطة المائلة <code>\\</code> في آخر السطر تكمل الأمر في السطر التالي.'
         ]},
+        {t:'h', h:'انتظار إشارة داخل السلسلة'},
+        {t:'code', cap:'Godot 4.7 فأحدث', c:
+`func die() -> void:
+    var t := create_tween()
+    t.tween_property(self, "scale", Vector2(1.3, 1.3), 0.15)
+    t.tween_callback(anim.play.bind("die"))
+    t.tween_await(anim.animation_finished)   # توقف حتى تنتهي حركة الموت
+    t.tween_callback(queue_free)`},
+        {t:'p', h:'<code>tween_await</code> الجديدة في Godot 4.7 توقف السلسلة حتى تصل الإشارة، ثم تكمل الخطوة التالية. قبلها كنا نقسم الكود بـ <code>await</code> خارج الـ Tween.'},
         {t:'warn', h:'إذا شغلت Tween جديداً على نفس الخاصية والقديم لم ينتهِ، سيتعاركان. احفظ الـ Tween في متغير وأوقفه أولاً: <code>if tween: tween.kill()</code>.'}
       ],
       quiz: [
@@ -1859,13 +1929,13 @@ func _ready() -> void:
 
 func _on_score_changed(value: int) -> void:
     score_label.text = "النقاط: %d" % value
-    score_label.pivot_offset = score_label.size / 2
+    score_label.pivot_offset_ratio = Vector2(0.5, 0.5)   # المنتصف دائماً
     var tween := create_tween()
     tween.tween_property(score_label, "scale", Vector2(1.25, 1.25), 0.08)
     tween.tween_property(score_label, "scale", Vector2.ONE, 0.12)`},
         {t:'list', items:[
           'خاصية <code>layer</code> في CanvasLayer تحدد الترتيب: الأكبر يُرسم فوق.',
-          '<code>pivot_offset</code> يجعل التكبير من منتصف النص بدل زاويته.',
+          '<code>pivot_offset_ratio</code> (من Godot 4.6) يجعل التكبير من منتصف النص مهما تغيّر طوله. في النسخ الأقدم استخدم <code>pivot_offset = size / 2</code>.',
           'الواجهة لا تسأل عن النقاط كل إطار، بل تستمع للإشارة. أخف وأنظف.'
         ]},
         {t:'tip', h:'لشريط صحة جميل استخدم <code>TextureProgressBar</code> مع صور للخلفية والتعبئة، أو <code>ProgressBar</code> مع StyleBoxFlat بزوايا دائرية.'}
@@ -2169,8 +2239,16 @@ func pick_type() -> EnemyData:
           'لتجربة اللمس بالفأرة: <b>Project Settings ← Input Devices ← Pointing ← Emulate Touch From Mouse</b>.'
         ]},
         {t:'h', h:'عصا تحكم افتراضية'},
-        {t:'code', cap:'joystick.gd', c:
-`class_name VirtualJoystick
+        {t:'p', h:'من Godot 4.7 توجد عقدة جاهزة اسمها <code>VirtualJoystick</code>. ضعها داخل CanvasLayer، فتضغط أفعال Input Map بنفسها (افتراضياً <code>ui_left</code> و<code>ui_right</code> و<code>ui_up</code> و<code>ui_down</code>)، فيعمل كود الحركة القديم كما هو.'},
+        {t:'list', items:[
+          '<b>Joystick Mode</b>: <code>Fixed</code> ثابتة في مكانها، و<code>Dynamic</code> تظهر حيث يلمس الإصبع، و<code>Following</code> تلحق الإصبع إذا ابتعد.',
+          '<b>Visibility Mode</b>: <code>When Touched</code> تخفيها حتى يلمس اللاعب الشاشة.',
+          'غيّر <b>Action Left/Right/Up/Down</b> إلى أفعالك مثل <code>move_left</code>، واضبط <b>Deadzone Ratio</b> حتى لا تتحرك الشخصية من لمسة خفيفة.',
+          'لها إشارات مفيدة: <code>pressed</code> و<code>released</code> و<code>tapped</code> و<code>flicked</code>.'
+        ]},
+        {t:'p', h:'ولتفهم ما يحدث داخلها، أو لتصنع عصا بشكل خاص بلعبتك، هذه نسخة مبسطة نكتبها بأنفسنا. سميناها <code>TouchStick</code> لأن اسم VirtualJoystick صار محجوزاً للعقدة الجاهزة.'},
+        {t:'code', cap:'touch_stick.gd', c:
+`class_name TouchStick
 extends Control
 
 @export var radius := 80.0
@@ -2196,7 +2274,7 @@ func _update(pos: Vector2) -> void:
     knob.position = size / 2 + offset - knob.size / 2
     direction = offset / radius`},
         {t:'code', cap:'player.gd', c:
-`@export var joystick: VirtualJoystick   # اسحب العصا إليه من Inspector
+`@export var joystick: TouchStick   # اسحب العصا إليه من Inspector
 
 func _physics_process(_delta: float) -> void:
     var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -2217,6 +2295,7 @@ func _notification(what: int) -> void:
       ],
       quiz: [
         {q:'ما أسهل طريقة لزر قفز على الهاتف بدون تغيير كود الحركة؟', o:['كتابة كود لمس جديد','TouchScreenButton مربوط بفعل jump','زر Button عادي'], a:1, e:'TouchScreenButton يضغط الفعل كأنه لوحة مفاتيح.'},
+        {q:'في Godot 4.7، ما العقدة الجاهزة لعصا التحكم على الهاتف؟', o:['TouchScreenButton','VirtualJoystick','JoypadButton'], a:1, e:'VirtualJoystick تضغط أفعال Input Map بنفسها.'},
         {q:'لماذا نحفظ touch_index في العصا؟', o:['لأن الهاتف يدعم عدة أصابع معاً','لتسريع اللمس','لا داعي له'], a:0, e:'هكذا لا يحرك إصبع زر القفز العصا بالخطأ.'},
         {type:'fill', q:'أكمل لتحديد طول المتجه بحد أقصى:', code:'var offset := (pos - center).____(radius)', o:['limit_length','clamp','normalized'], a:0, e:'limit_length يقصّر المتجه إذا تجاوز الطول المحدد.'}
       ]
@@ -2232,6 +2311,7 @@ func _notification(what: int) -> void:
           '<b>Handheld ← Orientation</b>: عمودي أو أفقي على الهاتف.',
           'لألعاب Pixel Art: <b>Stretch Mode = viewport</b> مع <b>Scale Mode = integer</b> لتبقى البكسلات حادة.'
         ]},
+        {t:'info', h:'من Godot 4.7 تبدأ المشاريع الجديدة بـ <code>canvas_items</code> و<code>expand</code> جاهزين. أما مشروع قديم فتأكد منهما بنفسك.'},
         {t:'p', h:'مع <code>expand</code> تصبح المساحة المرئية أكبر على بعض الهواتف، لذلك ثبّت الواجهة بـ <b>Anchors</b> في الزوايا ولا تعتمد على إحداثيات ثابتة.'},
         {t:'h', h:'المنطقة الآمنة (النتوء والكاميرا)'},
         {t:'code', cap:'safe_margin.gd', c:
@@ -2257,14 +2337,15 @@ func _ready() -> void:
         {t:'steps', items:[
           'ثبّت <b>OpenJDK 17</b> و<b>Android SDK</b> (أسهل طريق: Android Studio، أو أدوات سطر الأوامر فقط).',
           'في Godot: <b>Editor ← Editor Settings ← Export ← Android</b>، وحدد مسار Java SDK ومسار Android SDK.',
-          'من <b>Editor ← Manage Export Templates</b> نزّل قوالب التصدير لنفس إصدار محررك.'
+          'نزّل قوالب التصدير لنفس إصدار محررك. من Godot 4.7 يعرض عليك نافذة التصدير تنزيل قالب أندرويد وحده بدل كل المنصات، وهذا أخف بكثير.'
         ]},
         {t:'h', h:'إعداد التصدير'},
         {t:'steps', items:[
           '<b>Project ← Export ← Add ← Android</b>. أي سطر أحمر يخبرك بالناقص.',
           '<b>Package ← Unique Name</b>: معرّف فريد مثل <code>com.yourname.meteors</code>، لا تغيّره بعد النشر أبداً.',
           '<b>Version ← Code</b>: رقم صحيح تزيده مع كل رفع للمتجر. و<b>Name</b> مثل 1.0.0.',
-          'أضف أيقونات اللعبة في قسم <b>Launcher Icons</b>.',
+          'أضف أيقونات اللعبة في قسم <b>Launcher Icons</b>. ومن Godot 4.7 تجد إعدادات <b>شاشة البداية Splash</b> لأندرويد هنا أيضاً.',
+          'فعّل <b>Edge To Edge</b> (من 4.5) لتملأ اللعبة الشاشة كلها خلف شريط الحالة، واستخدم المنطقة الآمنة من الدرس السابق.',
           'اضغط <b>Export Project</b> واختر APK لتجربته على هاتفك.'
         ]},
         {t:'tip', h:'وصّل هاتفك بكابل USB مع تفعيل "تصحيح USB"، وستظهر أيقونة أندرويد أعلى المحرر: ضغطة واحدة تثبّت اللعبة وتشغّلها على هاتفك مباشرة.'},
@@ -2278,6 +2359,7 @@ func _ready() -> void:
   -keyalg RSA -keysize 2048 -validity 10000`},
         {t:'p', h:'ثم في إعداد التصدير ← <b>Keystore ← Release</b> حدد الملف واسم المستخدم (alias) وكلمة المرور.'},
         {t:'warn', h:'المفتاح وكلمة مروره هما هوية لعبتك. إذا ضاعا لا تقدر تحدّث اللعبة. احفظ نسخة في مكان آمن، ولا ترفعهما أبداً لمستودع عام.'},
+        {t:'info', h:'Google Play يطلب الآن دعم صفحات ذاكرة <b>16KB</b> في الأجهزة الحديثة. قوالب Godot من 4.5 فأحدث تدعمها، فلا تصدّر بقوالب أقدم.'},
         {t:'info', h:'للمحترفين: تقدر تصدّر بدون فتح المحرر، مثلاً على GitHub Actions: <code>godot --headless --export-release "Android" build/game.aab</code>. هكذا يُبنى كل إصدار تلقائياً.'}
       ],
       quiz: [
@@ -2830,6 +2912,14 @@ func die() -> void:
           '<code>super()</code> داخل الدالة تستدعي نسخة الأب منها، و<code>super.die()</code> تستدعي دالة محددة من أي مكان.',
           'الأب يستدعي <code>move()</code> في <code>_physics_process</code>، فينفَّذ تلقائياً move الخاصة بكل ابن.'
         ]},
+        {t:'h', h:'أب لا يُنشأ وحده: @abstract'},
+        {t:'code', cap:'Godot 4.5 فأحدث', c:
+`@abstract class_name Enemy
+extends CharacterBody2D
+
+## كل ابن يجب أن يكتب هذه الدالة، وإلا يظهر خطأ قبل التشغيل.
+@abstract func move(delta: float) -> void`},
+        {t:'p', h:'لا يوجد عدو اسمه "Enemy" فقط، بل خفاش أو سلايم. علامة <code>@abstract</code> تمنع إنشاء Enemy مباشرة، والدالة المعلّمة بها بلا جسم تُلزم كل ابن بكتابتها. هذا أفضل من <code>push_error</code> لأن الخطأ يظهر لك في المحرر قبل أن تشغّل اللعبة.'},
         {t:'h', h:'السؤال عن النوع'},
         {t:'code', cap:'sword.gd', c:
 `func _on_body_entered(body: Node2D) -> void:
@@ -2989,7 +3079,7 @@ func _start_invincibility() -> void:
           'شغّل اللعبة. عندما يصل التنفيذ لهذا السطر تتجمد اللعبة ويفتح Godot لوحة <b>Debugger</b> بالأسفل.',
           'في الجهة اليمنى من اللوحة ترى <b>Stack Trace</b>: سلسلة الدوال التي أوصلتك هنا. انقر أي سطر فيها لتنتقل له.',
           'وتحتها المتغيرات: <b>Locals</b> متغيرات الدالة، و<b>Members</b> متغيرات السكربت. افتح أي واحد لترى ما بداخله.',
-          'تحرّك سطراً بسطر: <b>Step Over</b> (F10) ينفذ السطر، و<b>Step Into</b> (F11) يدخل داخل الدالة المستدعاة، و<b>Continue</b> (F12) يكمل التشغيل.'
+          'تحرّك سطراً بسطر: <b>Step Over</b> (F10) ينفذ السطر، و<b>Step Into</b> (F11) يدخل داخل الدالة المستدعاة، و<b>Step Out</b> (من Godot 4.6) يكمل الدالة الحالية ويرجع لمن استدعاها، و<b>Continue</b> (F12) يكمل التشغيل.'
         ]},
         {t:'code', cap:'نقطة توقف من الكود', c:
 `func take_damage(amount: int) -> void:
@@ -3000,6 +3090,8 @@ func _start_invincibility() -> void:
         {t:'h', h:'أدوات أخرى في جيبك'},
         {t:'list', items:[
           '<code>print_debug(x)</code>: مثل print لكن يضيف اسم الملف ورقم السطر.',
+          'تبويب <b>Evaluator</b> في Debugger (من 4.4): وأنت متوقف اكتب أي تعبير مثل <code>velocity.length()</code> وشاهد نتيجته فوراً.',
+          'من Godot 4.6 تقدر تبطئ سرعة اللعبة وهي تعمل من المحرر، فترى القفزة أو الضربة السريعة لقطة لقطة.',
           '<code>push_warning("...")</code> و<code>push_error("...")</code>: تظهر في تبويب Errors مع مكانها، ولا توقف اللعبة.',
           '<code>assert(health >= 0, "الصحة سالبة!")</code>: توقف اللعبة إذا كان الشرط خاطئاً. تعمل في نسخة التطوير فقط وتُحذف من النسخة النهائية.',
           'تبويب <b>Remote</b> أعلى لوحة Scene أثناء التشغيل: شجرة اللعبة الحية. حدد أي عقدة وعدّل خصائصها في المفتش والتشغيل مستمر.',
@@ -3716,6 +3808,7 @@ func _physics_process(_delta: float) -> void:
         ]},
         {t:'tip', h:'اضبط RepathTimer على 0.25 ثانية مع Autostart. حساب المسار في كل إطار لعشرين زومبي يأكل المعالج، وربع ثانية كافية لأن اللاعب لا يتحرك كثيراً فيها.'},
         {t:'warn', h:'اجعل حافة منطقة التنقل بعيدة عن الجدران بنصف عرض العدو على الأقل، وإلا ستعلق أكتافه في الزوايا. في NavigationPolygon اضبط <b>Agent Radius</b> قبل الـ Bake.'},
+        {t:'info', h:'من Godot 4.5 صار للتنقل ثنائي الأبعاد خادم خاص به، وصار خَبز المناطق يجري في الخلفية دون أن يجمّد اللعبة. فلا تقلق إذا أعدت خَبز منطقة أثناء اللعب بعد هدم جدار.'},
         {t:'info', h:'فعّل <b>Debug ← Visible Navigation</b> لترى المناطق القابلة للمشي ملونة أثناء اللعب، وفي NavigationAgent2D فعّل <b>Debug Enabled</b> لترى مسار كل عدو.'}
       ],
       quiz: [
@@ -4269,6 +4362,69 @@ push_error("شيء خاطئ حدث")
 assert(speed > 0, "السرعة يجب أن تكون موجبة")
 breakpoint                     # يوقف التشغيل هنا في المحرر`},
 
+{id:'gd-abstract', cat:'gd', title:'@abstract: أب لا يُنشأ وحده', tags:'abstract مجرد وراثة class 4.5 override',
+ desc:'من Godot 4.5: صنف لا يُنشأ مباشرة، ودوال يجب على كل ابن كتابتها.',
+ c:`@abstract class_name Enemy
+extends CharacterBody2D
+
+@abstract func move(delta: float) -> void   # بلا جسم
+
+# bat.gd
+extends Enemy
+
+func move(delta: float) -> void:              # إلزامي
+    velocity.x = -80.0`,
+ note:'إذا نسي ابن كتابة <code>move</code> يظهر الخطأ في المحرر قبل التشغيل.'},
+{id:'gd-variadic', cat:'gd', title:'دوال بعدد معاملات مفتوح', tags:'variadic args معاملات ... 4.5 دالة',
+ desc:'من Godot 4.5: النقاط الثلاث تجمع كل القيم الإضافية في مصفوفة.',
+ c:`func log_all(prefix: String, ...parts: Array) -> void:
+    print(prefix, " ", parts)   # parts مصفوفة فيها كل القيم
+
+log_all("[HUD]", "hp", 3, "coins", 12)`,
+ note:'المعامل ذو النقاط الثلاث يكون آخر المعاملات دائماً.'},
+{id:'gd-typed-dict', cat:'gd', title:'القواميس ذات النوع', tags:'dictionary typed قاموس نوع 4.4',
+ desc:'من Godot 4.4: تحدد نوع المفتاح ونوع القيمة، فيكشف المحرر الأخطاء ويكمل الكود.',
+ c:`var prices: Dictionary[String, int] = {
+    "sword": 120,
+    "shield": 80,
+}
+var spawn_points: Dictionary[StringName, Vector2] = {}
+
+prices["bow"] = 95        # صحيح
+# prices["bow"] = "95"    # خطأ: القيمة يجب أن تكون int`},
+{id:'gd-tool-button', cat:'gd', title:'زر في Inspector', tags:'export_tool_button tool زر محرر 4.4',
+ desc:'من Godot 4.4: زر يظهر في Inspector ويشغّل دالة داخل المحرر.',
+ c:`@tool
+extends Node2D
+
+@export_tool_button("رتّب الأعداء", "Sort")
+var sort_action := arrange
+
+func arrange() -> void:
+    for i in get_child_count():
+        get_child(i).position = Vector2(i * 64, 0)`,
+ note:'السكربت يحتاج <code>@tool</code> ليعمل داخل المحرر.'},
+{id:'gd-duplicate-deep', cat:'gd', title:'نسخ عميق للموارد', tags:'duplicate_deep duplicate resource نسخ 4.5',
+ desc:'من Godot 4.5: ينسخ المورد وما بداخله من موارد ومصفوفات، فلا يشترك نسخان في نفس البيانات.',
+ c:`var my_data := base_data.duplicate_deep()
+my_data.stats.speed = 200   # لا يغيّر base_data`},
+{id:'snip-tween-await', cat:'snip', title:'Tween ينتظر إشارة', tags:'tween_await tween await إشارة 4.7 animation',
+ desc:'من Godot 4.7: السلسلة تتوقف حتى تصل إشارة ثم تكمل.',
+ c:`var t := create_tween()
+t.tween_property(door, "position:y", door.position.y - 64, 0.4)
+t.tween_callback(door_anim.play.bind("open"))
+t.tween_await(door_anim.animation_finished)
+t.tween_callback(func(): door_label.text = "مفتوح")`},
+{id:'n-joystick', cat:'nodes', title:'VirtualJoystick', group:'واجهة', lesson:'u7l3', tags:'joystick عصا لمس هاتف touch 4.7',
+ desc:'من Godot 4.7: عصا تحكم جاهزة للهاتف تضغط أفعال Input Map بنفسها.',
+ props:[['joystick_mode','Fixed ثابتة، Dynamic حيث تلمس، Following تلحق الإصبع'],['visibility_mode','Always أو When Touched'],['action_left / right / up / down','الأفعال التي تضغطها (افتراضياً ui_*)'],['deadzone_ratio','منطقة ميتة حتى لا تتحرك من لمسة خفيفة']],
+ signals:[['pressed / released','بدأ اللمس أو انتهى'],['tapped','نقرة سريعة'],['flicked','سحبة سريعة']]},
+{id:'n-foldable', cat:'nodes', title:'FoldableContainer', group:'واجهة', lesson:'u6l1', tags:'foldable طي حاوية قائمة 4.5',
+ desc:'من Godot 4.5: حاوية بعنوان تنطوي وتنفتح عند الضغط، مناسبة للإعدادات الطويلة.',
+ props:[['title','العنوان الظاهر'],['folded','هل هي مطوية الآن']],
+ signals:[['folding_changed(is_folded)','انطوت أو انفتحت']]},
+{id:'t-uid', cat:'terms', title:'UID', ar:'معرّف ثابت للملف', tags:'uid ملف .uid 4.4', desc:'من Godot 4.4 لكل سكربت ملف .uid بجانبه يحفظ معرّفه، فلا تنكسر الروابط إذا نقلت الملف. ارفعه مع المشروع في git.'},
+
 /* ---------------- العُقد ---------------- */
 {id:'n-node2d', cat:'nodes', title:'Node2D', group:'2D', lesson:'u1l3', tags:'أساس 2d position rotation scale',
  desc:'أساس كل شيء في عالم 2D: موقع ودوران وحجم.',
@@ -4819,365 +4975,1297 @@ add_child.call_deferred(explosion)`},
 ];
 
 /* ======================================================
-   رسوم توضيحية للدروس: SVG مرسومة يدوياً، تتبع ألوان السمة
-   وتعمل بدون إنترنت. FIG_AT يحدد مكان كل رسم داخل الدرس
-   (بعد الكتلة رقم at، بدون تغيير ترقيم الكتل الأصلية).
+   أدوات الرسوم التوضيحية (الإصدار 2)
+   كل دالة ترجع نص SVG. الألوان كلها أصناف CSS تتبع السمة
+   (داكن/فاتح)، فلا تكتب ألواناً ثابتة داخل الرسوم.
+   مساحة الرسم: عرض 360 (w) وارتفاع h. الخط الأساسي 13px للعناوين
+   و11.5px للشرح، حتى يُقرأ على هاتف بعرض 360.
+   الحركة: SMIL فقط (animate / animateMotion)، وأول إطار (t=0)
+   يجب أن يُظهر الرسم كاملاً لأنه ما يراه من أوقف الحركة.
    ====================================================== */
-const FIG_H = (() => {
-  const B = (x, y, w, h, c = 'fr', r = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
-  const T = (x, y, s, c = 'ft', a = 'middle') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
-  const L = (x1, y1, x2, y2, c = 'fln', m = 'fa') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${m ? ` marker-end="url(#${m})"` : ''}/>`;
-  const P = (d, c = 'fln', m = '') => `<path d="${d}" class="${c}"${m ? ` marker-end="url(#${m})"` : ''}/>`;
-  const C = (x, y, r, c = 'fn') => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
-  return {B, T, L, P, C};
+const FK = (() => {
+  const at = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== false && v !== '').map(([k, v]) => ` ${k}="${v}"`).join('');
+  const el = (tag, attrs, kids) => kids ? `<${tag}${at(attrs)}>${kids}</${tag}>` : `<${tag}${at(attrs)}/>`;
+  const AR = /[؀-ۿ]/;
+  /* عرض تقريبي للنص بالبكسل: يكفي لحساب عرض الحبوب والبطاقات */
+  const tw = (s, size = 11.5, mono = false) => {
+    s = String(s).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, 'x');
+    let w = 0;
+    for (const ch of s) w += mono ? 0.6 : ch === ' ' ? 0.28 : AR.test(ch) ? 0.6 : /[A-Z]/.test(ch) ? 0.64 : /[a-z0-9_]/.test(ch) ? 0.54 : 0.5;
+    return w * size;
+  };
+  const T = {n: 'N', s: 'S', g: 'G', k: 'K', p: 'P'};
+
+  /* ---------- أساسيات ---------- */
+  const rect = (x, y, w, h, c = 'k-surf', r = 10, kids = '', ex = {}) => el('rect', {x, y, width: w, height: h, rx: r, class: c, ...ex}, kids);
+  /* بطاقة بظل ناعم. tone: surf | n | s | g | k | p | N | S | G | K (الكبيرة = لون مصمت) */
+  const card = (x, y, w, h, tone = 'surf', r = 12, kids = '', ex = {}) => rect(x, y, w, h, `k-${tone} k-sh`, r, kids, ex);
+  /* النص العربي يُكتب باتجاه rtl، ونقلب المرساة حتى تبقى start = يسار الحرف الأول هندسياً كما في النص اللاتيني */
+  const FLIP = {start: 'end', end: 'start', middle: 'middle'};
+  const text = (x, y, s, c = 'k-t', anchor = 'middle', kids = '', ex = {}) => !ex.direction && AR.test(String(s).replace(/<[^>]+>/g, ''))
+    ? el('text', {x, y, class: c, 'text-anchor': FLIP[anchor], direction: 'rtl', ...ex}, s + kids)
+    : el('text', {x, y, class: c, 'text-anchor': anchor, ...ex}, s + kids);
+  const circle = (x, y, r, c = 'k-N', kids = '', ex = {}) => el('circle', {cx: x, cy: y, r, class: c, ...ex}, kids);
+  const line = (x1, y1, x2, y2, c = 'k-lN', m = 'fa', kids = '', ex = {}) => el('line', {x1, y1, x2, y2, class: c, 'marker-end': m ? `url(#${m})` : '', ...ex}, kids);
+  const path = (d, c = 'k-lN', m = '', kids = '', ex = {}) => el('path', {d, class: c, 'marker-end': m ? `url(#${m})` : '', ...ex}, kids);
+  const g = (kids, ex = {}) => el('g', ex, kids);
+  const move = (x, y, kids) => g(kids, {transform: `translate(${x} ${y})`});
+  /* سهم بلون الدرجة: n s g k، مع خيار انحناء وحركة تدفق */
+  const MK = {n: 'fa', s: 'fs', g: 'fg', k: 'fk', p: 'fp', m: 'fm'};
+  const arrow = (x1, y1, x2, y2, tone = 'n', o = {}) => {
+    const c = `k-l${T[tone] || 'N'}${o.dash ? ' k-dash' : ''}${o.flow ? ' k-flow' : ''}`;
+    if (o.bend) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+      const cx = mx - dy / L * o.bend, cy = my + dx / L * o.bend;
+      return path(`M${x1} ${y1} Q${r1(cx)} ${r1(cy)} ${x2} ${y2}`, c, o.head === false ? '' : MK[tone]);
+    }
+    return line(x1, y1, x2, y2, c, o.head === false ? '' : MK[tone]);
+  };
+  const r1 = v => Math.round(v * 10) / 10;
+
+  /* ---------- نصوص جاهزة ---------- */
+  /* حبة نصية تتمركز عند x. tone: n s g k p surf. mono للكود */
+  const pill = (x, y, s, tone = 'surf', o = {}) => {
+    const size = o.size || 11.5, real = size === 11.5 ? 11.5 : Math.round(size) === 10 ? 10.5 : Math.round(size), mono = !!o.mono, w = o.w || Math.round(tw(s, real, mono) * (o.bold ? 1.08 : 1) + (o.pad || 18)), h = o.h || 22;
+    const tc = (mono ? 'k-tc' : 'k-ts k-ink') + (o.bold ? ' k-b' : '') + (size !== 11.5 ? ` k-z${Math.round(size)}` : '');
+    return rect(x - w / 2, y - h / 2, w, h, `k-${tone}`, h / 2) + text(x, y + 4, s, tc);
+  };
+  const code = (x, y, s, tone = 'surf', o = {}) => pill(x, y, s, tone, {...o, mono: true});
+  /* رقم داخل دائرة للخطوات */
+  const num = (x, y, n, tone = 'N', r = 10) => circle(x, y, r, `k-${tone}`) + text(x, y + 4, n, 'k-tw k-z11');
+  /* عنوان وشرح تحته داخل بطاقة */
+  const label = (x, y, title, sub, anchor = 'middle') => text(x, y, title, 'k-t', anchor) + (sub ? text(x, y + 15, sub, 'k-ts', anchor) : '');
+
+  /* ---------- عُقد Godot ---------- */
+  /* ألوان أيقونات Godot الحقيقية: 2D أزرق، واجهة أخضر، 3D أحمر، عقدة رمادي */
+  const KIND = {'2d': 'k-i2', ui: 'k-iu', '3d': 'k-i3', node: 'k-in', res: 'k-ir', anim: 'k-ia', audio: 'k-iau'};
+  const gicon = (x, y, kind = '2d', s = 12) => {
+    const c = KIND[kind] || KIND.node;
+    if (kind === 'ui') return rect(x - s / 2, y - s / 2, s, s, c, 3);
+    if (kind === '3d') return path(`M${x} ${y - s / 2} L${x + s / 2} ${y - s / 4} L${x + s / 2} ${y + s / 4} L${x} ${y + s / 2} L${x - s / 2} ${y + s / 4} L${x - s / 2} ${y - s / 4} Z`, c);
+    if (kind === 'res') return path(`M${x - s / 2 + 2} ${y - s / 2} h${s - 5} l3 3 v${s - 3} h${-s + 2} Z`, c);
+    if (kind === 'node') return circle(x, y, s / 2 - 1, c);
+    return circle(x, y, s / 2, c) + circle(x, y, s / 5, 'k-ihole');
+  };
+  /* بطاقة عقدة: اسم بالخط البرمجي + أيقونة النوع. sel يبرزها */
+  const gnode = (x, y, name, kind = '2d', o = {}) => {
+    const w = o.w || Math.max(96, Math.round(tw(name, 11.5, true) + 40)), h = o.h || 26;
+    return card(x, y, w, h, o.sel ? 'n' : (o.tone || 'surf'), 8) + gicon(x + 14, y + h / 2, kind) + text(x + 26, y + h / 2 + 4, name, 'k-tc', 'start') +
+      (o.tag ? text(x + w - 8, y + h / 2 + 4, o.tag, 'k-ts k-z10', 'end') : '');
+  };
+  /* شجرة مشهد: rows = [[name, kind, depth, {sel, tag}], ...] */
+  const tree = (x, y, rows, o = {}) => {
+    const gap = o.gap || 32, ind = o.ind || 22, w = o.w;
+    let s = '';
+    rows.forEach(([n, k, d = 0, ro = {}], i) => {
+      const yy = y + i * gap;
+      if (d > 0) {
+        let p = i - 1; while (p >= 0 && (rows[p][2] || 0) >= d) p--;
+        const px = x + (d - 1) * ind + 14, py = y + p * gap + 26;
+        s += path(`M${px} ${py} V${yy + 13} H${x + d * ind}`, 'k-ln');
+      }
+      s += gnode(x + d * ind, yy, n, k, {w: w ? w - d * ind : undefined, ...ro});
+    });
+    return s;
+  };
+
+  /* ---------- إطارات ---------- */
+  /* نافذة محرر بشريط عنوان */
+  const win = (x, y, w, h, title = '', o = {}) => card(x, y, w, h, o.tone || 'surf', 12) +
+    path(`M${x} ${y + 22} H${x + w}`, 'k-ln') + circle(x + 12, y + 11, 3.5, 'k-K') + circle(x + 23, y + 11, 3.5, 'k-S') + circle(x + 34, y + 11, 3.5, 'k-G') +
+    (title ? text(x + w / 2, y + 15, title, 'k-ts k-z10') : '');
+  /* هاتف بشاشة. يرجع إطاراً فقط، والمحتوى يُرسم فوقه */
+  const phone = (x, y, w, h, o = {}) => rect(x, y, w, h, 'k-phone k-sh', o.r || 16) + rect(x + 5, y + 5, w - 10, h - 10, o.screen || 'k-screen', (o.r || 16) - 5) +
+    rect(x + w / 2 - 14, y + 7, 28, 5, 'k-notch', 2.5);
+  /* لوحة كود: lines = ['func _ready():', '    print(1)'] */
+  const codebox = (x, y, w, lines, o = {}) => {
+    const lh = o.lh || 17, h = o.h || lines.length * lh + 14;
+    let s = rect(x, y, w, h, 'k-code k-sh', 10) + (o.under || '');
+    lines.forEach((ln, i) => {
+      const hl = o.hl && o.hl.includes(i);
+      if (hl) s += rect(x + 4, y + 7 + i * lh, w - 8, lh, 'k-hl', 4);
+      s += text(x + 12, y + 7 + i * lh + lh - 5, ln.replace(/ /g, '\u00a0'), 'k-tc k-codeink' + (o.z ? ' k-z' + o.z : ''), 'start', '', {direction: 'ltr'});
+    });
+    return s;
+  };
+
+  /* ---------- حركة ---------- */
+  const SPL = '.42 0 .58 1';
+  /* animate بتسهيل ناعم. values = 'a;b;a' */
+  const ani = (attr, values, dur, o = {}) => {
+    const n = values.split(';').length;
+    const ease = o.ease !== false && n > 1;
+    const kt = o.kt || (ease ? Array.from({length: n}, (_, i) => r1(i / (n - 1) * 1000) / 1000).join(';') : undefined);
+    return el('animate', {attributeName: attr, values, dur: dur + 's', begin: o.begin || '0s', repeatCount: o.rep || 'indefinite', fill: o.fill,
+      calcMode: ease ? 'spline' : o.calc, keyTimes: kt, keySplines: ease ? Array(n - 1).fill(o.spline || SPL).join(';') : undefined});
+  };
+  /* حركة على مسار */
+  const along = (d, dur, o = {}) => el('animateMotion', {path: d, dur: dur + 's', begin: o.begin || '0s', repeatCount: o.rep || 'indefinite', rotate: o.rotate,
+    keyPoints: o.kp, keyTimes: o.kt, calcMode: o.kp ? 'linear' : o.calc});
+  /* نقطة تتحرك على مسار (تُرسم في بداية المسار عند t=0) */
+  const runner = (d, dur, tone = 'S', r = 5, o = {}) => circle(0, 0, r, `k-${tone}${o.glow ? ' k-glow' : ''}`, along(d, dur, o));
+  /* حلقة نبض حول نقطة */
+  const pulse = (x, y, r, tone = 'S', dur = 1.8, begin = '0s') => circle(x, y, r, `k-l${tone}`, ani('r', `${r};${r + 14}`, dur, {begin, ease: false}) + ani('opacity', '0.9;0', dur, {begin, ease: false}));
+
+  return {at, el, tw, rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse, r1};
 })();
 
-const FIGS = (() => {
-  const {B, T, L, P, C} = FIG_H;
-  const node = (x, y, name, type, c = 'fr') => B(x, y, 112, 22, c, 6) + T(x + 8, y + 15, name, 'ft fc s11', 'start') + (type ? T(x + 106, y + 15, type, 'fm fc', 'end') : '');
+/* ======================================================
+   رسوم توضيحية للدروس (لإصدار Godot 4.7): SVG متحركة بـ SMIL،
+   تتبع ألوان السمة الداكنة والفاتحة وتعمل بدون إنترنت.
+   FIGS[name] = {w, h, cap, svg}، وFIG_AT[lessonId] = [[name, at]]
+   حيث at رقم كتلة أو نص منها، فيُدرج الرسم بعدها.
+   الرسوم نفسها في figs_*.js وتُبنى بأدوات figkit.js.
+   ====================================================== */
+const FIGS = {};
+const FIG_AT = {};
+
+/* رسوم الوحدة 1: البداية مع Godot */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse} = FK;
   const F = {};
 
-  F.editor = {h:222, cap:'واجهة محرر Godot: خمس مناطق ستستخدمها كل يوم', svg:
-    B(0, 0, 340, 222, 'fb', 12) +
-    B(8, 8, 324, 22, 'fr', 6) + T(16, 23, 'Scene  Project  Debug', 'fm fc', 'start') +
-    B(128, 12, 26, 14, 'fnt', 4) + T(141, 23, '2D', 'fm fc') + T(166, 23, '3D', 'fm fc') + T(194, 23, 'Script', 'fm fc') +
-    `<path d="M292 13 l9 6 l-9 6z" class="fs"/><rect x="307" y="13" width="4" height="12" class="fm2"/><rect x="314" y="13" width="4" height="12" class="fm2"/>` +
-    B(8, 36, 80, 88, 'fnt') + T(48, 52, 'المشهد', 'ft') + T(48, 64, 'Scene', 'fm fc') +
-    B(16, 72, 60, 10, 'fr', 3) + B(24, 86, 52, 10, 'fr', 3) + B(24, 100, 52, 10, 'fr', 3) +
-    B(8, 130, 80, 84, 'fgt') + T(48, 146, 'الملفات', 'ft') + T(48, 158, 'FileSystem', 'fm fc') +
-    T(16, 176, 'res://', 'fm fc', 'start') + T(22, 190, 'player.tscn', 'fm fc', 'start') + T(22, 204, 'icon.svg', 'fm fc', 'start') +
-    B(94, 36, 166, 132, 'fr') + `<rect x="120" y="60" width="114" height="84" class="fl fd"/>` + B(165, 92, 22, 22, 'fs', 4) +
-    T(177, 158, 'منطقة العرض  Viewport', 'fm') +
-    B(94, 174, 166, 40, 'fr') + T(177, 190, 'المخرجات', 'ft') + T(177, 204, 'Output: print() هنا', 'fm fc') +
-    B(266, 36, 66, 178, 'fst') + T(299, 52, 'المفتش', 'ft') + T(299, 64, 'Inspector', 'fm fc') +
-    B(274, 74, 50, 9, 'fr', 3) + B(274, 89, 50, 9, 'fr', 3) + B(274, 104, 50, 9, 'fr', 3) + B(274, 119, 50, 9, 'fr', 3) +
-    ''};
+  /* u1l1: مشروع واحد يصدّر لكل المنصات */
+  F.overview = {w: 360, h: 214, cap: 'تبني اللعبة مرة واحدة في Godot، ثم تصدّرها لكل منصة من نفس المشروع', svg: (() => {
+    const P = [['أندرويد', 34, 'g'], ['iOS', 74, 'surf'], ['ويندوز', 114, 'surf'], ['لينكس', 154, 'surf'], ['الويب', 194, 'n']];
+    let s = card(16, 44, 136, 126, 'n', 16) +
+      text(84, 68, 'مشروعك', 'k-t') + text(84, 84, 'project.godot', 'k-tc k-z10') +
+      gnode(30, 96, 'Main', '2d', {w: 108, h: 22}) + gnode(42, 122, 'Player', '2d', {w: 96, h: 22}) +
+      pill(84, 194, 'مجاني ومفتوح المصدر MIT', 'g', {bold: true});
+    P.forEach(([n, y, t], i) => {
+      const y0 = 80 + i * 13, d = `M152 ${y0} C196 ${y0} 196 ${y} 236 ${y}`;
+      s += path(d, 'k-lN k-flow', 'fa') +
+        card(240, y - 14, 104, 28, t, 14) + text(292, y + 5, n, 'k-t k-z12') +
+        circle(0, 0, 3.5, 'k-S k-glow', along(d, 2.4, {begin: -(i * 0.45) + 's'}));
+    });
+    return s;
+  })()};
 
-  F.tree = {h:200, cap:'مشهد اللاعب يُصمَّم مرة، ثم يُضاف كنسخة داخل مشهد المرحلة', svg:
-    T(70, 14, 'player.tscn', 'fm fc') +
-    node(14, 22, 'Player', 'Body2D', 'fnt') + P('M24 44 v14 h8 M24 44 v40 h8 M24 44 v66 h8', 'fl') +
-    node(32, 48, 'Sprite2D', '') + node(32, 74, 'Collision', '') + node(32, 100, 'Camera2D', '') +
-    T(262, 14, 'level.tscn', 'fm fc') +
-    node(206, 22, 'Level', 'Node2D', 'fgt') + P('M216 44 v14 h8 M216 44 v40 h8 M216 44 v66 h8 M216 44 v92 h8', 'fl') +
-    node(224, 48, 'TileMapLayer', '') + node(224, 74, 'Player', '▣', 'fnt') + node(224, 100, 'Enemy', '▣', 'fkt') + node(224, 126, 'Enemy', '▣', 'fkt') +
-    P('M128 33 C170 33 176 85 220 85', 'fls fd', 'fs') + T(178, 52, 'نسخة', 'ft cs') +
-    T(170, 178, 'كل مشهد شجرة عُقد، والمشاهد تتداخل داخل بعضها', 'fm') };
+  /* u1l2: إنشاء مشروع جديد واختيار طريقة الرسم */
+  F.newproj = {w: 360, h: 236, cap: 'نافذة إنشاء مشروع جديد: الاسم، المجلد، ثم Compatibility لأنه الأضمن على الهواتف', svg: (() => {
+    const opts = [['Forward+', 'حواسيب قوية', 124], ['Mobile', 'هواتف حديثة', 150], ['Compatibility', 'كل الأجهزة والويب', 176]];
+    let s = win(14, 10, 332, 216, 'Create New Project') +
+      num(330, 50, '1') + text(316, 54, 'الاسم', 'k-ts', 'end') + rect(28, 40, 210, 22, 'k-bg', 6) + text(38, 55, 'my_first_game', 'k-tc', 'start') +
+      num(330, 82, '2') + text(316, 86, 'المجلد', 'k-ts', 'end') + rect(28, 72, 210, 22, 'k-bg', 6) + text(38, 87, '~/games/my_first_game', 'k-tc k-z10', 'start') +
+      num(330, 114, '3') + text(316, 118, 'Renderer', 'k-ts', 'end');
+    opts.forEach(([n, d, y], i) => {
+      const on = i === 2;
+      s += circle(40, y, 6, on ? 'k-lG' : 'k-ln') + (on ? circle(40, y, 3, 'k-G') : '') +
+        text(54, y + 4, n, on ? 'k-tc k-cG' : 'k-tc', 'start') + text(230, y + 4, d, 'k-ts k-z11', 'end');
+    });
+    s += rect(24, 164, 230, 24, 'k-g', 8, '', {opacity: .35}) +
+      num(330, 206, '4') + card(176, 194, 132, 24, 'N', 8) + text(242, 210, 'Create &amp; Edit', 'k-tw') +
+      pulse(242, 206, 10, 'G', 2, '1.2s');
+    return s;
+  })()};
 
-  F.coords = {h:190, cap:'في Godot يبدأ الإحداثي من أعلى اليسار، والمحور y يزيد للأسفل', svg:
-    B(20, 14, 300, 160, 'fr', 4) +
-    L(20, 14, 316, 14, 'flr') + T(306, 30, 'x', 'ft fc') + L(20, 14, 20, 170, 'flr') + T(32, 166, 'y', 'ft fc') +
-    C(20, 14, 4, 'fg') + T(28, 30, '(0, 0)', 'fm fc', 'start') +
-    `<line x1="20" y1="104" x2="210" y2="104" class="fl fd"/><line x1="210" y1="14" x2="210" y2="104" class="fl fd"/>` +
-    C(210, 104, 6, 'fs') + T(200, 124, 'position = (190, 90)', 'ft fc s11', 'end') +
-    L(210, 104, 260, 104, 'fln') + T(262, 96, '+x', 'fm fc', 'start') + L(210, 104, 210, 150, 'fln') + T(218, 152, '+y للأسفل', 'fm', 'start')};
+  /* u1l3: واجهة المحرر (Godot 4.6+ بالسمة Modern) */
+  F.editor = {w: 360, h: 250, cap: 'محرر Godot 4.7: المشهد والملفات يساراً، العرض في الوسط، المفتش يميناً، والمخرجات أسفل', svg: (() => {
+    const zones = [
+      [8, 40, 84, 96, 'n', 'المشهد', 'Scene'],
+      [8, 142, 84, 100, 'g', 'الملفات', 'FileSystem'],
+      [98, 40, 172, 140, 's', 'العرض', 'Viewport'],
+      [98, 186, 172, 56, 'p', 'المخرجات', 'Output'],
+      [276, 40, 76, 202, 'k', 'المفتش', 'Inspector']];
+    let s = rect(0, 0, 360, 250, 'k-bg', 14) + rect(8, 8, 344, 26, 'k-surf', 8) +
+      text(16, 25, 'Scene Project', 'k-ts k-z10', 'start');
+    [['2D', 116, 1], ['3D', 142], ['Script', 174], ['Game', 212], ['AssetStore', 262]].forEach(([n, x, on]) =>
+      s += (on ? rect(x - 14, 13, 28, 16, 'k-N', 5) : '') + text(x, 25, n, on ? 'k-tw k-z10' : 'k-ts k-z10'));
+    s += path('M318 15 l9 6 l-9 6z', 'k-G') + rect(333, 15, 4, 12, 'k-M', 1) + rect(340, 15, 4, 12, 'k-M', 1);
+    zones.forEach(([x, y, w, h, t, ar, en], i) => {
+      s += rect(x, y, w, h, `k-${t}`, 8, ani('opacity', '1;1;.55;1', 7.5, {begin: (i * 1.5) + 's', kt: '0;.2;.6;1'}));
+      s += text(x + w / 2, y + 18, ar, 'k-t k-z12') + text(x + w / 2, y + 32, en, 'k-tc k-z10');
+    });
+    s += gnode(14, 84, 'Player', '2d', {w: 72, h: 20}) + gnode(20, 108, 'Sprite', '2d', {w: 66, h: 20}) +
+      text(16, 192, 'res://', 'k-tc k-z10', 'start') + text(20, 210, 'player.tscn', 'k-tc k-z10', 'start') + text(20, 228, 'icon.svg', 'k-tc k-z10', 'start') +
+      rect(150, 92, 68, 56, 'k-ghost', 4) + rect(172, 108, 24, 24, 'k-S', 5) +
+      text(184, 232, 'print() تظهر هنا', 'k-ts k-z10') +
+      [84, 102, 120, 138, 156].map(y => rect(284, y, 60, 10, 'k-surf', 3)).join('');
+    return s;
+  })()};
 
-  F.vars = {h:150, cap:'المتغير صندوق له اسم ونوع وقيمة', svg:
-    [['health', 'int', '100', 'fnt', 10], ['speed', 'float', '250.0', 'fgt', 180], ['player_name', 'String', '"علوش"', 'fst', 10], ['is_alive', 'bool', 'true', 'fkt', 180]].map(([n, t, v, c, x], i) => {
-      const y = i < 2 ? 14 : 80;
-      return B(x, y, 150, 56, c, 10) + T(x + 75, y + 20, n, 'ft fc') + T(x + 75, y + 34, ': ' + t, 'fm fc') + T(x + 75, y + 50, v, 'ft s13');
-    }).join('')};
+  /* u1l4: المشهد يُصمَّم مرة ثم يُستخدم كنسخ */
+  F.tree = {w: 360, h: 214, cap: 'مشهد اللاعب يُصمَّم مرة واحدة، ثم يُضاف كنسخة داخل مشهد المرحلة', svg: (() => {
+    let s = text(82, 16, 'player.tscn', 'k-tc k-b') + text(270, 16, 'level.tscn', 'k-tc k-b') +
+      tree(8, 28, [['Player', '2d', 0, {sel: true}], ['Sprite2D', '2d', 1], ['Collision', '2d', 1], ['Camera2D', '2d', 1]], {w: 140, gap: 34}) +
+      tree(196, 28, [['Level', '2d', 0, {tag: 'Node2D'}], ['TileMapLayer', '2d', 1], ['Player', '2d', 1, {sel: true, tag: '▣'}], ['Enemy', '2d', 1, {tone: 'k', tag: '▣'}], ['Enemy', '2d', 1, {tone: 'k', tag: '▣'}]], {w: 152, gap: 34});
+    const d = 'M170 41 C190 41 190 109 214 109';
+    s += path(d, 'k-lS k-flow', 'fs') + pill(184, 70, 'نسخة', 's', {bold: true}) +
+      rect(-18, -8, 36, 16, 'k-n', 5, along(d, 2.6), {opacity: .9}) +
+      text(180, 204, 'كل مشهد شجرة عُقد، والمشاهد تتداخل داخل بعضها', 'k-ts');
+    return s;
+  })()};
 
-  F.collections = {h:178, cap:'المصفوفة مرتبة بأرقام تبدأ من 0، والقاموس يربط مفتاحاً بقيمة', svg:
-    T(170, 14, 'Array', 'fm fc') +
-    ['"سيف"', '"درع"', '"جرعة"', '"مفتاح"'].map((v, i) => B(30 + i * 72, 20, 66, 34, 'fnt', 6) + T(63 + i * 72, 42, v, 'ft s11') + T(63 + i * 72, 68, '[' + i + ']', 'fm fc')).join('') +
-    T(170, 96, 'Dictionary', 'fm fc') +
-    [['"name"', '"علوش"'], ['"level"', '3'], ['"coins"', '120']].map(([k, v], i) => B(40 + i * 92, 104, 84, 26, 'fst', 6) + T(82 + i * 92, 121, k, 'ft fc s11') + L(82 + i * 92, 130, 82 + i * 92, 142, 'fls', 'fs') + B(40 + i * 92, 146, 84, 24, 'fr', 6) + T(82 + i * 92, 162, v, 'ft s11')).join('')};
-
-  F.lifecycle = {h:196, cap:'ترتيب الدوال التي يستدعيها Godot تلقائياً في حياة العقدة', svg:
-    B(10, 14, 92, 28, 'fr') + T(56, 33, '_enter_tree()', 'ft fc s11') +
-    L(102, 28, 122, 28) +
-    B(124, 14, 92, 28, 'fgt') + T(170, 33, '_ready()', 'ft fc s11') + T(170, 56, 'مرة واحدة', 'fm') +
-    L(216, 28, 236, 28) +
-    B(238, 8, 94, 108, 'fnt', 12) + T(285, 26, 'كل إطار', 'ft') +
-    B(246, 36, 78, 24, 'fr', 6) + T(285, 52, '_process', 'ft fc s11') +
-    B(246, 66, 78, 24, 'fr', 6) + T(285, 82, '_physics_process', 'ft fc s10') +
-    T(285, 106, '60 مرة/ثانية', 'fm') +
-    P('M246 112 C200 150 370 150 330 104', 'fln', 'fa') +
-    L(285, 116, 285, 148, 'fl', 'fa') +
-    B(238, 152, 94, 28, 'fkt') + T(285, 171, '_exit_tree()', 'ft fc s11') +
-    T(110, 110, 'delta = الزمن منذ الإطار السابق', 'fm') + T(110, 128, 'اضرب به كل حركة', 'fm') +
-    `<circle r="4" class="fs"><animateMotion dur="1.6s" repeatCount="indefinite" path="M246 112 C200 150 370 150 330 104"/></circle>`};
-
-  F.inputmap = {h:176, cap:'فعل واحد في Input Map تربطه بأكثر من زر، والكود لا يتغير', svg:
-    [['Space', 20], ['W', 62], ['Gamepad A', 104], ['زر لمس', 146]].map(([k, y]) => B(12, y - 16, 92, 26, 'fr', 6) + T(58, y + 1, k, 'ft fc s11') + L(104, y - 3, 150, 88)).join('') +
-    B(152, 70, 72, 36, 'fst', 10) + T(188, 93, '"jump"', 'ft fc') +
-    L(224, 88, 244, 88) + B(246, 64, 88, 48, 'fnt', 10) + T(290, 84, 'Input.is_action', 'fm fc') + T(290, 98, '_pressed("jump")', 'fm fc')};
-
-  F.vectors = {h:186, cap:'بدون normalized تكون الحركة القطرية أسرع بنسبة 41٪', svg:
-    `<circle cx="90" cy="96" r="60" class="fl fd"/>` + C(90, 96, 4, 'fm2') +
-    L(90, 96, 150, 96) + L(90, 96, 90, 36) + L(90, 96, 150, 36, 'flc', 'fk') +
-    T(160, 100, '(1, 0)', 'fm fc', 'start') + T(96, 30, '(0, -1)', 'fm fc', 'start') + T(156, 30, 'الطول 1.41', 'ft s11 ck', 'start') +
-    `<circle cx="250" cy="96" r="60" class="fl fd"/>` + C(250, 96, 4, 'fm2') +
-    L(250, 96, 292, 54, 'flr', 'fg') + T(296, 48, 'الطول 1', 'ft s11 cg', 'start') +
-    T(90, 176, 'قبل', 'fm') + T(250, 176, 'بعد .normalized()', 'fm')};
-
-  F.layers = {h:178, cap:'Layer تعني أين أنا، وMask تعني ماذا أرى وأصطدم به', svg:
-    T(196, 16, '1 لاعب', 'fm') + T(244, 16, '2 أعداء', 'fm') + T(292, 16, '3 عملات', 'fm') +
-    [['اللاعب', 'Layer 1', [0, 1, 1], 'fnt', 40], ['العدو', 'Layer 2', [1, 0, 0], 'fkt', 92], ['العملة', 'Layer 3', [1, 0, 0], 'fst', 144]].map(([n, l, m, c, y]) =>
-      B(12, y - 18, 140, 34, c, 8) + T(110, y + 3, n, 'ft') + T(40, y + 3, l, 'fm fc') +
-      m.map((v, i) => `<rect x="${184 + i * 48}" y="${y - 12}" width="24" height="24" rx="6" class="${v ? 'fn' : 'fr'}"/>` + (v ? T(196 + i * 48, y + 5, '✓', 'ftw') : '')).join('')).join('') +
-    T(244, 174, 'Mask: ما يكشفه كل جسم', 'fm')};
-
-  F.jump = {h:186, cap:'القفزة: سرعة للأعلى تتناقص بفعل الجاذبية ثم تنعكس', svg:
-    `<line x1="10" y1="160" x2="330" y2="160" class="flr"/>` +
-    P('M40 160 Q170 -10 300 160', 'fln fd', '') +
-    L(40, 160, 70, 100, 'fls', 'fs') + T(48, 96, 'velocity.y = -420', 'fm fc', 'start') +
-    L(170, 75, 170, 110, 'flc', 'fk') + T(178, 104, 'gravity', 'fm fc', 'start') +
-    T(170, 66, 'السرعة = 0 في القمة', 'ft s11') +
-    L(286, 128, 298, 152, 'fls', 'fs') +
-    `<g><rect x="-9" y="-18" width="18" height="18" rx="4" class="fs"/><animateMotion dur="2.2s" repeatCount="indefinite" path="M40 160 Q170 -10 300 160" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".3 0 .7 1"/></g>`};
-
-  F.camera = {h:180, cap:'الكاميرا تتبع اللاعب، والحدود limit تمنعها من إظهار ما خارج المرحلة', svg:
-    B(8, 10, 324, 150, 'fr', 6) + T(170, 174, 'المرحلة كاملة', 'fm') +
-    `<rect x="40" y="128" width="260" height="10" class="fg"/><rect x="90" y="100" width="50" height="8" class="fg"/><rect x="210" y="84" width="60" height="8" class="fg"/>` +
-    `<g><rect x="0" y="0" width="120" height="86" rx="6" class="fl fln2"/><rect x="54" y="52" width="12" height="16" rx="3" class="fs"/>` +
-    `<animateTransform attributeName="transform" type="translate" values="30 50; 180 30; 30 50" dur="5s" repeatCount="indefinite"/></g>` +
-    L(8, 24, 26, 24, 'flc', '') + T(30, 28, 'limit_left', 'fm fc', 'start')};
-
-  F.signals = {h:184, cap:'الزر يرسل إشارة ولا يعرف من يستمع، وكل مستمع يقرر ماذا يفعل', svg:
-    B(12, 72, 92, 40, 'fst', 10) + T(58, 90, 'Button', 'ft fc') + T(58, 104, 'pressed', 'fm fc') +
-    [['Player', '_on_pressed()', 22, 'fnt'], ['HUD', 'update()', 78, 'fgt'], ['Sound', 'play()', 134, 'fkt']].map(([n, f, y, c], i) => {
-      const path = `M104 92 C150 92 160 ${y + 18} 214 ${y + 18}`;
-      return P(path, 'fl fd', 'fa') + B(216, y, 112, 36, c, 10) + T(272, y + 16, n, 'ft fc') + T(272, y + 29, f, 'fm fc') +
-        `<circle r="4" class="fs"><animateMotion dur="1.4s" begin="${i * 0.15}s" repeatCount="indefinite" path="${path}"/></circle>`;
-    }).join('') + T(150, 176, 'connect() يربط الإشارة بالدالة', 'fm')};
-
-  F.area = {h:170, cap:'Area2D تكشف دخول الجسم إلى منطقتها وترسل body_entered', svg:
-    `<circle cx="226" cy="86" r="52" class="fst fd"/>` + C(226, 86, 14, 'fs') + T(226, 91, '$', 'ftw') +
-    T(226, 160, 'Area2D', 'fm fc') +
-    `<g><rect x="-10" y="-14" width="20" height="28" rx="5" class="fn"/><animateTransform attributeName="transform" type="translate" values="40 86; 180 86; 180 86; 40 86" keyTimes="0;.45;.7;1" dur="3.4s" repeatCount="indefinite"/></g>` +
-    `<g class="fpop">` + B(96, 14, 120, 26, 'fgt', 13) + T(156, 31, 'body_entered(body)', 'ft fc s11') +
-    `<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.45;.7;.75" dur="3.4s" repeatCount="indefinite"/></g>`};
-
-  F.groups = {h:170, cap:'ضع الوسم مرة، ثم تعامل مع كل أفراد المجموعة بسطر واحد', svg:
-    [40, 120, 200, 280].map((x, i) => B(x - 32, 20, 64, 46, i < 3 ? 'fkt' : 'fr', 10) + T(x, 40, i < 3 ? 'Enemy' : 'Coin', 'ft fc s11') + (i < 3 ? B(x - 26, 48, 52, 14, 'fk', 7) + T(x, 59, 'enemies', 'ftw fc s9') : '')).join('') +
-    P('M40 66 v20 h160 v-20 M120 66 v20', 'flc', '') + L(120, 86, 120, 108, 'flc', 'fk') +
-    B(30, 110, 280, 40, 'fr', 10) + T(170, 128, 'get_tree().get_nodes_in_group("enemies")', 'fm fc') + T(170, 143, '= [Enemy, Enemy, Enemy]', 'ft fc s11')};
-
-  F.nodepath = {h:200, cap:'طرق الوصول لعقدة: مسار نسبي، اسم فريد، أو الأب', svg:
-    node(110, 12, 'Main', '') + P('M120 34 v14 h10 M120 34 v66 h10', 'fl') +
-    node(130, 40, 'Player', '', 'fnt') + P('M140 62 v14 h10 M140 62 v40 h10', 'fl') +
-    node(150, 70, 'Sprite2D', '') + node(150, 96, 'Weapon', '') +
-    node(130, 128, 'UI', '') + P('M140 150 v14 h10', 'fl') + node(150, 156, 'HealthBar', '%', 'fgt') +
-    T(20, 56, 'من Player:', 'ft s11', 'start') +
-    T(20, 82, '$Sprite2D', 'fm fc', 'start') + T(20, 108, '$Weapon', 'fm fc', 'start') +
-    T(20, 168, '%HealthBar', 'ft fc s11 cg', 'start') + T(20, 182, 'من أي مكان في المشهد', 'fm', 'start') +
-    T(20, 30, 'get_parent()', 'fm fc', 'start') + P('M150 51 C100 51 100 23 108 23', 'fls', 'fs')};
-
-  F.tilemap = {h:186, cap:'TileMapLayer شبكة خانات: local_to_map يحوّل الموقع إلى رقم خانة', svg:
-    Array.from({length: 6}, (_, r) => Array.from({length: 10}, (_, c) => `<rect x="${20 + c * 30}" y="${10 + r * 26}" width="30" height="26" class="${r === 5 || (r === 3 && c > 5 && c < 9) ? 'fg' : 'fcell'}"/>`).join('')).join('') +
-    T(35, 27, '0,0', 'fm fc s9') + T(65, 27, '1,0', 'fm fc s9') +
-    C(232, 88, 5, 'fs') + T(232, 72, 'position (220, 80)', 'fm fc') +
-    `<rect x="230" y="88" width="30" height="26" class="fls"/>` +
-    T(170, 182, 'local_to_map(Vector2(220, 80)) = (7, 3)', 'ft fc s11')};
-
-  F.instantiate = {h:176, cap:'ملف المشهد قالب، و instantiate يصنع منه نسخاً بلا حدود', svg:
-    B(12, 56, 92, 60, 'fst', 10) + T(58, 82, 'meteor.tscn', 'ft fc s11') + T(58, 98, 'PackedScene', 'fm fc') +
-    L(104, 86, 150, 86, 'fls', 'fs') + T(127, 76, 'instantiate()', 'fm fc') +
-    [30, 86, 142].map((y, i) => `<g>` + B(156 + i * 8, y - 14, 76, 30, 'fkt', 8) + T(194 + i * 8, y + 5, 'Meteor ' + (i + 1), 'ft fc s11') +
-      `<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${(i * 0.2).toFixed(2)};${(i * 0.2 + 0.15).toFixed(2)};1" dur="3s" repeatCount="indefinite"/></g>`).join('') +
-    L(256, 86, 290, 86, 'fln', 'fa') + B(292, 66, 44, 40, 'fgt', 8) + T(314, 84, 'add', 'ft fc s10') + T(314, 97, '_child', 'ft fc s10')};
-
-  F.timer = {h:150, cap:'Timer يرسل timeout كل wait_time ثانية، أو مرة واحدة إذا فعّلت one_shot', svg:
-    L(14, 70, 326, 70, 'fl', 'fa') + T(320, 90, 'الزمن', 'fm', 'end') +
-    [0, 1, 2, 3].map(i => `<line x1="${30 + i * 90}" y1="58" x2="${30 + i * 90}" y2="82" class="flc"/>` + (i ? T(30 + i * 90, 50, 'timeout', 'ft fc s11 ck') : T(30, 50, 'start()', 'ft fc s11'))).join('') +
-    T(75, 100, 'wait_time', 'fm fc') + T(165, 100, 'wait_time', 'fm fc') + T(255, 100, 'wait_time', 'fm fc') +
-    `<circle r="6" class="fs" cy="70"><animate attributeName="cx" values="30;300" dur="4.5s" repeatCount="indefinite"/></circle>` +
-    T(170, 134, 'مثالي لتوليد الأعداء وفترات التبريد', 'fm')};
-
-  F.anim = {h:150, cap:'الرسوم المتحركة إطارات تتبدل بسرعة، مثل دفتر الرسوم المتحرك', svg:
-    [0, 1, 2, 3].map(i => B(20 + i * 78, 18, 68, 68, i === 0 ? 'fnt' : 'fr', 8) +
-      `<rect x="${44 + i * 78}" y="${36 + (i % 2) * 4}" width="20" height="26" rx="5" class="fs"/><line x1="${48 + i * 78}" y1="${62 + (i % 2) * 4}" x2="${44 + i * 78 + (i % 2 ? 10 : -2)}" y2="80" class="fls"/><line x1="${60 + i * 78}" y1="${62 + (i % 2) * 4}" x2="${62 + i * 78 + (i % 2 ? -10 : 2)}" y2="80" class="fls"/>` +
-      T(54 + i * 78, 104, 'frame ' + i, 'fm fc')).join('') +
-    `<rect y="14" width="76" height="76" rx="10" class="fl fln2"><animate attributeName="x" values="16;94;172;250;16" keyTimes="0;.25;.5;.75;1" calcMode="discrete" dur="1.2s" repeatCount="indefinite"/></rect>` +
-    T(170, 136, 'play("run") يشغّل الإطارات بالترتيب', 'fm')};
-
-  F.easing = {h:184, cap:'Tween يغيّر القيمة بنعومة. شكل المنحنى يغيّر الإحساس', svg:
-    [['TRANS_LINEAR', 'ثابت', 34, 'spline', '0 0 1 1'], ['EASE_OUT', 'يتباطأ في النهاية', 84, 'spline', '.1 .8 .3 1'], ['TRANS_BACK', 'يتجاوز ثم يرتد', 134, 'spline', '.3 1.6 .5 1']].map(([n, d, y, cm, ks]) =>
-      T(14, y - 10, n, 'fm fc', 'start') + T(326, y - 10, d, 'fm', 'end') +
-      `<line x1="20" y1="${y + 6}" x2="320" y2="${y + 6}" class="fl"/><circle r="9" cy="${y + 6}" class="fs"><animate attributeName="cx" values="30;300" dur="1.6s" repeatCount="indefinite" calcMode="${cm}" keyTimes="0;1" keySplines="${ks}"/></circle>`).join('')};
-
-  F.containers = {h:210, cap:'الحاويات داخل بعضها: هامش، ثم توسيط، ثم ترتيب عمودي', svg:
-    B(100, 6, 140, 196, 'fr', 18) +
-    `<rect x="112" y="22" width="116" height="168" rx="8" class="fst fd"/>` + T(170, 36, 'MarginContainer', 'fm fc s9') +
-    `<rect x="120" y="44" width="100" height="140" rx="8" class="fgt fd"/>` + T(170, 58, 'CenterContainer', 'fm fc s9') +
-    `<rect x="128" y="70" width="84" height="100" rx="8" class="fnt"/>` + T(170, 82, 'VBoxContainer', 'fm fc s9') +
-    [92, 118, 144].map((y, i) => B(136, y, 68, 20, 'fn', 6) + T(170, y + 14, ['ابدأ', 'الإعدادات', 'خروج'][i], 'ftw s11')).join('') +
-    T(50, 100, 'الأزرار تترتب', 'fm') + T(50, 114, 'تلقائياً على', 'fm') + T(50, 128, 'أي حجم شاشة', 'fm')};
-
-  F.canvas = {h:190, cap:'CanvasLayer طبقة فوق اللعبة: العالم يتحرك مع الكاميرا والواجهة ثابتة', svg:
-    [['Layer 0: العالم', 'fgt', 120, 'يتحرك مع الكاميرا'], ['Layer 1: HUD', 'fnt', 76, 'ثابت دائماً'], ['Layer 2: قائمة الإيقاف', 'fst', 32, 'فوق الجميع']].map(([n, c, y, d]) =>
-      `<path d="M70 ${y + 30} l60 -26 h150 l-60 26z" class="${c}"/>` + T(186, y + 22, n, 'ft s11') + T(22, y + 24, d, 'fm', 'start')).join('') +
-    T(170, 182, 'الأكبر رقماً يُرسم فوق', 'fm')};
-
-  F.pause = {h:176, cap:'process_mode يحدد هل تعمل العقدة والشجرة متوقفة', svg:
-    T(214, 20, 'تعمل', 'fm') + T(296, 20, 'متوقفة', 'fm') +
-    T(214, 34, 'اللعبة', 'fm') + T(296, 34, 'paused', 'fm fc') +
-    [['PAUSABLE', 1, 0], ['WHEN_PAUSED', 0, 1], ['ALWAYS', 1, 1], ['DISABLED', 0, 0]].map(([n, a, b], i) => {
-      const y = 54 + i * 30;
-      return B(10, y - 16, 160, 26, i === 2 ? 'fnt' : 'fr', 6) + T(90, y + 1, n, 'ft fc s11') +
-        C(214, y - 3, 8, a ? 'fg' : 'fcell') + C(296, y - 3, 8, b ? 'fg' : 'fcell');
-    }).join('') + T(170, 172, 'قائمة الإيقاف تحتاج ALWAYS', 'fm')};
-
-  F.buses = {h:176, cap:'قنوات الصوت: كل قناة لها مستوى خاص، وكلها تصب في Master', svg:
-    [['Music', 40, 'fnt'], ['SFX', 128, 'fst']].map(([n, y, c]) => B(14, y - 22, 96, 44, c, 10) + T(62, y - 3, n, 'ft fc') +
-      `<rect x="26" y="${y + 6}" width="72" height="5" rx="2.5" class="fcell"/><circle cx="${n === 'Music' ? 56 : 84}" cy="${y + 8}" r="6" class="fs"/>` + L(110, y, 186, 84)).join('') +
-    B(188, 60, 84, 48, 'fgt', 10) + T(230, 88, 'Master', 'ft fc') + L(272, 84, 300, 84) +
-    `<path d="M304 74 h8 l12 -10 v40 l-12 -10 h-8z" class="fm2"/>` +
-    T(170, 168, 'AudioServer.set_bus_volume_db', 'fm fc')};
-
-  F.save = {h:190, cap:'الحفظ: قاموس ← نص JSON ← ملف في user://، والتحميل عكس ذلك', svg:
-    B(10, 30, 96, 74, 'fnt', 10) + T(58, 50, 'Dictionary', 'ft fc s11') + T(58, 68, '{"best": 1200,', 'fm fc') + T(58, 82, ' "level": 3}', 'fm fc') +
-    P('M106 56 H144', 'fls', 'fs') + T(126, 48, 'stringify', 'fm fc s9') +
-    B(146, 30, 70, 74, 'fr', 10) + T(181, 72, 'نص JSON', 'ft s11') +
-    P('M216 56 H252', 'fls', 'fs') + T(234, 48, 'store', 'fm fc s9') +
-    `<path d="M256 26 h52 l18 18 v62 h-70z" class="fgt"/>` + T(290, 70, 'save', 'ft fc s11') + T(290, 84, '.json', 'ft fc s11') +
-    P('M252 92 H218', 'fln', 'fa') + P('M144 92 H108', 'fln', 'fa') + T(180, 124, 'parse_string ← get_file_as_string', 'fm fc') +
-    T(170, 160, 'user:// يبقى بعد إغلاق اللعبة، و res:// للقراءة فقط بعد التصدير', 'fm')};
-
-  F.resource = {h:180, cap:'مشهد واحد + ملفات بيانات مختلفة = أنواع كثيرة من الأعداء', svg:
-    [['small.tres', '200', 14, 'fnt'], ['big.tres', '90', 66, 'fkt'], ['gold.tres', '320', 118, 'fst']].map(([n, s, y, c], i) =>
-      B(12, y, 100, 44, c, 8) + T(62, y + 18, n, 'ft fc s11') + T(62, y + 34, 'speed: ' + s, 'fm fc') + L(112, y + 22, 160, 90)).join('') +
-    B(162, 66, 70, 48, 'fr', 10) + T(197, 86, 'meteor', 'ft fc s11') + T(197, 100, '.tscn', 'ft fc s11') +
-    L(232, 90, 262, 90) + [[296, 50, 8], [300, 92, 16], [296, 138, 10]].map(([x, y, r], i) => C(x, y, r, ['fn', 'fk', 'fs'][i])).join('')};
-
-  F.joystick = {h:186, cap:'عصا التحكم: المسافة من المركز تعطي الاتجاه والقوة من 0 إلى 1', svg:
-    `<circle cx="84" cy="92" r="72" class="fr"/><circle cx="84" cy="92" r="72" class="fl fd"/>` + C(84, 92, 4, 'fm2') +
-    `<g><line x1="84" y1="92" x2="0" y2="0" class="fls"><animate attributeName="x2" values="84;134;104;44;84" dur="4s" repeatCount="indefinite"/><animate attributeName="y2" values="92;60;140;100;92" dur="4s" repeatCount="indefinite"/></line>` +
-    `<circle r="24" class="fn"><animate attributeName="cx" values="84;134;104;44;84" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="92;60;140;100;92" dur="4s" repeatCount="indefinite"/></circle></g>` +
-    L(84, 92, 156, 92, 'fl', '') + T(130, 108, 'radius', 'fm fc') +
-    T(172, 60, 'offset = (pos - center)', 'fm fc', 'start') + T(172, 76, '.limit_length(radius)', 'fm fc', 'start') +
-    T(172, 108, 'direction = offset / radius', 'ft fc s10', 'start') + T(172, 128, 'إصبع آخر حر لزر القفز', 'fm', 'start')};
-
-  F.stretch = {h:200, cap:'expand يستغل المساحة الإضافية في الشاشات الطويلة بدل الأشرطة السوداء', svg:
-    B(40, 10, 100, 170, 'fr', 14) + `<rect x="48" y="18" width="84" height="22" class="fdark"/><rect x="48" y="150" width="84" height="22" class="fdark"/>` +
-    `<rect x="48" y="40" width="84" height="110" class="fnt"/>` + T(90, 100, 'keep', 'ft fc') + T(90, 194, 'أشرطة سوداء', 'fm') +
-    B(200, 10, 100, 170, 'fr', 14) + `<rect x="208" y="18" width="84" height="154" class="fgt"/><rect x="208" y="40" width="84" height="110" class="fl fd"/>` +
-    T(250, 100, 'expand', 'ft fc') + T(250, 194, 'مساحة أكبر مرئية', 'fm')};
-
-  F.export = {h:176, cap:'من المشروع إلى المتجر: APK للتجربة، و AAB موقّع للنشر', svg:
-    B(10, 66, 74, 40, 'fr', 10) + T(47, 90, 'المشروع', 'ft') +
-    L(84, 86, 110, 86) + B(112, 66, 74, 40, 'fnt', 10) + T(149, 84, 'Export', 'ft fc s11') + T(149, 98, 'Android', 'fm fc') +
-    P('M186 80 C206 80 206 36 226 36', 'fln', 'fa') + P('M186 92 C206 92 206 136 226 136', 'fls', 'fs') +
-    B(228, 18, 100, 36, 'fgt', 10) + T(278, 35, 'APK', 'ft fc') + T(278, 48, 'جرّبها على هاتفك', 'fm') +
-    B(228, 118, 100, 36, 'fst', 10) + T(278, 135, 'AAB + مفتاح', 'ft s11') + T(278, 148, 'Google Play', 'fm fc') +
-    T(170, 172, 'احفظ مفتاح التوقيع: بدونه لا تحديثات', 'fm')};
-
-  F.fsm = {h:206, cap:'آلة الحالات: الشخصية في حالة واحدة، وكل سهم شرط انتقال', svg:
-    B(14, 24, 86, 40, 'fnt', 10) + T(57, 48, 'Idle', 'ft fc') +
-    B(240, 24, 86, 40, 'fgt', 10) + T(283, 48, 'Run', 'ft fc') +
-    B(240, 124, 86, 40, 'fst', 10) + T(283, 148, 'Jump', 'ft fc') +
-    B(14, 124, 86, 40, 'fkt', 10) + T(57, 148, 'Fall', 'ft fc') +
-    L(102, 38, 236, 38) + T(169, 32, 'حركة', 'fm') +
-    L(238, 52, 104, 52) + T(169, 66, 'توقف', 'fm') +
-    L(283, 66, 283, 120) + T(290, 98, 'قفز', 'fm', 'start') +
-    L(102, 60, 238, 128) + T(176, 108, 'قفز', 'fm') +
-    L(238, 150, 104, 150) + T(169, 144, 'velocity.y > 0', 'fm fc') +
-    L(46, 122, 46, 68) + T(52, 98, 'is_on_floor', 'fm fc', 'start') +
-    `<rect width="94" height="48" rx="13" class="fls"><animate attributeName="x" values="10;236;236;10;10" keyTimes="0;0.25;0.5;0.75;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="20;20;120;120;20" keyTimes="0;0.25;0.5;0.75;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/></rect>` +
-    T(170, 194, 'الإطار الذهبي: الحالة النشطة الآن', 'fm')};
-
-  F.components = {h:200, cap:'المكوّنات: قطع صغيرة تضيفها لأي مشهد يحتاجها', svg:
-    [['Player', 14, 'fnt', ['Health', 'Hurtbox', 'Hitbox']], ['Bat', 126, 'fkt', ['Health', 'Hurtbox', 'Hitbox']], ['Box', 238, 'fst', ['Health', 'Hurtbox']]].map(([n, x, c, parts]) =>
-      B(x, 10, 88, 30, c, 8) + T(x + 44, 30, n, 'ft fc') +
-      parts.map((p, i) => P(`M${x + 12} 40 V${62 + i * 30} H${x + 20}`, 'fl') + B(x + 20, 50 + i * 30, 68, 24, ['fgt', 'fr', 'fr'][i], 6) + T(x + 54, 66 + i * 30, p, 'fm fc')).join('')
-    ).join('') +
-    T(170, 162, 'نفس HealthComponent في الثلاثة بلا تعديل', 'ft') +
-    T(170, 184, 'الوراثة لما "هو"، والمكوّنات لما "عنده"', 'fm')};
-
-  F.eventbus = {h:186, cap:'ناقل الأحداث: من يطلق لا يعرف من يستمع', svg:
-    B(14, 66, 74, 40, 'fst', 10) + T(51, 84, 'Coin', 'ft fc') + T(51, 98, 'emit', 'fm fc') +
-    P('M88 86 H118', 'fls', 'fs') +
-    B(120, 56, 96, 60, 'fnt', 12) + T(168, 80, 'Events', 'ft fc') + T(168, 96, 'Autoload', 'fm fc') +
-    [['HUD', 18, 'fgt'], ['Sound', 70, 'fr'], ['Achievements', 122, 'fr']].map(([n, y, c]) =>
-      L(216, 86, 244, y + 18) + B(246, y, 84, 36, c, 8) + T(288, y + 22, n, 'fm fc')).join('') +
-    `<circle r="5" class="fs"><animate attributeName="cx" values="88;118;216;244" dur="2.4s" repeatCount="indefinite"/><animate attributeName="cy" values="86;86;86;36" dur="2.4s" repeatCount="indefinite"/></circle>` +
-    T(170, 176, 'احذف HUD وستبقى العملة تعمل', 'fm')};
-
-  F.inherit = {h:196, cap:'الوراثة: ما يشترك فيه الأعداء في الأب، وما يميّز كل عدو في الابن', svg:
-    B(110, 10, 120, 58, 'fnt', 10) + T(170, 30, 'Enemy', 'ft fc') + T(170, 46, 'speed, damage', 'fm fc') + T(170, 60, 'move()  die()', 'fm fc') +
-    L(150, 70, 74, 104) + L(190, 70, 266, 104) +
-    B(14, 106, 120, 56, 'fkt', 10) + T(74, 126, 'Bat', 'ft fc') + T(74, 142, 'move(): موجة', 'fm') + T(74, 156, 'die(): super()', 'fm fc') +
-    B(206, 106, 120, 56, 'fgt', 10) + T(266, 126, 'Slime', 'ft fc') + T(266, 142, 'move(): قفز', 'fm') + T(266, 156, 'die(): ينقسم', 'fm') +
-    T(170, 188, 'extends Enemy: يرث كل شيء ويستبدل ما يريد', 'fm')};
-
-  F.frame = {h:180, cap:'ميزانية الإطار: 16.6 ملي ثانية لكل شيء لتحقق 60 إطاراً', svg:
-    T(170, 18, 'إطار سريع', 'ft') +
-    `<rect x="20" y="28" width="300" height="26" rx="6" class="fr"/>` +
-    `<rect x="20" y="28" width="90" height="26" rx="6" class="fnt"/>` + T(65, 46, 'كودك 5ms', 'fm') +
-    `<rect x="110" y="28" width="60" height="26" class="fgt"/>` + T(140, 46, 'فيزياء', 'fm') +
-    `<rect x="170" y="28" width="80" height="26" class="fst"/>` + T(210, 46, 'رسم', 'fm') +
-    L(320, 22, 320, 62, 'fls', '') + T(316, 76, '16.6ms', 'fm fc', 'end') +
-    T(170, 104, 'إطار بطيء: يتأخر ويظهر التقطّع', 'ft') +
-    `<rect x="20" y="114" width="300" height="26" rx="6" class="fr"/>` +
-    `<rect x="20" y="114" width="210" height="26" rx="6" class="fkt"/>` + T(125, 132, '400 عدو بلا حذف', 'fm') +
-    `<rect x="230" y="114" width="60" height="26" class="fgt"/><rect x="290" y="114" width="50" height="26" rx="6" class="fst"/>` +
-    L(320, 108, 320, 148, 'fls', '') + T(170, 170, 'الـ Profiler يخبرك أي جزء يأكل الوقت', 'fm')};
-
-  F.pool = {h:184, cap:'مسبح الكائنات: لا إنشاء ولا حذف أثناء اللعب، فقط إخفاء وإظهار', svg:
-    B(14, 20, 140, 112, 'fr', 12) + T(84, 40, 'BulletPool', 'ft fc') +
-    [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${28 + (i % 4) * 30}" y="${54 + Math.floor(i / 4) * 34}" width="22" height="22" rx="5" class="${i < 3 ? 'fs' : 'fl fd'}"/>`).join('') +
-    T(84, 150, 'المضيئة: مستخدمة الآن', 'fm') +
-    P('M156 60 C200 40 230 40 262 60', 'fls', 'fs') + T(210, 34, 'fire()', 'fm fc') +
-    P('M262 104 C230 124 200 124 158 104', 'fln', 'fa') + T(210, 138, 'deactivate()', 'fm fc') +
-    `<rect x="264" y="56" width="62" height="52" rx="10" class="fnt"/>` + T(295, 86, 'الشاشة', 'ft') +
-    `<circle r="6" class="fs"><animate attributeName="cx" values="270;320" dur="1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="82;82" dur="1.2s" repeatCount="indefinite"/></circle>` +
-    T(170, 176, 'خرجت الرصاصة؟ أعدها للمسبح بدل queue_free', 'fm')};
-
-  F.uv = {h:196, cap:'UV: موقع كل بكسل داخل الصورة من 0 إلى 1، والشيدر يعمل عليها كلها معاً', svg:
-    `<rect x="30" y="20" width="140" height="140" class="fr"/>` +
-    [1, 2, 3].map(i => `<line x1="${30 + i * 35}" y1="20" x2="${30 + i * 35}" y2="160" class="fl fd"/><line x1="30" y1="${20 + i * 35}" x2="170" y2="${20 + i * 35}" class="fl fd"/>`).join('') +
-    C(30, 20, 4, 'fg') + T(38, 14, '(0, 0)', 'fm fc', 'start') + C(170, 160, 4, 'fg') + T(176, 176, '(1, 1)', 'fm fc', 'start') +
-    C(135, 55, 6, 'fs') + T(135, 76, 'UV = (0.75, 0.25)', 'fm fc') +
-    `<rect x="30" y="20" width="140" height="6" class="fs" opacity=".55"><animate attributeName="y" values="20;154;20" dur="4s" repeatCount="indefinite"/></rect>` +
-    B(200, 44, 126, 92, 'fnt', 10) + T(263, 66, 'fragment()', 'ft fc') + T(263, 86, 'لكل بكسل:', 'fm') + T(263, 104, 'ما لونه؟', 'fm') + T(263, 124, 'COLOR = ...', 'fm fc') +
-    L(172, 90, 198, 90)};
-
-  F.juice = {h:186, cap:'ضربة واحدة، ستة ردود فعل: هذا ما يصنع الإحساس', svg:
-    C(170, 86, 26, 'fs') + T(170, 91, 'ضربة', 'ft') +
-    [['وميض', 0], ['هزة', 60], ['تجميد', 120], ['شرر', 180], ['صوت', 240], ['رقم يطير', 300]].map(([n, a]) => {
-      const r = a * Math.PI / 180, x = 170 + Math.cos(r) * 108, y = 86 + Math.sin(r) * 62;
-      return L(170 + Math.cos(r) * 30, 86 + Math.sin(r) * 30, x - Math.cos(r) * 32, y - Math.sin(r) * 14, 'fln', 'fa') + B(x - 32, y - 13, 64, 26, 'fgt', 8) + T(x, y + 5, n, 'fm');
-    }).join('') +
-    `<circle cx="170" cy="86" r="26" class="fls"><animate attributeName="r" values="26;40;26" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>`};
-
-  F.navpath = {h:190, cap:'المنطقة تحدد أين يمكن المشي، والوكيل يحسب الطريق حول العوائق', svg:
-    `<rect x="14" y="14" width="312" height="150" rx="10" class="fgt"/>` +
-    `<rect x="120" y="14" width="40" height="104" class="fdark"/><rect x="216" y="60" width="40" height="104" class="fdark"/>` +
-    C(48, 130, 10, 'fk') + T(48, 154, 'العدو', 'fm') + C(296, 40, 10, 'fn') + T(296, 66, 'اللاعب', 'fm') +
-    P('M48 130 L102 134 L178 134 L196 40 L272 40', 'fls fd', '') +
-    [[102, 134], [178, 134], [196, 40]].map(([x, y]) => C(x, y, 4, 'fs')).join('') +
-    `<circle r="6" class="fk"><animateMotion dur="5s" repeatCount="indefinite" path="M48 130 L102 134 L178 134 L196 40 L272 40"/></circle>` +
-    L(48, 130, 130, 70, 'flr fd', '') + T(84, 88, 'خط مستقيم', 'fm') +
-    T(170, 182, 'النقاط الذهبية: get_next_path_position', 'fm fc')};
-
-  F.vision = {h:190, cap:'ثلاثة شروط للرؤية: قريب، أمامه، ولا جدار بينهما', svg:
-    `<path d="M50 96 L250 30 A210 210 0 0 1 250 162 Z" class="fst" opacity=".55"/>` +
-    C(50, 96, 12, 'fk') + T(50, 124, 'الحارس', 'fm') + L(50, 96, 96, 96, 'fln', 'fa') +
-    `<rect x="160" y="40" width="22" height="46" class="fdark"/>` +
-    C(220, 66, 9, 'fn') + L(62, 92, 158, 70, 'fls', '') + T(232, 52, 'خلف جدار', 'fm', 'start') +
-    C(210, 132, 9, 'fg') + L(62, 100, 200, 130, 'fls', '') + T(222, 138, 'يراه', 'ft', 'start') +
-    C(310, 96, 9, 'fn') + T(300, 120, 'بعيد', 'fm') +
-    C(40, 40, 9, 'fn') + T(54, 44, 'خلفه', 'fm', 'start') +
-    T(170, 182, 'المسافة ثم الزاوية ثم الشعاع', 'fm')};
+  /* u1l5: نظام الإحداثيات */
+  F.coords = {w: 360, h: 214, cap: 'الإحداثي يبدأ من أعلى اليسار (0, 0)، والمحور x يزيد يميناً وy يزيد للأسفل', still: 0, svg: (() => {
+    let s = rect(28, 18, 312, 170, 'k-bg', 4);
+    for (let x = 68; x < 340; x += 40) s += line(x, 18, x, 188, 'k-ln k-fade', '');
+    for (let y = 58; y < 188; y += 40) s += line(28, y, 340, y, 'k-ln k-fade', '');
+    s += line(28, 18, 340, 18, 'k-lG k-thick', 'fg') + text(330, 12, 'x', 'k-tc k-cG k-b') +
+      line(28, 18, 28, 196, 'k-lG k-thick', 'fg') + text(16, 196, 'y', 'k-tc k-cG k-b') +
+      circle(28, 18, 5, 'k-G') + text(36, 36, '(0, 0)', 'k-tc', 'start');
+    const X = '228;148;228', Y = '118;78;118', o = {kt: '0;.5;1'};
+    s += line(28, 118, 228, 118, 'k-lS k-dash', '', ani('y1', Y, 6, o) + ani('y2', Y, 6, o) + ani('x2', X, 6, o)) +
+      line(228, 18, 228, 118, 'k-lS k-dash', '', ani('x1', X, 6, o) + ani('x2', X, 6, o) + ani('y2', Y, 6, o)) +
+      rect(216, 106, 24, 24, 'k-S k-sh', 6, ani('x', '216;136;216', 6, o) + ani('y', '106;66;106', 6, o)) +
+      pill(250, 152, 'position = (200, 100)', 'surf', {mono: true}) +
+      text(250, 176, 'نحرّكه: x و y يتغيران معاً', 'k-ts');
+    return s;
+  })()};
 
   return F;
-})();
+})());
 
-/* مكان كل رسم: [اسم الرسم، بعد الكتلة رقم] */
-const FIG_AT = {
-  u1l3:[['editor', 0]], u1l4:[['tree', 1]], u1l5:[['coords', 0]],
-  u2l2:[['vars', 0]], u2l5:[['collections', 0]], u2l6:[['lifecycle', 0]],
-  u3l1:[['inputmap', 0]], u3l2:[['vectors', 1]], u3l3:[['layers', 1]], u3l4:[['jump', 0]], u3l5:[['camera', 0]],
-  u4l1:[['signals', 0]], u4l3:[['area', 0]], u4l4:[['groups', 0]], u4l5:[['nodepath', 0]],
-  u5l1:[['tilemap', 0]], u5l2:[['instantiate', 0]], u5l3:[['timer', 0]], u5l4:[['anim', 0]], u5l5:[['easing', 0]],
-  u6l1:[['containers', 1]], u6l3:[['canvas', 0]], u6l4:[['pause', 1]], u6l5:[['buses', 3]],
-  u7l1:[['save', 0]], u7l2:[['resource', 0]], u7l3:[['joystick', 5]], u7l4:[['stretch', 0]], u7l5:[['export', 0]],
-  u8l2:[['fsm', 0]], u8l3:[['components', 0]], u8l4:[['eventbus', 0]], u8l5:[['inherit', 0]],
-  u9l3:[['frame', 0]], u9l4:[['pool', 0]],
-  u10l3:[['uv', 0]], u10l5:[['juice', 0]],
-  u11l1:[['navpath', 2]], u11l3:[['vision', 0]]
-};
+Object.assign(FIG_AT, {
+  u1l1: [['overview', 'محرر كاملة']],
+  u1l2: [['newproj', 'Create & Edit</b>']],
+  u1l3: [['editor', 0]],
+  u1l4: [['tree', 1]],
+  u1l5: [['coords', 0]]
+});
+
+/* رسوم الوحدتين 2 و3: GDScript، ثم الحركة والفيزياء */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse} = FK;
+  const F = {};
+
+  /* u2l1: سكربت مربوط بعقدة، وما يحدث عند التشغيل */
+  F.script = {w: 360, h: 220, cap: 'السكربت يُلصق بعقدة، وعند التشغيل يُنفَّذ _ready مرة واحدة فتظهر الرسالة في المخرجات', svg: (() => {
+    let s = gnode(10, 30, 'Main', '2d', {w: 104, sel: true}) +
+      path('M62 56 V92', 'k-lN k-dash', 'fa') +
+      card(14, 96, 96, 30, 's', 8) + path('M26 104 h12 l4 4 v10 h-16z', 'k-ir') + text(48, 116, 'main.gd', 'k-tc', 'start') +
+      text(62, 146, 'سكربت مربوط', 'k-ts') + text(62, 162, 'بالعقدة', 'k-ts') +
+      codebox(128, 18, 222, ['extends Node2D', '', 'func _ready():', '    print("Hello Godot")'], {lh: 19,
+        under: rect(132, 25, 214, 19, 'k-hl', 4, ani('y', '25;25;63;82;82;25', 5, {kt: '0;.15;.35;.55;.9;1', ease: false, calc: 'discrete'}))});
+    s += arrow(240, 112, 240, 140, 's') +
+      card(128, 146, 222, 58, 'surf', 10) + text(338, 164, 'المخرجات Output', 'k-ts k-z11', 'end') +
+      line(136, 172, 342, 172, 'k-ln', '') +
+      text(140, 192, 'Hello Godot', 'k-tc k-cG', 'start', ani('opacity', '1;1;0;0;1;1', 5, {kt: '0;.5;.52;.6;.62;1', ease: false})) +
+      text(62, 196, 'F5 للتشغيل', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u2l2: المتغير صندوق له اسم ونوع وقيمة */
+  F.vars = {w: 360, h: 212, cap: 'المتغير صندوق له اسم ونوع، وقيمته تتغير أثناء اللعب. النوع الصريح يمنع وضع قيمة من نوع آخر', svg: (() => {
+    const B = [['health', 'int', '100', 'n', 16, 20], ['speed', 'float', '250.5', 's', 186, 20], ['player_name', 'String', '"Ali"', 'g', 16, 96], ['is_alive', 'bool', 'true', 'p', 186, 96]];
+    const swap = (v1, v2) => ani('opacity', v1, 6, {kt: '0;.35;.4;.9;1', ease: false});
+    let s = '';
+    B.forEach(([n, t, v, tone, x, y], i) => {
+      s += card(x, y, 158, 64, tone, 12) + text(x + 12, y + 22, n, 'k-tc k-b', 'start') + pill(x + 136, y + 17, t, 'surf', {mono: true, size: 10.5, h: 18, pad: 12}) +
+        rect(x + 12, y + 32, 134, 24, 'k-bg', 7) +
+        text(x + 79, y + 49, v, 'k-tc k-z13 k-b', 'middle', i ? '' : swap('1;1;0;0;1'), {direction: 'ltr'});
+    });
+    s += text(95, 69, '75', 'k-tc k-z13 k-b k-cK', 'middle', swap('0;0;1;1;0'), {direction: 'ltr', opacity: 0}) +
+      pill(95, 9, 'health -= 25', 'k', {mono: true, size: 10, h: 16, pad: 10}).replace(/(<rect[^>]*)\/>/, (m, a) => a + '>' + swap('0;0;1;1;0') + '</rect>').replace(/(<text[^>]*>health -= 25)/, (m) => m + swap('0;0;1;1;0'));
+    s += card(16, 172, 328, 32, 'bg', 10) + code(84, 188, 'var gold := 25', 'surf', {size: 11}) + text(332, 192, 'النوع يُستنتج من القيمة', 'k-ts k-z11', 'end');
+    return s;
+  })()};
+
+  /* u2l3: الشرط يختار طريقاً، والحلقة تكرر */
+  F.flow = {w: 360, h: 226, cap: 'if يختار أحد الطريقين حسب الشرط، وfor يكرر الجسم مرة لكل عنصر ثم يخرج', svg: (() => {
+    let s = text(92, 18, 'if / else', 'k-tc k-b') + text(270, 18, 'for i in range(3)', 'k-tc k-b');
+    /* مخطط الشرط */
+    s += path('M92 30 L150 62 L92 94 L34 62 Z', 'k-s k-sh') + text(92, 66, 'health &lt;= 0', 'k-tc k-z10') +
+      path('M58 81 V118', 'k-lG', 'fg') + path('M126 81 V118', 'k-lK', 'fk') +
+      text(48, 104, 'نعم', 'k-ts k-z11 k-cG') + text(138, 104, 'لا', 'k-ts k-z11 k-cK') +
+      card(14, 122, 82, 30, 'g', 8) + text(55, 141, 'انتهت اللعبة', 'k-ts k-ink k-z11') +
+      card(100, 122, 82, 30, 'k', 8) + text(141, 141, 'استمر', 'k-ts k-ink k-z11') +
+      path('M55 152 V170 H92 V186', 'k-ln', '') + path('M141 152 V170 H92', 'k-ln', '') + circle(92, 192, 5, 'k-M');
+    /* كرة تمر بالشرط مرة يساراً ومرة يميناً */
+    s += circle(0, 0, 5.5, 'k-N k-glow', along('M92 30 L92 62 L58 81 L58 137', 4, {begin: '0s', kp: '0;.3;.6;1', kt: '0;.3;.6;1'}) + ani('opacity', '1;1;0;0', 8, {kt: '0;.48;.5;1', ease: false}));
+    s += circle(0, 0, 5.5, 'k-N k-glow', along('M92 30 L92 62 L126 81 L126 137', 4, {begin: '4s', kp: '0;.3;.6;1', kt: '0;.3;.6;1'}) + ani('opacity', '0;0;1;1', 8, {kt: '0;.5;.52;1', ease: false}), {opacity: 0});
+    /* الحلقة: ثلاث خانات i */
+    s += path('M212 70 C212 40 328 40 328 70 C328 100 212 100 212 70 Z', 'k-lN k-flow', '') +
+      card(232, 54, 76, 32, 'n', 10) + text(270, 75, 'print(i)', 'k-tc');
+    [0, 1, 2].forEach(i => {
+      const x = 236 + i * 34;
+      s += rect(x - 14, 118, 28, 28, 'k-bg', 7) + text(x, 137, String(i), 'k-tc k-z13 k-b') +
+        rect(x - 14, 118, 28, 28, 'k-N', 7, ani('opacity', i === 0 ? '1;1;0;0;0;1' : i === 1 ? '0;0;1;1;0;0' : '0;0;0;0;1;0', 6, {kt: '0;.3;.33;.63;.66;1', ease: false}), {opacity: i === 0 ? 1 : 0}) +
+        text(x, 137, String(i), 'k-tw k-z13', 'middle', ani('opacity', i === 0 ? '1;1;0;0;0;1' : i === 1 ? '0;0;1;1;0;0' : '0;0;0;0;1;0', 6, {kt: '0;.3;.33;.63;.66;1', ease: false}), {opacity: i === 0 ? 1 : 0});
+    });
+    s += circle(0, 0, 5, 'k-S k-glow', along('M212 70 C212 40 328 40 328 70 C328 100 212 100 212 70', 2));
+    s += text(270, 168, 'i = 0 ثم 1 ثم 2، ثم تخرج', 'k-ts k-z11') +
+      text(270, 188, 'break يخرج مبكراً', 'k-ts k-z11') + text(270, 206, 'continue يقفز للدورة التالية', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u2l4: الدالة آلة: مدخلات، عمل، ثم قيمة راجعة */
+  F.func = {w: 360, h: 226, cap: 'الدالة تأخذ معاملات، تعمل، وتُرجع قيمة. الدالة المرنة ...numbers تقبل أي عدد من القيم منذ Godot 4.5', svg: (() => {
+    let s = code(62, 30, 'amount = 30', 'n', {size: 11}) + code(62, 62, 'is_critical = true', 's', {size: 11}) +
+      path('M118 30 C140 30 140 52 156 52', 'k-lN', 'fa') + path('M126 62 C140 62 140 56 156 56', 'k-lS', 'fs') +
+      card(160, 26, 112, 56, 'surf', 14) + text(216, 50, 'take_damage', 'k-tc k-b') + text(216, 68, 'تحسب الضرر', 'k-ts k-z11') +
+      g(path('M206 92 l5 -5 l5 5 l-5 5z', 'k-M') + ani('opacity', '.3;1;.3', 1.2), {}) +
+      path('M272 54 H300', 'k-lG', 'fg') + code(322, 54, '60', 'g', {bold: true, size: 12});
+    s += circle(0, 0, 5, 'k-N k-glow', along('M118 30 C140 30 140 52 156 52 L216 52 L300 54', 2.6));
+    s += code(110, 108, '-> int', 'g', {size: 10.5, h: 18}) + text(150, 112, 'ترجع عدداً صحيحاً', 'k-ts k-z11', 'start');
+    s += card(14, 122, 332, 96, 'bg', 12) +
+      codebox(24, 132, 312, ['func total(first: int, ...rest: Array) -> int:', '    for n in rest: first += n', '    return first'], {lh: 16, z: 10}) +
+      code(110, 204, 'total(2)  # 2', 'surf', {size: 10.5, h: 18}).replace(/k-surf/, 'k-n') + code(258, 204, 'total(2, 3, 5)  # 10', 'g', {size: 10.5, h: 18});
+    return s;
+  })()};
+
+  /* u2l5: المصفوفة خانات مرقمة، والقاموس مفاتيح وقيم */
+  F.collections = {w: 360, h: 232, cap: 'المصفوفة عناصر مرتبة برقم يبدأ من 0، والقاموس قيم تبحث عنها بالمفتاح. يمكن تحديد نوعهما مثل Dictionary[String, int]', svg: (() => {
+    let s = text(180, 18, 'Array[String]', 'k-tc k-b');
+    ['سيف', 'درع', 'جرعة'].forEach((v, i) => {
+      const x = 58 + i * 82;
+      s += card(x - 36, 28, 72, 40, i === 2 ? 'g' : 'n', 10, i === 2 ? ani('opacity', '1;1;0;0;1', 5, {kt: '0;.7;.72;.85;1', ease: false}) : '') +
+        text(x, 53, v, 'k-t k-z12', 'middle', i === 2 ? ani('opacity', '1;1;0;0;1', 5, {kt: '0;.7;.72;.85;1', ease: false}) : '') +
+        text(x, 84, `[${i}]`, 'k-tc k-z11');
+    });
+    s += rect(268, 28, 72, 40, 'k-ghost', 10) + text(304, 53, 'append()', 'k-tc k-z10');
+    s += text(180, 112, 'Dictionary[String, int]', 'k-tc k-b');
+    [['"health"', '100', 'n'], ['"gold"', '25 + 10', 's']].forEach(([k, v, t], i) => {
+      const y = 124 + i * 40;
+      s += card(30, y, 120, 30, 'surf', 8) + text(90, y + 20, k, 'k-tc') + arrow(156, y + 15, 202, y + 15, t === 'n' ? 'n' : 's') +
+        card(208, y, 120, 30, t, 8) + text(268, y + 20, v, 'k-tc k-b', 'middle', '', {direction: 'ltr'});
+    });
+    s += runner('M156 179 L202 179', 1.6, 'S', 4) + text(180, 222, 'stats["gold"] += 10', 'k-tc k-z11', 'middle', '', {direction: 'ltr'});
+    return s;
+  })()};
+
+  /* u2l6: ترتيب الاستدعاء في دورة حياة العقدة */
+  F.lifecycle = {w: 360, h: 232, cap: '_ready مرة واحدة والأبناء قبل الأب، ثم _process كل إطار و_physics_process ستين مرة في الثانية بثبات', svg: (() => {
+    let s = tree(14, 24, [['Main', '2d', 0], ['Player', '2d', 1], ['Enemy', '2d', 1]], {w: 132, gap: 34});
+    [['3', 46, 'Main'], ['1', 80, 'Player'], ['2', 114, 'Enemy']].forEach(([n, y], i) => {
+      s += num(160, y - 7 + 13, n, 'G', 9) + g('', {});
+    });
+    s += text(80, 142, 'الجاهزية: الأبناء أولاً', 'k-ts k-z11');
+    /* خط زمني */
+    const Y = 176;
+    s += line(16, Y, 344, Y, 'k-ln', 'fm') + text(340, Y + 22, 'الزمن', 'k-ts k-z10', 'end');
+    s += pill(46, Y - 16, '_ready', 'g', {mono: true, size: 10.5, h: 18});
+    for (let i = 0; i < 7; i++) s += rect(100 + i * 32, Y - 6, 3, 12, 'k-N', 1.5);
+    for (let i = 0; i < 14; i++) s += rect(100 + i * 16, Y + 8, 2, 8, 'k-S', 1);
+    s += text(150, Y - 14, '_process', 'k-tc k-z11 k-cN', 'end') + text(160, Y - 14, 'كل إطار', 'k-ts k-z11', 'start') + text(200, Y + 32, '_physics_process', 'k-tc k-z11 k-cS', 'end') + text(210, Y + 32, '60 مرة في الثانية', 'k-ts k-z11', 'start');
+    s += rect(98, Y - 22, 2, 44, 'k-K', 1, ani('x', '98;326', 4, {ease: false}));
+    s += card(196, 30, 150, 96, 'bg', 12) + text(334, 50, 'delta', 'k-tc k-b', 'end') +
+      text(334, 70, 'الوقت منذ الإطار السابق', 'k-ts k-z11', 'end') + code(271, 96, 'pos += speed * delta', 'surf', {size: 10.5}) +
+      text(271, 118, 'نفس السرعة على كل جهاز', 'k-ts k-z10');
+    return s;
+  })()};
+
+  /* ================= الوحدة 3 ================= */
+
+  /* u3l1: أزرار كثيرة لاسم إجراء واحد */
+  F.inputmap = {w: 360, h: 214, cap: 'Input Map يربط عدة أزرار باسم إجراء واحد، والكود يسأل عن الإجراء لا عن الزر', svg: (() => {
+    const K = [['Space', 34, 'surf'], ['W', 74, 'surf'], ['A زر يد التحكم', 114, 'surf'], ['لمسة على الشاشة', 154, 'surf']];
+    let s = '';
+    K.forEach(([k, y], i) => {
+      const d = `M118 ${y} C150 ${y} 156 94 184 94`;
+      s += card(14, y - 15, 104, 30, 'surf', 8) + text(66, y + 5, k, /[A-Z]/.test(k[0]) && k.length < 6 ? 'k-tc k-b' : 'k-ts k-ink k-z11') +
+        path(d, 'k-lN k-flow', '') + runner(d, 1.6, 'N', 3.5, {begin: -(i * 0.4) + 's'});
+    });
+    s += card(186, 72, 76, 44, 'S', 22) + text(224, 99, '"jump"', 'k-tc k-b', 'middle', '', {direction: 'ltr', class: 'k-tw'}) +
+      pulse(224, 94, 22, 'S', 1.6) + arrow(262, 94, 286, 94, 'g') +
+      card(290, 66, 60, 56, 'g', 12) + text(320, 90, 'قفزة', 'k-t k-z12') + path('M308 108 q12 -16 24 0', 'k-lG', '');
+    s += codebox(14, 172, 332, ['if Input.is_action_just_pressed("jump"):'], {lh: 18, z: 11});
+    return s;
+  })()};
+
+  /* u3l2: متجه الاتجاه × السرعة = velocity */
+  F.vectors = {w: 360, h: 222, cap: 'get_vector يعطي اتجاهاً طوله 1 حتى في القطر، وضربه في السرعة يعطي velocity التي يستخدمها move_and_slide', svg: (() => {
+    let s = rect(14, 14, 164, 164, 'k-bg', 14) + line(96, 24, 96, 168, 'k-ln k-fade', '') + line(24, 96, 168, 96, 'k-ln k-fade', '') +
+      circle(96, 96, 60, 'k-ln k-dash');
+    s += line(96, 96, 156, 96, 'k-lS k-thick', 'fs', ani('x2', '156;138.4;96;96;156', 6, {}) + ani('y2', '96;53.6;36;96;96', 6, {}));
+    s += circle(96, 96, 9, 'k-N k-sh') + text(96, 194, 'طوله دائماً ≤ 1', 'k-ts k-z11');
+    s += code(258, 34, 'direction', 's', {bold: true}) + text(258, 64, '×', 'k-t k-z16') + code(258, 90, 'speed = 300', 'n') +
+      text(258, 120, '=', 'k-t k-z16') + code(258, 148, 'velocity', 'g', {bold: true}) +
+      arrow(258, 164, 258, 186, 'g') + code(258, 202, 'move_and_slide()', 'surf');
+    return s;
+  })()};
+
+  /* u3l3: الطبقات والأقنعة */
+  F.layers = {w: 360, h: 230, cap: 'Layer: أين يوجد الجسم. Mask: ما الذي يراه. التصادم يحدث عندما يرى أحدهما طبقة الآخر', svg: (() => {
+    const R = [['Player', 'n', [1], [2, 3]], ['Enemy', 'k', [2], [1, 3]], ['Coin', 's', [3], [1]]];
+    let s = text(196, 18, 'Layer', 'k-tc k-b') + text(300, 18, 'Mask', 'k-tc k-b');
+    [1, 2, 3, 4].forEach(i => { s += text(156 + (i - 1) * 26, 36, String(i), 'k-ts k-z10') + text(260 + (i - 1) * 26, 36, String(i), 'k-ts k-z10'); });
+    R.forEach(([n, t, L, M], r) => {
+      const y = 46 + r * 34;
+      s += gnode(10, y, n, '2d', {w: 120, h: 26, tone: t});
+      [1, 2, 3, 4].forEach(i => {
+        s += rect(144 + (i - 1) * 26, y + 2, 22, 22, L.includes(i) ? `k-${t.toUpperCase()}` : 'k-cell', 5) +
+          rect(248 + (i - 1) * 26, y + 2, 22, 22, M.includes(i) ? `k-${t}` : 'k-cell', 5);
+        if (M.includes(i)) s += path(`M${253 + (i - 1) * 26} ${y + 13} l4 4 l8 -8`, `k-l${t.toUpperCase()}`, '');
+      });
+    });
+    /* مثال: اللاعب يلمس عملة */
+    s += card(10, 156, 340, 62, 'bg', 12) +
+      rect(40, 176, 24, 24, 'k-N k-sh', 6, ani('x', '40;150;150;40', 4, {kt: '0;.45;.7;1'})) +
+      circle(186, 188, 10, 'k-S', ani('opacity', '1;1;0;0;1', 4, {kt: '0;.45;.47;.9;1', ease: false})) +
+      text(334, 182, 'قناع اللاعب يشمل الطبقة 3', 'k-ts k-z11', 'end') + text(334, 200, 'فيرى العملة ويلتقطها', 'k-ts k-z11', 'end');
+    return s;
+  })()};
+
+  /* u3l3: منصة باتجاه واحد (one_way_collision) */
+  F.oneway = {w: 360, h: 206, cap: 'المنصة ذات الاتجاه الواحد تسمح بالقفز عبرها من الأسفل وتصدّ من الأعلى. في Godot 4.7 تختار اتجاه الصدّ بنفسك', svg: (() => {
+    let s = rect(14, 14, 200, 178, 'k-bg', 14) + rect(14, 170, 200, 22, 'k-wall', 0) + rect(14, 186, 200, 6, 'k-wall', 3) +
+      rect(64, 88, 110, 12, 'k-G k-sh', 4) + path('M80 80 v-14 M100 80 v-14 M120 80 v-14 M140 80 v-14 M160 80 v-14', 'k-lG k-thin', '') +
+      path('M75 72 l5 -8 l5 8 M95 72 l5 -8 l5 8 M115 72 l5 -8 l5 8 M135 72 l5 -8 l5 8 M155 72 l5 -8 l5 8', 'k-lG k-thin', '');
+    /* اللاعب يقفز عبرها ويقف عليها */
+    s += rect(106, 146, 22, 24, 'k-N k-sh', 6, ani('y', '146;104;64;64;64;146', 4, {kt: '0;.18;.3;.5;.8;1', spline: '.3 0 .4 1'}));
+    s += path('M117 160 V112', 'k-lS k-dash', 'fs', ani('opacity', '1;1;0;0;1', 4, {kt: '0;.25;.3;.95;1', ease: false}));
+    s += card(226, 22, 124, 168, 'surf', 12) + text(338, 44, 'CollisionShape2D', 'k-tc k-z10', 'end') +
+      text(338, 64, 'One Way Collision', 'k-tc k-z10', 'end') + rect(318, 74, 16, 16, 'k-g', 4) + path('M321 82 l3 3 l7 -7', 'k-lG k-thin', '') + text(310, 87, 'مفعّل', 'k-ts k-z11', 'end') +
+      text(338, 104, 'اتجاه الصدّ في 4.7', 'k-ts k-z11', 'end') + code(288, 124, 'Vector2(0, 1)', 'g', {size: 10.5}) +
+      text(288, 150, 'للأسفل: تصدّ من فوق', 'k-ts k-z10') + text(288, 166, 'وجهة أخرى تصنع باباً', 'k-ts k-z10') + text(288, 181, 'يُعبر من جهة واحدة', 'k-ts k-z10');
+    return s;
+  })()};
+
+  /* u3l4: القفزة قوس: سرعة لأعلى، والجاذبية تنقصها كل إطار */
+  F.jump = {w: 360, h: 214, cap: 'القفزة تبدأ بسرعة سالبة لأعلى، والجاذبية تضيف لـ velocity.y كل إطار حتى ينعكس اتجاهه ويهبط', svg: (() => {
+    const arc = 'M40 170 Q170 -10 300 170';
+    let s = rect(14, 180, 332, 8, 'k-wall', 4) + path(arc, 'k-ln k-dash', '');
+    [0, .2, .4, .6, .8, 1].forEach(t => {
+      const x = (1 - t) * (1 - t) * 40 + 2 * (1 - t) * t * 170 + t * t * 300, y = (1 - t) * (1 - t) * 170 + 2 * (1 - t) * t * -10 + t * t * 170;
+      const vy = (-180 + 360 * t) * 0.18;
+      s += circle(x, y, 3, 'k-M') + (Math.abs(vy) > 4 ? line(x, y, x, y + vy, vy < 0 ? 'k-lN' : 'k-lK', vy < 0 ? 'fa' : 'fk') : '');
+    });
+    s += rect(-11, -24, 22, 24, 'k-N k-sh', 6, along(arc, 3));
+    s += code(78, 22, 'velocity.y = -400', 'n', {size: 10.5}) + code(254, 22, 'velocity.y += gravity * delta', 'k', {size: 10}) +
+      text(170, 64, 'القمة: velocity.y = 0', 'k-ts k-z11') + arrow(330, 70, 330, 118, 'k') + text(338, 136, 'g', 'k-tc k-b k-cK', 'end');
+    return s;
+  })()};
+
+  /* u3l5: الكاميرا نافذة صغيرة تتبع اللاعب داخل عالم كبير */
+  F.camera = {w: 360, h: 210, cap: 'Camera2D نافذة تتبع اللاعب داخل العالم، مع تنعيم Smoothing وحدود Limits تمنعها من الخروج', svg: (() => {
+    let s = rect(10, 14, 340, 166, 'k-bg', 10);
+    for (let i = 0; i < 9; i++) s += rect(18 + i * 38, 140 - (i % 3) * 16, 30, 40 + (i % 3) * 16, 'k-cell', 4);
+    s += rect(10, 14, 340, 166, 'k-lK k-dash', 10) + text(344, 30, 'Limits', 'k-tc k-z10 k-cK', 'end');
+    const P = 'M52 104 L290 104 L52 104', K = {kp: '0;.5;1', kt: '0;.5;1'};
+    s += g(rect(-11, -12, 22, 24, 'k-N k-sh', 6), {}).replace('<g>', '<g>').replace('</g>', along(P, 8, {...K, begin: '-0.5s'}) + '</g>');
+    s += g(rect(-58, -46, 116, 84, 'k-lS k-thick', 10, '', {fill: 'none'}) + text(0, -32, 'الكاميرا', 'k-ts k-z10 k-cS') + along(P, 8, K));
+    s += pill(180, 196, 'position_smoothing_enabled = true', 'surf', {mono: true, size: 10.5});
+    return s;
+  })()};
+
+  return F;
+})());
+
+Object.assign(FIG_AT, {
+  u2l1: [['script', 1]],
+  u2l2: [['vars', 1]],
+  u2l3: [['flow', 1]],
+  u2l4: [['func', 2]],
+  u2l5: [['collections', 4]],
+  u2l6: [['lifecycle', 1]],
+  u3l1: [['inputmap', 1]],
+  u3l2: [['vectors', 3]],
+  u3l3: [['layers', 4], ['oneway', 'one_way_collision_direction']],
+  u3l4: [['jump', 0]],
+  u3l5: [['camera', 0]]
+});
+
+/* رسوم الوحدتين 4 و5: التواصل بين العقد، وبناء اللعبة */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse} = FK;
+  const F = {};
+
+  /* u4l1: الإشارة رسالة من عقدة لمن يستمع */
+  F.signals = {w: 360, h: 210, cap: 'الزر يرسل إشارة pressed، وكل دالة موصولة بها تُستدعى. الزر لا يعرف من يستمع إليه', svg: (() => {
+    let s = pulse(69, 67, 30, 'G', 2) + card(14, 40, 110, 54, 'g', 14) + gicon(34, 67, 'ui') + text(82, 64, 'Button', 'k-tc k-b') + text(82, 82, 'زر البدء', 'k-ts k-z11') +
+      pill(69, 116, 'pressed', 'g', {mono: true, bold: true});
+    const ends = [[56, '_on_start_pressed()', 'n'], [112, 'play_click_sound()', 's'], [168, 'hide_menu()', 'p']];
+    ends.forEach(([y, f, t], i) => {
+      const d = `M124 67 C170 67 170 ${y} 206 ${y}`;
+      s += path(d, `k-l${t.toUpperCase()} k-flow`, '') + runner(d, 2, t.toUpperCase(), 4, {begin: -(i * 0.3) + 's'}) +
+        card(208, y - 16, 140, 32, t, 10) + text(278, y + 5, f, 'k-tc k-z10');
+    });
+    s += text(69, 160, 'تصلها بدالة عبر connect', 'k-ts k-z11') + text(69, 178, 'ويمكن وصلها', 'k-ts k-z11') + text(69, 196, 'بأكثر من دالة', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u4l2: الاستدعاء للأسفل والإشارة للأعلى */
+  F.callup = {w: 360, h: 232, cap: 'القاعدة الذهبية: الأب يستدعي دوال أبنائه مباشرة، والابن يرسل إشارة للأعلى ولا يعرف من فوقه', svg: (() => {
+    let s = gnode(130, 18, 'Level', '2d', {w: 110, sel: true}) +
+      gnode(24, 132, 'Player', '2d', {w: 112}) + gnode(232, 132, 'HUD', 'ui', {w: 112});
+    s += path('M160 44 C150 90 90 90 84 128', 'k-lN', 'fa') + text(96, 84, 'استدعاء', 'k-ts k-z11 k-cN') +
+      path('M100 128 C110 104 150 80 176 48', 'k-lS k-dash', 'fs') + text(160, 112, 'إشارة', 'k-ts k-z11 k-cS');
+    s += path('M206 44 C226 80 270 90 284 128', 'k-lN', 'fa') +
+      code(312, 92, 'update(hp)', 'n', {size: 10.5});
+    s += runner('M100 128 C110 104 150 80 176 48', 1.8, 'S', 4.5) + runner('M206 44 C226 80 270 90 284 128', 1.8, 'N', 4.5, {begin: '-0.9s'});
+    s += codebox(14, 172, 332, ['signal health_changed(hp: int)', 'health_changed.emit(health)'], {lh: 17, z: 11});
+    return s;
+  })()};
+
+  /* u4l3: منطقة العملة تكشف دخول اللاعب */
+  F.area = {w: 360, h: 206, cap: 'Area2D لا تصدّ شيئاً، بل تخبرك بمن دخلها: عندما يدخل اللاعب تُرسل body_entered فتُحذف العملة', svg: (() => {
+    let s = rect(14, 14, 210, 150, 'k-bg', 14) + rect(14, 150, 210, 14, 'k-wall', 0) +
+      circle(160, 104, 34, 'k-s k-dash', ani('opacity', '.6;.6;1;.6', 4, {kt: '0;.45;.5;1', ease: false})) +
+      circle(160, 104, 12, 'k-S k-sh', ani('r', '12;12;16;0;0;12', 4, {kt: '0;.48;.53;.62;.95;1', ease: false})) +
+      rect(36, 126, 22, 24, 'k-N k-sh', 6, ani('x', '36;128;128;36', 4, {kt: '0;.5;.9;1'}));
+    s += pill(160, 56, 'body_entered', 's', {mono: true, size: 10.5, h: 20});
+    s += card(236, 22, 112, 142, 'surf', 12) + text(338, 42, 'Coin', 'k-tc k-b', 'end') +
+      tree(244, 50, [['Area2D', '2d', 0], ['Sprite', '2d', 1], ['Shape', '2d', 1]], {w: 100, gap: 30}).replace(/width="(\d+)"/g, (m, w) => m);
+    s += code(180, 188, 'body.add_coin(); queue_free()', 'surf', {size: 10.5});
+    return s;
+  })()};
+
+  /* u4l4: المجموعة وسم واحد على عُقد كثيرة */
+  F.groups = {w: 360, h: 206, cap: 'المجموعة وسم تضعه على عُقد كثيرة، ثم تخاطبها كلها مرة واحدة مهما كان مكانها في الشجرة', svg: (() => {
+    let s = card(14, 74, 130, 52, 'n', 14) + text(79, 96, 'call_group', 'k-tc k-b') + text(79, 114, '"enemies", "freeze"', 'k-tc k-z10');
+    const E = [[30, 'Bat'], [78, 'Slime'], [126, 'Ghost'], [174, 'Boss']];
+    E.forEach(([y, n], i) => {
+      const d = `M144 100 C180 100 180 ${y} 214 ${y}`;
+      s += path(d, 'k-lK k-flow', '') + runner(d, 1.6, 'K', 4, {begin: -(i * 0.2) + 's'}) +
+        gnode(216, y - 14, n, '2d', {w: 132, h: 28, tone: 'k', tag: 'enemies'});
+    });
+    s += text(79, 150, 'add_to_group("enemies")', 'k-tc k-z10') + text(79, 168, 'أو من لوحة Node ← Groups', 'k-ts k-z10');
+    return s;
+  })()};
+
+  /* u4l5: ثلاث طرق للوصول لعقدة */
+  F.nodepath = {w: 360, h: 226, cap: 'ثلاث طرق للوصول لعقدة: المسار $، والاسم الفريد %، أو @export تختارها من المفتش', svg: (() => {
+    let s = tree(12, 14, [['Level', '2d', 0], ['Player', '2d', 1, {sel: true}], ['Sprite2D', '2d', 2], ['UI', 'ui', 1], ['ScoreLabel', 'ui', 2, {tag: '%'}]], {w: 158, gap: 32});
+    const W = [[30, '$Sprite2D', 'n', 'مسار من العقدة الحالية'], [92, '%ScoreLabel', 's', 'لا يتأثر بنقلها'], [154, '@export var target', 'g', 'تسحبها في المفتش']];
+    W.forEach(([y, c, t, d]) => {
+      s += code(268, y, c, t, {bold: true}) + text(268, y + 24, d, 'k-ts k-z11');
+    });
+    s += path('M210 30 C190 30 180 78 162 78', 'k-lN k-dash', 'fa') + path('M220 92 C190 92 196 142 178 142', 'k-lS k-dash', 'fs');
+    s += code(84, 210, '@onready', 'n', {size: 10.5, h: 20}) + text(130, 214, 'يُملأ عندما تجهز الشجرة', 'k-ts k-z11', 'start');
+    return s;
+  })()};
+
+  /* ================= الوحدة 5 ================= */
+
+  /* u5l1: ترسم المرحلة ببلاطات من TileSet */
+  F.tilemap = {w: 360, h: 216, cap: 'TileSet لوحة بلاطات، وTileMapLayer شبكة ترسم عليها. كل طبقة لها تصادمها، وتُجمع في قطع لأداء أفضل منذ 4.5', svg: (() => {
+    const T = ['k-G', 'k-S', 'k-K', 'k-N', 'k-P', 'k-M'];
+    let s = card(14, 30, 92, 144, 'surf', 12) + text(60, 166, 'اختر ثم ارسم', 'k-ts k-z11') + text(60, 22, 'TileSet', 'k-tc k-b');
+    T.forEach((c, i) => s += rect(24 + (i % 2) * 38, 42 + Math.floor(i / 2) * 40, 32, 32, c, 5));
+    s += rect(22, 40, 36, 36, 'k-lS k-thick', 7, '', {fill: 'none'});
+    s += text(230, 22, 'TileMapLayer', 'k-tc k-b');
+    const W = 9, H = 5, X = 124, Y = 30, C = 24;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) s += rect(X + x * C, Y + y * C, C - 2, C - 2, 'k-cell', 3);
+    const paint = [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [3, 2], [4, 2], [5, 2], [7, 1]];
+    paint.forEach(([x, y], i) => {
+      const t0 = (i / paint.length).toFixed(3);
+      s += rect(X + x * C, Y + y * C, C - 2, C - 2, y === 4 ? 'k-G' : y === 2 ? 'k-S' : 'k-K', 3,
+        ani('opacity', '1;1;0;0;1;1', 8, {kt: `0;.9;.92;${Math.min(.93 + i * .004, .98).toFixed(3)};${Math.min(.935 + i * .004, .985).toFixed(3)};1`, ease: false}));
+    });
+    s += path('M70 58 C110 58 110 92 196 82', 'k-lS k-flow', 'fs');
+    s += codebox(14, 182, 332, ['ground.set_cell(Vector2i(3, 2), 0, Vector2i(1, 0))'], {lh: 16, z: 10});
+    return s;
+  })()};
+
+  /* u5l2: مشهد محفوظ يُنسخ أثناء اللعب */
+  F.instantiate = {w: 360, h: 206, cap: 'preload يحمّل المشهد مرة، وكل instantiate تصنع نسخة جديدة تضيفها بـ add_child', svg: (() => {
+    let s = card(10, 24, 112, 46, 's', 12) + path('M20 38 h12 l4 4 v14 h-16z', 'k-ir') + text(42, 52, 'bullet.tscn', 'k-tc k-z10', 'start') +
+      arrow(65, 72, 65, 96, 's') + code(65, 110, 'instantiate()', 's', {size: 10.5}) +
+      arrow(65, 124, 65, 146, 's') + code(65, 160, 'add_child(b)', 'g', {size: 10.5});
+    s += rect(134, 24, 214, 166, 'k-bg', 14) + rect(146, 120, 34, 26, 'k-N k-sh', 7) + rect(176, 128, 14, 8, 'k-M', 2);
+    [0, 1, 2].forEach(i => {
+      s += g(rect(-7, -3.5, 14, 7, 'k-S k-glow', 3.5), {}).replace('</g>', along('M192 132 L346 132', 1.2, {begin: -(i * 0.4) + 's'}) + '</g>');
+    });
+    s += text(239, 50, 'كل رصاصة نسخة مستقلة', 'k-ts k-z11') + text(239, 68, 'تحذف نفسها عند الخروج', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u5l3: المؤقت يعدّ ثم يرسل timeout */
+  F.timer = {w: 360, h: 210, cap: 'Timer يعدّ wait_time ثم يرسل timeout، ومع One Shot مطفأ يعيد العدّ تلقائياً فيولّد عدواً كل مرة', svg: (() => {
+    const C = 2 * Math.PI * 44;
+    let s = circle(84, 96, 52, 'k-surf k-sh') + circle(84, 96, 44, 'k-ln') +
+      circle(84, 96, 44, 'k-lS k-thick', ani('stroke-dashoffset', `0;${C.toFixed(1)}`, 2, {ease: false}), {'stroke-dasharray': C.toFixed(1), transform: 'rotate(-90 84 96)'}) +
+      text(84, 94, 'Timer', 'k-tc k-b') + text(84, 112, 'wait_time 2', 'k-tc k-z10');
+    s += path('M136 96 H186', 'k-lK', 'fk') + pill(161, 78, 'timeout', 'k', {mono: true, size: 10.5, h: 18}) +
+      card(192, 26, 156, 140, 'bg', 14);
+    [[220, 60], [266, 96], [318, 54], [300, 132], [236, 136]].forEach(([x, y], i) => {
+      s += circle(x, y, 11, 'k-K k-sh', ani('r', i === 0 ? '11;11' : '11;11;0;0;11;11', 10, {kt: `0;${(i * .2).toFixed(2)};${(i * .2 + .01).toFixed(2)};${(i * .2 + .02).toFixed(2)};${(i * .2 + .2).toFixed(2)};1`, ease: false})) +
+        pulse(x, y, 11, 'K', 2, (i * 2) + 's');
+    });
+    s += code(84, 172, 'autostart = true', 'surf', {size: 10.5}) + text(270, 186, 'عدو جديد كل ثانيتين', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u5l4: AnimationPlayer: مسارات ومفاتيح على خط زمني */
+  F.anim = {w: 360, h: 224, cap: 'AnimationPlayer يحرّك أي خاصية: كل مسار خاصية، وكل معين مفتاح بقيمة، وGodot يملأ ما بينها', svg: (() => {
+    let s = rect(14, 14, 332, 84, 'k-bg', 12) + rect(0, 0, 26, 26, 'k-N k-sh', 7, ani('x', '40;160;300;160;40', 2, {}) + ani('opacity', '1;.3;1;.3;1', 2, {}), {y: 50});
+    s += card(14, 108, 332, 104, 'surf', 12) + text(24, 128, 'hurt', 'k-tc k-b', 'start') + text(336, 128, 'المدة ثانية واحدة', 'k-ts k-z10', 'end');
+    const tracks = [['position:x', 148, 'n'], ['modulate:a', 176, 'p']];
+    tracks.forEach(([n, y, t]) => {
+      s += text(24, y + 4, n, 'k-tc k-z10', 'start') + line(118, y, 336, y, 'k-ln', '');
+      [118, 227, 336].forEach(x => s += path(`M${x} ${y - 6} l6 6 l-6 6 l-6 -6z`, `k-${t.toUpperCase()}`));
+    });
+    s += line(118, 136, 118, 196, 'k-lK', '', ani('x1', '118;336', 2, {ease: false}) + ani('x2', '118;336', 2, {ease: false}));
+    s += text(227, 206, 'رأس التشغيل يمر على المفاتيح', 'k-ts k-z10');
+    return s;
+  })()};
+
+  /* u5l5: منحنيات التسهيل */
+  F.easing = {w: 360, h: 220, cap: 'نفس المسافة ونفس المدة، لكن التسهيل يغيّر الإحساس: خطي آلي، EASE_OUT ناعم، TRANS_BACK يتجاوز ثم يرجع', svg: (() => {
+    const R = [['LINEAR', 'n', '0 0 1 1'], ['EASE_OUT', 'g', '0 0 .2 1'], ['TRANS_BACK', 's', '.3 1.6 .5 1']];
+    let s = '';
+    R.forEach(([n, t, sp], i) => {
+      const y = 34 + i * 56;
+      s += text(14, y - 8, n, 'k-tc k-z10', 'start') + rect(14, y, 332, 26, 'k-bg', 13) + line(334, y + 4, 334, y + 22, 'k-ln', '') +
+        circle(30, y + 13, 9, `k-${t.toUpperCase()} k-sh`, el2('cx', '30;318;318', sp));
+    });
+    function el2(attr, v, sp) {
+      return `<animate attributeName="${attr}" values="${v}" keyTimes="0;.6;1" calcMode="spline" keySplines="${sp};0 0 1 1" dur="2.4s" repeatCount="indefinite"/>`;
+    }
+    s += codebox(14, 184, 332, ['tw.tween_property(self, "position:x", 300, 0.6)'], {lh: 16, z: 10});
+    return s;
+  })()};
+
+  /* u5l5: سلسلة Tween مع tween_await (جديد 4.7) */
+  F.tweenchain = {w: 360, h: 196, cap: 'Tween ينفذ خطواته بالترتيب. في Godot 4.7 تضيف tween_await لتتوقف السلسلة حتى تصل إشارة ثم تكمل', svg: (() => {
+    const S = [['tween_property', 'تكبير', 'n', 12], ['tween_await', 'ينتظر الإشارة', 's', 128], ['tween_callback', 'queue_free', 'g', 244]];
+    let s = '';
+    S.forEach(([f, d, t, x], i) => {
+      s += card(x, 40, 104, 54, t, 12) + text(x + 52, 62, f, 'k-tc k-z10 k-b') + text(x + 52, 80, d, (i === 2 ? 'k-tc' : 'k-ts') + ' k-z10');
+      if (i) s += arrow(x - 14, 67, x - 2, 67, 'n');
+    });
+    s += pill(180, 22, 'جديد 4.7', 'S', {bold: true, size: 10.5, h: 18}).replace('k-ts k-ink', 'k-tw');
+    s += rect(0, 0, 104, 54, 'k-lK k-thick', 12, '', {fill: 'none', x: 12, y: 40}).replace(/<rect([^>]*)\/>/, (m, a) => `<rect${a}>${ani('x', '12;12;128;128;244;244;12', 6, {kt: '0;.25;.3;.65;.7;.95;1', ease: false})}</rect>`);
+    s += code(180, 124, 'anim.animation_finished', 's', {size: 10.5}) + arrow(180, 112, 180, 98, 's', {dash: true});
+    s += codebox(14, 146, 332, ['t.tween_await(anim.animation_finished)'], {lh: 16, z: 10});
+    return s;
+  })()};
+
+  return F;
+})());
+
+Object.assign(FIG_AT, {
+  u4l1: [['signals', 0]],
+  u4l2: [['callup', 4]],
+  u4l3: [['area', 0]],
+  u4l4: [['groups', 0]],
+  u4l5: [['nodepath', 0]],
+  u5l1: [['tilemap', 0]],
+  u5l2: [['instantiate', 0]],
+  u5l3: [['timer', 0]],
+  u5l4: [['anim', 0]],
+  u5l5: [['easing', 0], ['tweenchain', 'tween_await(']]
+});
+
+/* رسوم الوحدتين 6 و7: الواجهات والصوت، ثم الهاتف والنشر */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse} = FK;
+  const F = {};
+
+  /* u6l1: الحاويات ترتب أبناءها تلقائياً */
+  F.containers = {w: 360, h: 230, cap: 'الحاوية ترتب أبناءها وحدها: VBoxContainer عمودياً وHBoxContainer أفقياً، وأي عنصر جديد يأخذ مكانه تلقائياً', svg: (() => {
+    let s = phone(18, 10, 132, 212) + text(84, 44, 'جيم نايل', 'k-t k-z13');
+    const B = [['ابدأ', 'N', 62], ['الإعدادات', 'surf', 96], ['خروج', 'surf', 130]];
+    B.forEach(([t, c, y], i) => {
+      s += rect(36, y, 96, 26, c === 'N' ? 'k-N' : 'k-surf', 8, ani('y', `${y};${y};${y + 34 * (i >= 1)};${y + 34 * (i >= 1)};${y}`, 6, {kt: '0;.3;.4;.85;1'})) +
+        text(84, y + 17, t, c === 'N' ? 'k-tw k-z11' : 'k-ts k-ink k-z11', 'middle', ani('y', `${y + 17};${y + 17};${y + 17 + 34 * (i >= 1)};${y + 17 + 34 * (i >= 1)};${y + 17}`, 6, {kt: '0;.3;.4;.85;1'}));
+    });
+    s += rect(36, 96, 96, 26, 'k-g', 8, ani('opacity', '0;0;1;1;0', 6, {kt: '0;.3;.4;.85;1', ease: false}), {opacity: 0}) +
+      text(84, 113, 'المتجر', 'k-ts k-ink k-z11', 'middle', ani('opacity', '0;0;1;1;0', 6, {kt: '0;.3;.4;.85;1', ease: false}), {opacity: 0});
+    s += rect(30, 56, 108, 140, 'k-lN k-dash', 10, '', {fill: 'none'}) + text(84, 212, 'VBoxContainer', 'k-tc k-z10');
+    s += tree(166, 18, [['MainMenu', 'ui', 0], ['Center', 'ui', 1], ['VBox', 'ui', 2, {sel: true}], ['Start', 'ui', 3], ['Quit', 'ui', 3]], {w: 182, gap: 30, ind: 18});
+    s += card(166, 176, 182, 44, 'bg', 10) + code(257, 198, 'separation = 12', 'surf', {size: 10.5});
+    return s;
+  })()};
+
+  /* u6l2: Autoload يبقى حياً بين المشاهد */
+  F.autoload = {w: 360, h: 210, cap: 'المشاهد تتبدل وتُحذف، لكن Autoload يبقى تحت root طوال اللعبة فيحفظ النقاط والإعدادات', svg: (() => {
+    let s = gnode(14, 14, 'root', 'node', {w: 92}) + path('M30 40 V70 H46 M30 40 V130 H46', 'k-ln', '') +
+      gnode(46, 57, 'Game', 'node', {w: 116, sel: true, tag: 'Autoload'}) +
+      card(46, 117, 116, 26, 's', 8, ani('opacity', '1;1;0;0;0;0;1', 9, {kt: '0;.3;.33;.63;.66;.97;1', ease: false})) +
+      text(104, 134, 'Menu.tscn', 'k-tc k-z11', 'middle', ani('opacity', '1;1;0;0;0;0;1', 9, {kt: '0;.3;.33;.63;.66;.97;1', ease: false}));
+    [['Level1.tscn', 'g', '0;0;1;1;0;0;0'], ['Level2.tscn', 'k', '0;0;0;0;1;1;0']].forEach(([n, t, v]) => {
+      s += card(46, 117, 116, 26, t, 8, ani('opacity', v, 9, {kt: '0;.3;.33;.63;.66;.97;1', ease: false}), {opacity: 0}) +
+        text(104, 134, n, 'k-tc k-z11', 'middle', ani('opacity', v, 9, {kt: '0;.3;.33;.63;.66;.97;1', ease: false}), {opacity: 0});
+    });
+    s += text(104, 166, 'change_scene_to_file', 'k-tc k-z10') + text(104, 184, 'يبدّل هذا المشهد فقط', 'k-ts k-z11');
+    s += card(186, 30, 162, 120, 'n', 14) + text(267, 54, 'Game.score', 'k-tc k-b') +
+      text(267, 92, '1250', 'k-t k-z20', 'middle', '', {direction: 'ltr'}) + text(267, 118, 'تبقى مع كل مشهد', 'k-ts k-z11') +
+      path('M162 70 H184', 'k-lN', 'fa') +
+      text(267, 176, 'Project Settings', 'k-tc k-z10') + text(267, 194, 'Globals ← Autoload', 'k-tc k-z10');
+    return s;
+  })()};
+
+  /* u6l3: CanvasLayer فوق العالم */
+  F.canvas = {w: 360, h: 214, cap: 'العالم يتحرك مع الكاميرا، أما CanvasLayer فطبقة ثابتة فوقه، لذلك تبقى الواجهة HUD في مكانها', svg: (() => {
+    let s = card(150, 96, 196, 104, 'bg', 12);
+    [0, 1, 2, 3, 4].forEach(i => {
+      const x = 166 + i * 36;
+      s += rect(x, 150 - (i % 2) * 14, 26, 36 + (i % 2) * 14, 'k-cell', 4, ani('x', `${x};${x - 14};${x}`, 5, {}));
+    });
+    s += rect(236, 126, 20, 22, 'k-N k-sh', 5);
+    s += card(132, 16, 196, 70, 'n', 12) + rect(146, 30, 70, 14, 'k-K', 4) + rect(146, 30, 44, 14, 'k-G', 4) +
+      text(314, 42, '1250', 'k-t k-z12', 'end', '', {direction: 'ltr'}) + rect(146, 56, 24, 20, 'k-surf', 5) + rect(176, 56, 24, 20, 'k-surf', 5);
+    s += path('M150 86 V96 M328 86 V96', 'k-ln k-dash', '');
+    s += text(118, 40, 'HUD ثابت', 'k-t k-z12', 'end') + text(118, 58, 'CanvasLayer', 'k-tc k-z10', 'end') + text(118, 74, 'layer = 1', 'k-tc k-z10', 'end') +
+      text(136, 138, 'العالم', 'k-t k-z12', 'end') + text(136, 156, 'يتحرك مع', 'k-ts k-z11', 'end') + text(136, 172, 'الكاميرا', 'k-ts k-z11', 'end');
+    return s;
+  })()};
+
+  /* u6l4: الإيقاف المؤقت و process_mode */
+  F.pause = {w: 360, h: 212, cap: 'عند get_tree().paused = true تتجمد العقد العادية، أما قائمة الإيقاف بوضع Always فتبقى تعمل', svg: (() => {
+    let s = rect(14, 14, 200, 152, 'k-bg', 14) + rect(40, 118, 22, 24, 'k-N', 6, ani('x', '40;100;100;160;40', 6, {kt: '0;.4;.75;.9;1'})) +
+      circle(170, 70, 10, 'k-K', ani('cy', '70;110;110;70', 6, {kt: '0;.4;.75;1'}));
+    s += rect(14, 14, 200, 152, 'k-bg', 14, ani('opacity', '0;0;.7;.7;0', 6, {kt: '0;.4;.42;.88;.9', ease: false}), {opacity: 0}) +
+      g(card(54, 50, 120, 82, 'n', 12) + text(114, 76, 'إيقاف مؤقت', 'k-t k-z12') + rect(74, 90, 80, 24, 'k-N', 8) + text(114, 106, 'استئناف', 'k-tw k-z11') +
+        ani('opacity', '0;0;1;1;0', 6, {kt: '0;.4;.42;.88;.9', ease: false}), {opacity: 0});
+    s += pill(114, 186, 'paused = true', 'k', {mono: true, size: 10.5});
+    const M = [['Inherit', 'يتبع الأب'], ['Pausable', 'يتوقف'], ['When Paused', 'يعمل وقت الإيقاف فقط'], ['Always', 'يعمل دائماً']];
+    s += text(342, 24, 'process_mode', 'k-tc k-b', 'end');
+    M.forEach(([m, d], i) => {
+      const y = 38 + i * 40;
+      s += card(226, y, 120, 34, i === 3 ? 'g' : 'surf', 8) + text(336, y + 15, m, 'k-tc k-z10', 'end') + text(336, y + 29, d, 'k-ts k-z10', 'end');
+    });
+    return s;
+  })()};
+
+  /* u6l5: قنوات الصوت تجتمع في Master */
+  F.buses = {w: 360, h: 214, cap: 'كل صوت يذهب لقناة Bus: الموسيقى في Music والمؤثرات في SFX، وكلها تصب في Master. شريط واحد يتحكم بقناة كاملة', svg: (() => {
+    const B = [['Master', 'N', 300, 0.8], ['Music', 'P', 190, 0.55], ['SFX', 'S', 80, 0.9]];
+    let s = '';
+    B.forEach(([n, t, x, v], i) => {
+      s += card(x - 46, 20, 92, 150, i ? 'surf' : 'n', 12) + text(x, 42, n, 'k-tc k-b') +
+        rect(x - 24, 56, 12, 96, 'k-bg', 6) + rect(x - 24, 56 + 96 * (1 - v), 12, 96 * v, `k-${t}`, 6,
+          ani('y', `${56 + 96 * (1 - v)};${56 + 96 * (1 - v * .6)};${56 + 96 * (1 - v)}`, .9 + i * .3, {}) + ani('height', `${96 * v};${96 * v * .6};${96 * v}`, .9 + i * .3, {})) +
+        rect(x + 8, 56, 4, 96, 'k-bg', 2) + rect(x + 2, 56 + 96 * (1 - v) - 5, 16, 10, 'k-M', 4) +
+        text(x, 164, `${Math.round(-24 + v * 24)} dB`, 'k-ts k-z10', 'middle', '', {direction: 'ltr'});
+    });
+    s += arrow(126, 96, 150, 96, 'p') + arrow(236, 96, 252, 96, 'n');
+    s += code(180, 196, 'AudioServer.set_bus_volume_db(1, -6)', 'surf', {size: 10});
+    return s;
+  })()};
+
+  /* u6l6: الثيم وحالات الزر واتجاه RTL */
+  F.theme = {w: 360, h: 228, cap: 'ملف Theme واحد يلوّن كل الأزرار بحالاتها الأربع، وlayout_direction = RTL يقلب ترتيب العناصر للعربية', svg: (() => {
+    let s = card(14, 16, 92, 92, 's', 14) + path('M44 36 h22 l8 8 v32 h-30z', 'k-ir') + text(60, 100, 'ui_theme.tres', 'k-tc k-z10');
+    const S = [['Normal', 'surf'], ['Hover', 'n'], ['Pressed', 'N'], ['Disabled', 'bg']];
+    S.forEach(([n, t], i) => {
+      const x = 126 + (i % 2) * 112, y = 18 + Math.floor(i / 2) * 46;
+      s += rect(x, y, 100, 34, `k-${t}${t === 'surf' || t === 'n' ? ' k-sh' : ''}`, 10, '', t === 'bg' ? {opacity: .6} : {}) +
+        text(x + 50, y + 22, n, t === 'N' ? 'k-tw k-z11' : 'k-tc k-z11' + (t === 'bg' ? ' k-cM' : ''));
+    });
+    s += path('M106 52 H122', 'k-lS', 'fs');
+    s += line(14, 124, 346, 124, 'k-ln k-fade', '');
+    s += text(96, 146, 'LTR', 'k-tc k-b') + text(270, 146, 'RTL', 'k-tc k-b');
+    const row = (x0, rtl) => {
+      const items = [['أيقونة', 'G'], ['الاسم', 'surf'], ['زر', 'N']];
+      const seq = rtl ? items.slice().reverse() : items;
+      return seq.map(([n, t], i) => rect(x0 + i * 52, 158, 46, 30, `k-${t === 'surf' ? 'surf' : t}`, 8) + text(x0 + i * 52 + 23, 177, n, t === 'surf' ? 'k-ts k-ink k-z11' : 'k-tw k-z11')).join('');
+    };
+    s += row(18, false) + row(192, true) + arrow(176, 173, 186, 173, 's');
+    s += code(180, 212, 'layout_direction = Control.LAYOUT_DIRECTION_RTL', 'surf', {size: 9.5, h: 20});
+    return s;
+  })()};
+
+  /* ================= الوحدة 7 ================= */
+
+  /* u7l1: الحفظ: قاموس → JSON → ملف */
+  F.save = {w: 360, h: 206, cap: 'الحفظ: قاموس البيانات يتحول لنص JSON ويُكتب في user://، والتحميل يقرأ النص ويعيده قاموساً', svg: (() => {
+    let s = card(10, 30, 104, 92, 'n', 12) + text(62, 50, 'Dictionary', 'k-tc k-b') +
+      text(62, 72, 'score: 1200', 'k-tc k-z10') + text(62, 90, 'level: 3', 'k-tc k-z10') + text(62, 108, 'coins: 57', 'k-tc k-z10');
+    s += card(128, 46, 104, 60, 's', 12) + text(180, 70, 'JSON', 'k-tc k-b') + text(180, 90, '{"score":1200}', 'k-tc k-z10');
+    s += card(246, 30, 104, 92, 'g', 12) + path('M280 46 h26 l8 8 v36 h-34z', 'k-ir') + text(298, 110, 'save.json', 'k-tc k-z10');
+    s += path('M114 66 H126', 'k-lN', 'fa') + path('M232 66 H244', 'k-lS', 'fs') +
+      path('M244 96 H232', 'k-lG', 'fg') + path('M126 96 H114', 'k-lG', 'fg');
+    s += runner('M62 124 C62 160 298 160 298 124', 2.4, 'S', 4.5) + path('M62 124 C62 160 298 160 298 124', 'k-ln k-dash', '');
+    s += text(180, 136, 'stringify ثم store_string', 'k-ts k-z10') +
+      code(180, 186, 'user://save.json', 'surf', {size: 10.5}) + text(180, 202, '', 'k-ts');
+    return s;
+  })()};
+
+  /* u7l2: مورد بيانات واحد لكل نوع عدو */
+  F.resource = {w: 360, h: 214, cap: 'سكربت EnemyData يصف شكل البيانات، وكل ملف .tres نوع عدو مختلف يغذّي نفس مشهد العدو', svg: (() => {
+    let s = card(10, 18, 120, 108, 'p', 12) + text(70, 38, 'EnemyData', 'k-tc k-b') +
+      ['speed', 'health', 'texture', 'score'].map((f, i) => text(22, 60 + i * 17, '@export ' + f, 'k-tc k-z10', 'start')).join('');
+    const R = [['small_meteor.tres', 'speed 300', 18, 's'], ['big_meteor.tres', 'speed 120', 74, 'k'], ['gold_meteor.tres', 'score 50', 130, 'g']];
+    R.forEach(([n, v, y, t], i) => {
+      s += card(144, y, 128, 46, t, 10) + text(208, y + 20, n, 'k-tc k-z10') + text(208, y + 37, v, 'k-ts k-z10', 'middle', '', {direction: 'ltr'}) +
+        path(`M272 ${y + 23} C286 ${y + 23} 288 100 300 100`, `k-l${t.toUpperCase()} k-flow`, '') +
+        runner(`M272 ${y + 23} C286 ${y + 23} 288 100 300 100`, 1.8, t.toUpperCase(), 3.5, {begin: -(i * 0.5) + 's'});
+    });
+    s += path('M130 60 H142', 'k-lP', 'fp') + card(300, 74, 52, 52, 'surf', 12) + gicon(326, 92, '2d') + text(326, 116, 'Enemy', 'k-tc k-z10');
+    s += text(70, 152, 'شكل البيانات', 'k-ts k-z11') + text(208, 200, 'ملفات تعدّلها من المفتش', 'k-ts k-z11') + text(326, 146, 'مشهد واحد', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u7l3: VirtualJoystick المدمج في Godot 4.7 وأوضاعه */
+  F.joystick = {w: 360, h: 236, cap: 'منذ Godot 4.7 عقدة VirtualJoystick جاهزة: تحرّك إجراءات ui_left وأخواتها، ولها ثلاثة أوضاع لمكان القاعدة', svg: (() => {
+    const M = [['FIXED', 'ثابتة في مكانها', 'n', 'M60 150 L60 150'], ['DYNAMIC', 'تظهر حيث تلمس', 's', ''], ['FOLLOWING', 'تلحق إصبعك', 'g', '']];
+    let s = '';
+    M.forEach(([m, d, t], i) => {
+      const x = 12 + i * 116;
+      s += card(x, 16, 108, 150, 'bg', 12) + text(x + 54, 36, 'JOYSTICK_' + m, 'k-tc k-z10 k-b').replace('JOYSTICK_', '') + text(x + 54, 54, d, 'k-ts k-z10');
+      const bx = x + 54, by = 112;
+      if (i === 0) {
+        s += circle(bx, by, 30, 'k-n') + circle(bx, by, 14, 'k-N k-sh', ani('cx', `${bx};${bx + 16};${bx + 16};${bx - 10};${bx}`, 3, {}) + ani('cy', `${by};${by - 10};${by + 12};${by + 6};${by}`, 3, {}));
+      } else if (i === 1) {
+        s += circle(bx - 20, by + 14, 30, 'k-s', ani('cx', `${bx - 20};${bx + 18};${bx + 18};${bx - 20}`, 4, {kt: '0;.05;.95;1', ease: false}) + ani('cy', `${by + 14};${by - 10};${by - 10};${by + 14}`, 4, {kt: '0;.05;.95;1', ease: false})) +
+          circle(bx - 20, by + 14, 14, 'k-S k-sh', ani('cx', `${bx - 20};${bx + 18};${bx + 30};${bx + 6};${bx - 20}`, 4, {kt: '0;.05;.4;.8;1'}) + ani('cy', `${by + 14};${by - 10};${by - 18};${by - 2};${by + 14}`, 4, {kt: '0;.05;.4;.8;1'}));
+      } else {
+        s += circle(bx - 14, by, 30, 'k-g', ani('cx', `${bx - 14};${bx - 14};${bx + 14};${bx - 14}`, 4, {kt: '0;.3;.7;1'})) +
+          circle(bx + 8, by, 14, 'k-G k-sh', ani('cx', `${bx + 8};${bx + 16};${bx + 36};${bx + 8}`, 4, {kt: '0;.3;.7;1'}));
+      }
+    });
+    s += codebox(12, 176, 336, ['joystick_mode = JOYSTICK_DYNAMIC', 'visibility_mode = VISIBILITY_WHEN_TOUCHED'], {lh: 17, z: 11});
+    return s;
+  })()};
+
+  /* u7l4: Stretch: canvas_items + expand */
+  F.stretch = {w: 360, h: 236, cap: 'تصمم على مقاس أساسي، ومع stretch mode = canvas_items وaspect = expand (افتراضي المشاريع الجديدة في 4.7) تتكبر اللعبة وتظهر مساحة إضافية بدل أشرطة سوداء', svg: (() => {
+    let s = '';
+    const P = [[20, 36, 96, 160, 'المقاس الأساسي'], [134, 22, 86, 180, 'هاتف طويل'], [238, 52, 112, 130, 'جهاز لوحي']];
+    P.forEach(([x, y, w, h, n], i) => {
+      s += phone(x, y, w, h) + rect(x + 10, y + h / 2 - 34, w - 20, 68, 'k-n', 8, i ? ani('opacity', '1;.5;1', 3, {}) : '') +
+        rect(x + w / 2 - 9, y + h / 2 - 9, 18, 18, 'k-N', 4) + text(x + w / 2, y + h + 10 - 0, '', 'k-ts');
+      if (i) s += rect(x + 8, y + 14, w - 16, h - 28, 'k-lS k-dash', 6, '', {fill: 'none'});
+      s += text(x + w / 2, y - 6 + (i === 1 ? 0 : 0), n, 'k-ts k-z10');
+    });
+    s += pill(180, 220, 'canvas_items + expand', 'surf', {mono: true, size: 10.5, h: 18});
+    return s;
+  })()};
+
+  /* u7l5: خطوات التصدير لأندرويد */
+  F.export = {w: 360, h: 236, cap: 'التصدير: قوالب المنصة (تُحمَّل لكل منصة وحدها منذ 4.7)، ثم إعداد Android، ثم التوقيع، فينتج APK للتجربة أو AAB للمتجر', svg: (() => {
+    const S = [['قوالب التصدير', 'Export Templates', 'n'], ['إعداد Android', 'package + splash', 's'], ['التوقيع', 'release.keystore', 'p'], ['الناتج', 'APK / AAB', 'g']];
+    let s = '';
+    S.forEach(([a, b, t], i) => {
+      const y = 14 + i * 52;
+      s += num(334, y + 20, String(i + 1), t.toUpperCase(), 11) + card(116, y, 204, 40, t, 10) + text(308, y + 18, a, 'k-t k-z12', 'end') + text(308, y + 33, b, 'k-tc k-z10', 'end');
+      if (i < 3) s += arrow(218, y + 41, 218, y + 51, t);
+    });
+    s += rect(116, 14, 204, 40, 'k-lS k-thick', 10, ani('y', '14;66;118;170;14', 6, {kt: '0;.25;.5;.75;1', ease: false, calc: 'discrete'}), {fill: 'none'});
+    s += card(10, 30, 92, 140, 'bg', 12) + phone(28, 46, 56, 100) + circle(56, 96, 10, 'k-G') + pulse(56, 96, 10, 'G', 2) +
+      text(56, 160, 'على هاتفك', 'k-ts k-z10');
+    s += text(180, 230, 'تذكّر: 16KB وحواف الشاشة تُضبط تلقائياً', 'k-ts k-z10');
+    return s;
+  })()};
+
+  /* u7l6: طريقان للنشر */
+  F.publish = {w: 360, h: 220, cap: 'طريقان للنشر: itch.io بنسخة ويب في دقائق، وGoogle Play بملف AAB يمر بالاختبار قبل الإنتاج', svg: (() => {
+    let s = text(92, 20, 'itch.io', 'k-t') + text(268, 20, 'Google Play', 'k-t');
+    const A = [['تصدير Web', 'n'], ['ضغط ZIP', 'n'], ['رفع ونشر', 'g']];
+    const B = [['ملف AAB موقّع', 's'], ['اختبار داخلي', 's'], ['اختبار مغلق', 's'], ['الإنتاج', 'g']];
+    A.forEach(([n, t], i) => { s += card(22, 32 + i * 46, 140, 34, t, 10) + text(92, 54 + i * 46, n, 'k-ts k-ink k-z11'); if (i) s += arrow(92, 20 + i * 46, 92, 30 + i * 46, 'n'); });
+    B.forEach(([n, t], i) => { s += card(198, 32 + i * 46, 140, 34, t, 10) + text(268, 54 + i * 46, n, 'k-ts k-ink k-z11'); if (i) s += arrow(268, 20 + i * 46, 268, 30 + i * 46, 's'); });
+    s += pulse(92, 141, 18, 'G', 2) + pulse(268, 187, 18, 'G', 2, '1s');
+    s += text(92, 190, 'جمهور أول وملاحظات', 'k-ts k-z11') + text(92, 206, 'بسرعة', 'k-ts k-z11');
+    return s;
+  })()};
+
+  return F;
+})());
+
+Object.assign(FIG_AT, {
+  u6l1: [['containers', 1]],
+  u6l2: [['autoload', 2]],
+  u6l3: [['canvas', 0]],
+  u6l4: [['pause', 1]],
+  u6l5: [['buses', 3]],
+  u6l6: [['theme', 1]],
+  u7l1: [['save', 0]],
+  u7l2: [['resource', 0]],
+  u7l3: [['joystick', 2]],
+  u7l4: [['stretch', 0]],
+  u7l5: [['export', 0]],
+  u7l6: [['publish', 0]]
+});
+
+/* رسوم الوحدتين 8 و9: هندسة المشاريع، ثم التصحيح والأداء */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse} = FK;
+  const F = {};
+  const folder = (x, y, t = 'S') => path(`M${x} ${y + 2} h6 l2 2 h8 v10 h-16z`, `k-${t}`);
+  const file = (x, y, t = 'ir') => path(`M${x + 1} ${y} h8 l4 4 v10 h-12z`, `k-${t}`);
+
+  /* u8l1: مجلد لكل جزء من اللعبة */
+  F.folders = {w: 360, h: 236, cap: 'نظّم بحسب الجزء لا بحسب النوع: كل شخصية في مجلدها مع مشهدها وسكربتها وصورها. الملفات snake_case والأصناف والعُقد PascalCase', svg: (() => {
+    const rows = [[0, 'res://', 'f'], [1, 'autoload/', 'f'], [1, 'actors/', 'f'], [2, 'player/', 'f', 1], [3, 'player.tscn', 'r'], [3, 'player.gd', 'g'], [3, 'player.png', 'p'], [2, 'enemies/', 'f'], [1, 'ui/', 'f'], [1, 'levels/', 'f']];
+    let s = card(10, 10, 186, 216, 'bg', 12);
+    rows.forEach(([d, n, k, sel], i) => {
+      const x = 22 + d * 16, y = 20 + i * 20;
+      if (sel) s += rect(x - 6, y - 2, 172 - d * 16, 20, 'k-n', 6);
+      s += (k === 'f' ? folder(x, y) : file(x, y + 1, k === 'r' ? 'ir' : k === 'g' ? 'iu' : 'ia')) + text(x + 22, y + 13, n, 'k-tc k-z11', 'start');
+    });
+    s += rect(30, 99, 156, 62, 'k-lN k-dash', 8, '', {fill: 'none'});
+    const N = [['player_ship.tscn', 'الملفات والمجلدات', 's'], ['class_name PlayerShip', 'الأصناف والعُقد', 'n'], ['move_speed, take_hit()', 'المتغيرات والدوال', 'g'], ['MAX_HEALTH', 'الثوابت', 'k']];
+    N.forEach(([c, d, t], i) => {
+      const y = 24 + i * 52;
+      s += code(277, y, c, t, {size: 10.5}) + text(277, y + 22, d, 'k-ts k-z11');
+    });
+    return s;
+  })()};
+
+  /* u8l2: آلة الحالات: حالة واحدة نشطة في كل لحظة */
+  F.fsm = {w: 360, h: 224, cap: 'آلة الحالات: الشخصية في حالة واحدة فقط في كل لحظة، وكل انتقال له شرط واضح', svg: (() => {
+    const S = {idle: [70, 60, 'Idle', 'n'], run: [290, 60, 'Run', 'g'], jump: [290, 170, 'Jump', 's'], fall: [70, 170, 'Fall', 'k']};
+    let s = '';
+    const E = [['idle', 'run', -14, 'تحرّك', 180, 26], ['run', 'idle', -14, 'توقف', 180, 92], ['run', 'jump', 14, 'قفز', 266, 120], ['jump', 'fall', 0, 'velocity.y &gt; 0', 180, 160], ['fall', 'idle', 14, 'لمس الأرض', 94, 120]];
+    E.forEach(([a, b, bend, l, lx, ly]) => {
+      const [x1, y1] = S[a], [x2, y2] = S[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      const ox = dx / L * 46, oy = dy / L * 30;
+      s += arrow(x1 + ox, y1 + oy, x2 - ox, y2 - oy, 'n', {bend: bend * 1.4}) +
+        text(lx, ly, l, /[a-z]/.test(l) ? 'k-tc k-z10' : 'k-ts k-z11', a === 'run' && b === 'jump' ? 'end' : a === 'fall' ? 'start' : 'middle');
+    });
+    const order = ['idle', 'run', 'jump', 'fall'];
+    order.forEach((k, i) => {
+      const [x, y, n, t] = S[k];
+      const v = order.map((_, j) => j === i ? 1 : 0); v.push(v[0]);
+      s += card(x - 44, y - 22, 88, 44, t, 22) + rect(x - 44, y - 22, 88, 44, `k-l${t.toUpperCase()} k-thick`, 22, ani('opacity', v.join(';'), 8, {ease: false, calc: 'discrete', kt: '0;.25;.5;.75;1'}), {fill: 'none', opacity: v[0]}) +
+        text(x, y + 5, n, 'k-tc k-b k-z13');
+    });
+    s += text(208, 118, 'حالة نشطة', 'k-ts k-z11') + text(208, 134, 'واحدة', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u8l3: المكوّنات قطع تركّبها على أي شخصية */
+  F.components = {w: 360, h: 228, cap: 'بدل وراثة كل شيء، اصنع مكوّنات صغيرة: الصحة والضرب والتلقي، وركّبها على اللاعب والعدو والصندوق', svg: (() => {
+    const C = [['Health', 'g'], ['Hitbox', 'k'], ['Hurtbox', 's']];
+    let s = '';
+    C.forEach(([n, t], i) => {
+      const x = 22 + i * 112;
+      s += card(x, 14, 100, 40, t, 10) + text(x + 50, 31, n, 'k-tc k-b k-z11') + text(x + 50, 46, 'Component', 'k-tc k-z10');
+    });
+    const O = [['Player', 'n', [0, 1, 2]], ['Enemy', 'k', [0, 1, 2]], ['Crate', 'surf', [0, 2]]];
+    O.forEach(([n, t, has], r) => {
+      const y = 86 + r * 46;
+      s += gnode(14, y, n, '2d', {w: 98, h: 34, tone: t});
+      has.forEach((c, j) => {
+        const [cn, ct] = C[c], x = 124 + j * 76;
+        s += rect(x, y + 4, 70, 26, `k-${ct}`, 8, ani('opacity', '1;1', 1)) + text(x + 35, y + 21, cn, 'k-tc k-z10');
+      });
+    });
+    s += path('M72 54 C72 70 159 70 159 88', 'k-lG k-flow', 'fg') + runner('M72 54 C72 70 159 70 159 88', 1.8, 'G', 3.5);
+    return s;
+  })()};
+
+  /* u8l4: ناقل الأحداث في المنتصف */
+  F.eventbus = {w: 360, h: 220, cap: 'ناقل الأحداث Autoload فيه إشارات فقط: العملة تعلن، وكل من يهمه الأمر يستمع، دون أن يعرف أحدهما الآخر', svg: (() => {
+    let s = pulse(160, 110, 26, 'P', 2.4) + card(110, 86, 100, 48, 'p', 24) + text(160, 107, 'Events', 'k-tc k-b') + text(160, 123, 'Autoload', 'k-ts k-z10');
+    s += gnode(8, 96, 'Coin', '2d', {w: 82, tone: 's'}) + path('M90 109 H108', 'k-lS', 'fs') + code(56, 76, 'coin_collected', 's', {size: 10});
+    const L = [[30, 'HUD', 'ui'], [96, 'Audio', 'audio'], [162, 'Achievements', 'node']];
+    L.forEach(([y, n, k], i) => {
+      const d = `M210 110 C222 110 220 ${y + 14} 230 ${y + 14}`;
+      s += path(d, 'k-lP k-flow', 'fp') + runner(d, 2.4, 'P', 3.5, {begin: -(i * 0.3) + 's'}) + gnode(232, y, n, k, {w: 120, h: 28});
+    });
+    s += runner('M90 109 H108', 2.4, 'S', 3.5) + text(110, 176, 'لا أحد يعرف الآخر', 'k-ts k-z11') + text(110, 196, 'Events.coin_collected.emit(5)', 'k-tc k-z10');
+    return s;
+  })()};
+
+  /* u8l5: الوراثة والصنف المجرد */
+  F.inherit = {w: 360, h: 230, cap: 'Bat وSlime يرثان كل ما في Enemy ويضيفان سلوكهما. منذ Godot 4.5 تعلّم Enemy بـ @abstract فلا يُنشأ منه مباشرة', svg: (() => {
+    let s = card(110, 14, 140, 74, 'n', 14) + pill(180, 14, '@abstract', 'P', {mono: true, size: 10, h: 18}).replace('k-tc', 'k-tc k-tw') +
+      text(180, 42, 'class_name Enemy', 'k-tc k-b k-z11') + text(180, 60, 'health, speed', 'k-tc k-z10') + text(180, 77, 'func attack()', 'k-tc k-z10 k-cP');
+    const K = [['Bat', 'يطير ويتأرجح', 70, 's'], ['Slime', 'يقفز وينقسم', 290, 'g']];
+    K.forEach(([n, d, x, t]) => {
+      s += arrow(x, 120, x < 180 ? 150 : 210, 92, t) + card(x - 62, 122, 124, 62, t, 12) + text(x, 144, n, 'k-tc k-b') + text(x, 162, d, 'k-ts k-z11') + text(x, 177, 'attack()', 'k-tc k-z10');
+    });
+    s += text(180, 140, 'extends', 'k-tc k-z10') + code(120, 210, 'if body is Enemy:', 'surf', {size: 10.5}) + text(196, 214, 'يصدق على الاثنين', 'k-ts k-z11', 'start');
+    return s;
+  })()};
+
+  /* u8l6: AnimationTree: حالات الحركة والمزج */
+  F.animtree = {w: 360, h: 200, cap: 'AnimationTree يدير الحركات كحالات بينها انتقالات، وBlendSpace1D يمزج المشي والجري حسب السرعة', svg: (() => {
+    let s = card(10, 10, 210, 150, 'bg', 12) + text(22, 28, 'StateMachine', 'k-tc k-z10', 'start') + pill(56, 58, 'Start', 'G', {size: 10, h: 18}).replace('k-ts k-ink', 'k-tw');
+    const N = {loc: [132, 58, 'locomotion', 'n'], jump: [80, 126, 'jump', 's'], atk: [174, 126, 'attack', 'k']};
+    s += arrow(78, 58, 92, 58, 'g');
+    s += arrow(118, 72, 88, 112, 'n', {bend: 8}) + arrow(96, 112, 124, 72, 's', {bend: 8}) + arrow(142, 72, 166, 112, 'n', {bend: -8}) + arrow(160, 112, 150, 72, 'k', {bend: -8});
+    Object.values(N).forEach(([x, y, n, t]) => s += card(x - 38, y - 14, 76, 28, t, 14) + text(x, y + 4, n, 'k-tc k-z10'));
+    s += rect(0, 0, 76, 28, 'k-lK k-thick', 14, ani('x', '94;94;136;136;94', 5, {kt: '0;.4;.45;.8;.85', ease: false, calc: 'discrete'}) + ani('y', '44;44;112;112;44', 5, {kt: '0;.4;.45;.8;.85', ease: false, calc: 'discrete'}), {fill: 'none', x: 94, y: 44});
+    s += code(115, 182, 'playback.travel("attack")', 'k', {size: 10.5});
+    s += card(232, 10, 118, 150, 'surf', 12) + text(291, 30, 'BlendSpace1D', 'k-tc k-z10') + line(246, 100, 336, 100, 'k-ln', '');
+    [['idle', 246], ['walk', 291], ['run', 336]].forEach(([n, x]) => s += path(`M${x} 94 l6 6 l-6 6 l-6 -6z`, 'k-N') + text(x, 122, n, 'k-tc k-z10'));
+    s += line(246, 70, 246, 130, 'k-lS', '', ani('x1', '246;336;246', 4, {}) + ani('x2', '246;336;246', 4, {}));
+    s += text(291, 56, 'السرعة', 'k-ts k-z11') + code(291, 148, 'blend_position', 's', {size: 10});
+    s += code(291, 182, 'velocity.x / speed', 's', {size: 10});
+    return s;
+  })()};
+
+  /* ================= الوحدة 9 ================= */
+
+  /* u9l1: نقطة التوقف وأزرار الخطوة */
+  F.debugger = {w: 360, h: 230, cap: 'نقطة التوقف توقف اللعبة على السطر فترى قيم المتغيرات، ثم تمشي سطراً سطراً: Step Into يدخل الدالة، Step Over يتخطاها، Step Out يخرج منها', svg: (() => {
+    const L = ['func take_damage(amount):', '    if amount > 100:', '        amount = 100', '    health -= amount', '    died.emit()'];
+    let s = codebox(10, 10, 222, L.map(l => '   ' + l), {lh: 20, z: 10, under: rect(14, 17, 214, 20, 'k-hl', 4, ani('y', '37;37;57;77;77;37', 6, {kt: '0;.2;.4;.6;.9;1', ease: false, calc: 'discrete'}))});
+    s += circle(22, 47, 4.5, 'k-K');
+    s += g(path('M11 42 l6 5 l-6 5z', 'k-S') + `<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 20;0 40;0 40;0 0" keyTimes="0;.2;.4;.6;.9;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/>`);
+    s += card(242, 10, 108, 118, 'surf', 12) + text(338, 30, 'المتغيرات', 'k-ts k-z11', 'end') +
+      text(252, 54, 'amount', 'k-tc k-z10', 'start') + text(338, 54, '150', 'k-tc k-z10 k-cS', 'end', ani('opacity', '1;1;0;0;1', 6, {kt: '0;.38;.4;.9;1', ease: false})) +
+      text(338, 54, '100', 'k-tc k-z10 k-cG', 'end', ani('opacity', '0;0;1;1;0', 6, {kt: '0;.38;.4;.9;1', ease: false}), {opacity: 0}) +
+      text(252, 76, 'health', 'k-tc k-z10', 'start') + text(338, 76, '80', 'k-tc k-z10', 'end') +
+      text(252, 98, 'self', 'k-tc k-z10', 'start') + text(338, 98, 'Player', 'k-tc k-z10', 'end');
+    const B = [['Step Into', 'n', 'F11'], ['Step Over', 's', 'F10'], ['Step Out', 'g', 'جديد 4.6']];
+    B.forEach(([n, t, k], i) => {
+      const x = 10 + i * 116;
+      s += card(x, 146, 108, 40, t, 10) + text(x + 54, 164, n, 'k-tc k-z11 k-b') + text(x + 54, 180, k, 'k-ts k-z10');
+    });
+    s += text(180, 214, 'وتتحكم بسرعة اللعبة من شريط اللعب', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u9l2: كيف تقرأ رسالة الخطأ */
+  F.errors = {w: 360, h: 226, cap: 'رسالة الخطأ تخبرك بثلاثة أشياء: ماذا حدث، وفي أي ملف وسطر، ومن استدعى الدالة. ابدأ دائماً بأول سطر', svg: (() => {
+    let s = card(10, 10, 340, 128, 'bg', 12) + rect(10, 10, 6, 128, 'k-K', 3) +
+      text(26, 32, 'E 0:00:03', 'k-tc k-z10 k-cK', 'start') + text(26, 52, "Invalid access to property 'position'", 'k-tc k-z10', 'start') +
+      text(26, 68, "on a base object of type 'null instance'.", 'k-tc k-z10', 'start') +
+      text(26, 92, 'enemy.gd:24 @ _physics_process()', 'k-tc k-z10 k-cS', 'start') +
+      text(26, 114, 'Stack: level.gd:12 → enemy.gd:24', 'k-tc k-z10 k-cM', 'start');
+    s += rect(20, 40, 324, 34, 'k-lK', 6, ani('opacity', '1;1;0;0;0;0;1', 6, {kt: '0;.3;.33;.63;.66;.97;1', ease: false, calc: 'discrete'}), {fill: 'none'}) +
+      rect(20, 80, 324, 18, 'k-lS', 6, ani('opacity', '0;0;1;1;0;0;0', 6, {kt: '0;.3;.33;.63;.66;.97;1', ease: false, calc: 'discrete'}), {fill: 'none', opacity: 0}) +
+      rect(20, 102, 324, 18, 'k-lM', 6, ani('opacity', '0;0;0;0;1;1;0', 6, {kt: '0;.3;.33;.63;.66;.97;1', ease: false, calc: 'discrete'}), {fill: 'none', opacity: 0});
+    [['1', 'ماذا حدث', 'K'], ['2', 'أين', 'S'], ['3', 'من استدعى', 'M']].forEach(([n, t, c], i) => {
+      const x = 300 - i * 116;
+      s += num(x + 30, 160, n, c, 10) + text(x + 16, 164, t, 'k-ts k-z11', 'end');
+    });
+    s += codebox(10, 180, 340, ['if player == null: return   # أو تأكد من وجوده'], {lh: 18, z: 10});
+    return s;
+  })()};
+
+  /* u9l3: ميزانية الإطار */
+  F.frame = {w: 360, h: 210, cap: 'لكي تعمل اللعبة بـ 60 إطاراً، يجب أن ينتهي كل إطار في 16.6 ميلي ثانية. Profiler يريك من أكل الوقت', svg: (() => {
+    let s = text(14, 22, 'إطار واحد', 'k-ts k-z11', 'start') + text(294, 22, '16.6 ms', 'k-tc k-z11', 'end');
+    const F1 = [['سكربت', 60, 'n'], ['فيزياء', 44, 's'], ['رسم', 90, 'p'], ['', 74, 'bg']];
+    let x = 14;
+    F1.forEach(([n, w, t]) => { s += rect(x, 32, w, 34, `k-${t}`, 6) + (n ? text(x + w / 2, 54, n, 'k-ts k-ink k-z11') : ''); x += w + 2; });
+    s += text(252, 54, 'متسع', 'k-ts k-z10');
+    s += text(14, 96, 'إطار بطيء', 'k-ts k-z11 k-cK', 'start');
+    const F2 = [['سكربت', 170, 'k'], ['فيزياء', 44, 's'], ['رسم', 100, 'p']];
+    x = 14;
+    F2.forEach(([n, w, t]) => { s += rect(x, 106, w, 34, `k-${t}`, 6) + text(x + w / 2, 128, n, 'k-ts k-ink k-z11'); x += w + 2; });
+    s += line(294, 26, 294, 150, 'k-lK k-dash', '') + text(300, 162, 'تجاوز الحد', 'k-ts k-z10 k-cK', 'start');
+    s += rect(13, 105, 172, 36, 'k-lK k-thick', 7, ani('opacity', '1;.2;1', 1.2, {}), {fill: 'none'});
+    s += code(180, 190, 'Debugger ← Profiler ← Start', 'surf', {size: 10.5});
+    return s;
+  })()};
+
+  /* u9l4: مسبح الرصاص */
+  F.pool = {w: 360, h: 214, cap: 'بدل إنشاء رصاصة وحذفها كل مرة، تحضّر عدداً منها مسبقاً: تأخذ واحدة مخفية، تطلقها، ثم تعيدها للمسبح', svg: (() => {
+    let s = card(10, 20, 120, 150, 'bg', 14) + text(70, 40, 'BulletPool', 'k-tc k-b k-z11');
+    for (let i = 0; i < 8; i++) s += rect(24 + (i % 4) * 24, 56 + Math.floor(i / 4) * 24, 16, 8, i < 2 ? 'k-surf' : 'k-S', 4, '', i < 2 ? {opacity: .4} : {});
+    s += text(70, 124, 'مخفية تنتظر', 'k-ts k-z11') + text(70, 142, 'process_mode', 'k-tc k-z10') + text(70, 158, 'DISABLED', 'k-tc k-z10');
+    s += rect(146, 20, 204, 150, 'k-bg', 14) + rect(160, 110, 34, 26, 'k-N k-sh', 7);
+    const P = 'M110 60 C150 40 170 120 200 123 L340 123';
+    s += path('M130 76 C150 76 150 123 196 123', 'k-lG k-dash', 'fg') + path('M340 70 C300 10 160 10 130 52', 'k-lS k-dash', 'fs');
+    s += rect(-8, -4, 16, 8, 'k-S k-glow', 4, along('M200 123 L340 123', 1.4)) + rect(-8, -4, 16, 8, 'k-S k-glow', 4, along('M200 123 L340 123', 1.4, {begin: '-0.7s'}));
+    s += text(250, 62, 'return_bullet()', 'k-tc k-z10') + text(214, 160, 'get_bullet()', 'k-tc k-z10');
+    s += text(180, 196, 'لا instantiate ولا queue_free أثناء القتال', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u9l5: ما لا يُرى لا يُحسب */
+  F.mobileperf = {w: 360, h: 220, cap: 'VisibleOnScreenEnabler2D يوقف معالجة الأعداء خارج الشاشة، فلا يدفع الهاتف ثمن ما لا يراه اللاعب', svg: (() => {
+    let s = rect(10, 10, 340, 170, 'k-bg', 12) + rect(104, 34, 150, 120, 'k-n', 10) + rect(104, 34, 150, 120, 'k-lN k-thick', 10, '', {fill: 'none'}) +
+      text(179, 52, 'الشاشة', 'k-ts k-z11 k-cN');
+    const E = [[30, 60], [40, 130], [150, 90], [210, 120], [290, 50], [310, 140], [190, 70]];
+    E.forEach(([x, y]) => {
+      const on = x > 104 && x < 254 && y > 34 && y < 154;
+      s += circle(x, y, 9, on ? 'k-K k-sh' : 'k-M', on ? ani('cy', `${y};${y - 6};${y}`, 1, {}) : '', on ? {} : {opacity: .5});
+      if (!on) s += text(x, y + 22, 'zZ', 'k-ts k-z10');
+    });
+    s += pill(90, 200, 'Compatibility للهواتف', 'g', {size: 10.5}) + pill(268, 200, 'اكتب أنواع المتغيرات', 's', {size: 10.5});
+    return s;
+  })()};
+
+  return F;
+})());
+
+Object.assign(FIG_AT, {
+  u8l1: [['folders', 1]],
+  u8l2: [['fsm', 0]],
+  u8l3: [['components', 0]],
+  u8l4: [['eventbus', 0]],
+  u8l5: [['inherit', 0]],
+  u8l6: [['animtree', 1]],
+  u9l1: [['debugger', 2]],
+  u9l2: [['errors', 0]],
+  u9l3: [['frame', 0]],
+  u9l4: [['pool', 0]],
+  u9l5: [['mobileperf', 0]]
+});
+
+/* رسوم الوحدتين 10 و11: المؤثرات البصرية، ثم ذكاء الأعداء */
+Object.assign(FIGS, (() => {
+  const {rect, card, text, circle, line, path, g, move, arrow, pill, code, num, label, gicon, gnode, tree, win, phone, codebox, ani, along, runner, pulse, r1} = FK;
+  const F = {};
+
+  /* u10l1: الجسيمات تنطلق من نقطة وتعيش ثم تختفي */
+  F.particles = {w: 360, h: 220, cap: 'GPUParticles2D يطلق جسيمات كثيرة من نقطة واحدة: amount عددها، lifetime عمرها، وone_shot مع explosiveness = 1 يصنع انفجاراً', svg: (() => {
+    let s = rect(10, 10, 196, 200, 'k-bg', 14);
+    const cx = 108, cy = 112, n = 16;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2 + .2, d = 70 + (i % 3) * 12, x = r1(cx + Math.cos(a) * d), y = r1(cy + Math.sin(a) * d + 18);
+      const tone = ['S', 'K', 'S', 'G'][i % 4], dur = 1.6 + (i % 4) * .15, begin = -(i % 5) * .3 + 's';
+      s += circle(cx, cy, 4, `k-${tone}`, el2(x, y, dur, begin));
+    }
+    function el2(x, y, dur, begin) {
+      return `<animate attributeName="cx" values="${cx};${x}" dur="${dur}s" begin="${begin}" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0 .6 .4 1"/>` +
+        `<animate attributeName="cy" values="${cy};${y}" dur="${dur}s" begin="${begin}" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".2 0 .8 1"/>` +
+        `<animate attributeName="opacity" values="1;1;0" keyTimes="0;.6;1" dur="${dur}s" begin="${begin}" repeatCount="indefinite"/>` +
+        `<animate attributeName="r" values="4;2" dur="${dur}s" begin="${begin}" repeatCount="indefinite"/>`;
+    }
+    s += circle(cx, cy, 7, 'k-N k-glow');
+    const P = [['amount', '32'], ['lifetime', '0.6'], ['one_shot', 'true'], ['explosiveness', '1.0'], ['gravity', '(0, 98)']];
+    s += card(216, 10, 134, 200, 'surf', 12) + text(338, 32, 'ParticleProcessMaterial', 'k-tc k-z10', 'end');
+    P.forEach(([k, v], i) => {
+      const y = 58 + i * 30;
+      s += text(226, y, k, 'k-tc k-z10', 'start') + text(340, y, v, 'k-tc k-z10 k-cS', 'end') + line(226, y + 10, 340, y + 10, 'k-ln k-fade', '');
+    });
+    return s;
+  })()};
+
+  /* u10l2: ظلام وضوء وظل */
+  F.lights = {w: 360, h: 220, cap: 'CanvasModulate يظلم المشهد، وPointLight2D يضيء دائرة حوله، وLightOccluder2D يرمي ظلاً خلف العائق', svg: (() => {
+    let s = rect(10, 10, 220, 200, 'k-wall', 14);
+    s += circle(80, 90, 68, 'k-S', ani('r', '68;63;70;66;68', 1.6, {ease: false}), {opacity: .14}) + circle(80, 90, 44, 'k-S', ani('r', '44;41;46;43;44', 1.6, {ease: false}), {opacity: .16}) +
+      circle(80, 90, 22, 'k-S', '', {opacity: .25});
+    s += path('M150 70 L230 30 L230 150 L150 110 Z', 'k-wall', '', '', {opacity: .9});
+    s += rect(140, 70, 14, 40, 'k-M', 3) + rect(138, 68, 18, 44, 'k-lP k-dash', 3, '', {fill: 'none'});
+    s += circle(80, 90, 8, 'k-S k-glow') + path('M80 70 v-8 M80 110 v8 M60 90 h-8 M100 90 h8', 'k-lS k-thin', '');
+    s += rect(30, 160, 20, 24, 'k-N', 5, '', {opacity: .5});
+    const L = [['CanvasModulate', 'يظلم الكل', 'surf', 20], ['PointLight2D', 'مصدر ضوء', 's', 86], ['LightOccluder2D', 'يرمي الظل', 'p', 152]];
+    L.forEach(([n, d, t, y]) => s += card(240, y, 110, 50, t, 10) + text(295, y + 21, n, 'k-tc k-z10') + text(295, y + 39, d, 'k-ts k-z11'));
+    s += path('M238 111 C200 111 190 96 158 92', 'k-lP k-dash', 'fp') + path('M238 52 C160 40 120 60 92 82', 'k-lS k-dash', 'fs');
+    return s;
+  })()};
+
+  /* u10l3: UV إحداثيات داخل الصورة */
+  F.uv = {w: 360, h: 216, cap: 'UV يخبر الشيدر أين هو البكسل داخل الصورة: (0, 0) أعلى اليسار و(1, 1) أسفل اليمين، فيلوّن كل بكسل حسب مكانه', svg: (() => {
+    let s = '';
+    const X = 30, Y = 22, N = 8, C = 20;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+      s += rect(X + x * C, Y + y * C, C, C, (x + y) % 2 ? 'k-N' : 'k-G', 0, '', {opacity: r1(.15 + .8 * (x / (N - 1)) * .6 + .25 * (y / (N - 1)))});
+    s += rect(X, Y, N * C, N * C, 'k-ln', 4, '', {fill: 'none'}) +
+      text(X - 4, Y - 8, '(0, 0)', 'k-tc k-z10', 'start') + text(X + N * C + 4, Y + N * C + 16, '(1, 1)', 'k-tc k-z10', 'end') +
+      arrow(X, Y + N * C + 12, X + 70, Y + N * C + 12, 'g') + text(X + 78, Y + N * C + 16, 'UV.x', 'k-tc k-z10 k-cG', 'start');
+    s += g(circle(0, 0, 6, 'k-S k-glow') + circle(0, 0, 11, 'k-lS'), {}).replace('</g>', along(`M${X + 30} ${Y + 30} L${X + 130} ${Y + 50} L${X + 110} ${Y + 130} L${X + 40} ${Y + 110} Z`, 6) + '</g>');
+    s += codebox(206, 30, 144, ['shader_type', '  canvas_item;', '', 'void fragment() {', '  COLOR.rg = UV;', '}'], {lh: 17, z: 10, hl: [4]});
+    s += text(278, 178, 'كل بكسل يُحسب', 'k-ts k-z11') + text(278, 196, 'في نفس اللحظة', 'k-ts k-z11');
+    return s;
+  })()};
+
+  /* u10l4: ثلاثة شيدرات عملية */
+  F.shaders = {w: 360, h: 210, cap: 'ثلاثة شيدرات ستستخدمها كثيراً: وميض أبيض عند الضرر، حدود حول الشخصية، وتموج للماء بدالة sin والوقت TIME', svg: (() => {
+    let s = '';
+    const P = [['وميض الضرر', 'flash', 's'], ['الحدود', 'outline', 'n'], ['تموج الماء', 'wave', 'g']];
+    P.forEach(([n, k, t], i) => {
+      const x = 10 + i * 116;
+      s += card(x, 10, 108, 150, 'bg', 12) + text(x + 54, 32, n, 'k-t k-z12');
+      const cx = x + 54;
+      if (k === 'flash') {
+        s += rect(cx - 18, 66, 36, 44, 'k-K k-sh', 9) + rect(cx - 18, 66, 36, 44, 'k-tw', 9, ani('opacity', '0;0;1;0;1;0;0', 2, {kt: '0;.5;.55;.62;.68;.75;1', ease: false}), {opacity: 0});
+        s += code(cx, 136, 'flash = 1.0', 's', {size: 10});
+      } else if (k === 'outline') {
+        s += rect(cx - 21, 63, 42, 50, 'k-lN k-thick', 11, ani('opacity', '1;.4;1', 1.4, {}), {fill: 'none'}) + rect(cx - 18, 66, 36, 44, 'k-G k-sh', 9);
+        s += code(cx, 136, 'width = 2.0', 'n', {size: 10});
+      } else {
+        const wave = ph => {
+          let d = `M${x + 8} 96`;
+          for (let j = 0; j <= 23; j++) d += ` L${x + 8 + j * 4} ${r1(96 + Math.sin(j / 23 * Math.PI * 3 + ph) * 7)}`;
+          return d;
+        };
+        s += path(wave(0), 'k-lN k-thick', '', `<animate attributeName="d" values="${wave(0)};${wave(Math.PI)};${wave(Math.PI * 2)}" dur="2s" repeatCount="indefinite"/>`) +
+          rect(x + 8, 104, 92, 22, 'k-n', 6, '', {opacity: .6});
+        s += code(cx, 146, 'sin(TIME)', 'g', {size: 10});
+      }
+    });
+    s += codebox(10, 172, 340, ['COLOR.rgb = mix(COLOR.rgb, vec3(1.0), flash);'], {lh: 16, z: 10});
+    return s;
+  })()};
+
+  /* u10l5: الإحساس: انضغاط، هزة، تجميد */
+  F.juice = {w: 360, h: 214, cap: 'لمسات صغيرة تصنع الإحساس: الشخصية تنضغط عند الهبوط، الشاشة تهتز عند الضربة، والزمن يتجمد لجزء من الثانية', svg: (() => {
+    let s = '';
+    const P = [['انضغاط وتمدد', 's'], ['هزة الشاشة', 'k'], ['تجميد اللحظة', 'p']];
+    P.forEach(([n, t], i) => s += card(10 + i * 116, 10, 108, 150, 'bg', 12) + text(64 + i * 116, 32, n, 'k-t k-z12'));
+    s += rect(48, 136, 32, 4, 'k-M', 2) + rect(48, 96, 32, 40, 'k-S k-sh', 8,
+      ani('width', '32;44;26;32', 1.4, {kt: '0;.2;.5;1'}) + ani('x', '48;42;51;48', 1.4, {kt: '0;.2;.5;1'}) + ani('height', '40;28;48;40', 1.4, {kt: '0;.2;.5;1'}) + ani('y', '96;108;88;96', 1.4, {kt: '0;.2;.5;1'}));
+    s += g(rect(142, 56, 72, 80, 'k-lK', 8, '', {fill: 'none'}) + rect(166, 92, 22, 22, 'k-K', 5) +
+      `<animateTransform attributeName="transform" type="translate" values="0 0;4 -3;-3 2;2 3;-2 -2;0 0;0 0" keyTimes="0;.06;.12;.18;.24;.3;1" dur="1.6s" repeatCount="indefinite"/>`);
+    let d = 'M246 80';
+    s += line(246, 132, 334, 132, 'k-ln', '') + text(246, 148, '0', 'k-tc k-z10') + text(334, 148, 'ث', 'k-ts k-z10');
+    s += path('M246 70 H280 L284 126 H296 L300 70 H334', 'k-lP k-thick', '') + text(290, 60, 'time_scale', 'k-tc k-z10');
+    s += circle(0, 0, 4.5, 'k-P k-glow', along('M246 70 H280 L284 126 H296 L300 70 H334', 2, {kp: '0;.35;.4;.75;.8;1', kt: '0;.3;.32;.7;.72;1'}));
+    s += code(90, 188, 'Engine.time_scale = 0.05', 'p', {size: 10.5}) + code(272, 188, 'randf_range(0.9, 1.15)', 's', {size: 10.5});
+    return s;
+  })()};
+
+  /* ================= الوحدة 11 ================= */
+
+  /* u11l1: المسار حول العوائق */
+  F.navpath = {w: 360, h: 236, cap: 'NavigationRegion2D يحدد أين يمكن المشي، وNavigationAgent2D يحسب طريقاً حول العوائق نقطة بعد نقطة', svg: (() => {
+    let s = rect(10, 10, 340, 196, 'k-bg', 14) + path('M24 24 H336 V192 H24 Z', 'k-g', '', '', {opacity: .5}) +
+      rect(110, 24, 40, 110, 'k-wall', 6) + rect(220, 90, 40, 102, 'k-wall', 6);
+    const P = 'M50 160 L100 150 L160 148 L196 76 L272 70 L310 120';
+    s += path(P, 'k-lS k-dash', '');
+    [[100, 150], [160, 148], [196, 76], [272, 70]].forEach(([x, y]) => s += circle(x, y, 4, 'k-S'));
+    s += path('M308 104 v26 M308 104 l14 5 l-14 5', 'k-lG', '') + circle(308, 132, 3, 'k-G');
+    s += g(rect(-10, -12, 20, 24, 'k-K k-sh', 6), {}).replace('</g>', along(P, 5) + '</g>');
+    s += code(82, 40, 'target_position', 'g', {size: 10.5}) + code(180, 222, 'get_next_path_position()', 'k', {size: 10.5});
+    return s;
+  })()};
+
+  /* u11l2: حارس بثلاث حالات */
+  F.guard = {w: 360, h: 220, cap: 'الحارس يحرس بين نقاط ثابتة، فإن رأى اللاعب طارده، وإن اقترب منه بما يكفي هاجم', svg: (() => {
+    let s = rect(10, 10, 340, 140, 'k-bg', 14);
+    const pts = [[40, 50], [200, 50], [200, 120], [40, 120]];
+    s += path('M40 50 H200 V120 H40 Z', 'k-ln k-dash', '');
+    pts.forEach(([x, y], i) => s += path(`M${x} ${y} l-5 -10 h10 z`, 'k-G') + text(x + (i % 3 ? 14 : -14), y + (i < 2 ? -6 : 16), 'P' + (i + 1), 'k-tc k-z10'));
+    s += g(path('M0 0 L60 -24 A64 64 0 0 1 60 24 Z', 'k-s', '', '', {opacity: .45}) + rect(-10, -12, 20, 24, 'k-K k-sh', 6) +
+      `<animateMotion path="M40 50 H200 V120 H40 Z" dur="8s" rotate="auto" repeatCount="indefinite"/>`);
+    s += rect(286, 72, 20, 24, 'k-N k-sh', 6);
+    const S = [['حراسة', 'Patrol', 'g'], ['مطاردة', 'Chase', 's'], ['هجوم', 'Attack', 'k']];
+    S.forEach(([a, b, t], i) => {
+      const x = 14 + i * 116;
+      s += card(x, 162, 100, 44, t, 22) + text(x + 50, 182, a, 'k-t k-z12') + text(x + 50, 198, b, 'k-tc k-z10');
+      if (i < 2) s += arrow(x + 102, 184, x + 114, 184, t);
+    });
+    return s;
+  })()};
+
+  /* u11l3: مخروط الرؤية وشعاع خط النظر */
+  F.vision = {w: 360, h: 210, cap: 'الحارس يرى اللاعب إذا كان داخل المخروط (مسافة وزاوية) ولا يحجبه جدار. الشعاع RayCast2D يكشف الجدار', svg: (() => {
+    let s = rect(10, 10, 340, 190, 'k-bg', 14);
+    s += path('M60 105 L300 30 A250 250 0 0 1 300 180 Z', 'k-s', '', '', {opacity: .35}) + rect(48, 93, 24, 24, 'k-K k-sh', 6);
+    s += rect(190, 40, 16, 50, 'k-wall', 4);
+    s += line(72, 105, 252, 62, 'k-lK k-dash', '') + circle(198, 72, 5, 'k-K') + rect(244, 50, 20, 24, 'k-N k-sh', 6, '', {opacity: .6}) + text(254, 44, 'محجوب', 'k-ts k-z10 k-cK');
+    s += line(72, 105, 250, 150, 'k-lG k-thick', 'fg') + rect(250, 138, 20, 24, 'k-N k-sh', 6, ani('y', '138;150;138', 3, {})) + text(296, 170, 'مرئي', 'k-ts k-z11 k-cG');
+    s += text(100, 160, 'view_angle = 70°', 'k-tc k-z10', 'middle', '', {direction: 'ltr'}) + text(100, 178, 'view_distance = 220', 'k-tc k-z10');
+    return s;
+  })()};
+
+  /* u11l4: التجنب: كل وكيل يحافظ على مسافة */
+  F.avoidance = {w: 360, h: 214, cap: 'مع Avoidance يعدّل كل وكيل سرعته ليمر من الممر دون أن يصطدم بغيره، وتصلك السرعة الآمنة عبر velocity_computed', svg: (() => {
+    let s = rect(10, 10, 340, 160, 'k-bg', 14) + rect(160, 10, 40, 56, 'k-wall', 0) + rect(160, 114, 40, 56, 'k-wall', 0);
+    const A = [['M40 50 C120 50 140 84 180 84 C230 84 260 40 320 40', 'K', 0], ['M40 90 C120 90 140 92 180 92 C230 92 260 90 320 90', 'S', -1.3], ['M40 130 C120 130 140 100 180 100 C230 100 260 140 320 140', 'G', -2.6]];
+    A.forEach(([d, t, b]) => {
+      s += path(d, `k-l${t} k-dash`, '', '', {opacity: .5}) +
+        g(circle(0, 0, 13, `k-l${t}`, '', {opacity: .6}) + circle(0, 0, 8, `k-${t} k-sh`)).replace('</g>', along(d, 4, {begin: b + 's'}) + '</g>');
+    });
+    s += text(110, 190, 'radius', 'k-tc k-z10') + text(110, 206, 'نصف قطر الحماية', 'k-ts k-z10') + code(266, 196, 'velocity_computed', 'surf', {size: 10.5});
+    return s;
+  })()};
+
+  /* u11l5: منحنى الصعوبة: يصعد مع فترات راحة */
+  F.difficulty = {w: 360, h: 222, cap: 'الصعوبة الجيدة تصعد على شكل موجات: توتر ثم راحة ثم توتر أعلى. واحفظ أرقامها في ملف Difficulty لكل مستوى', svg: (() => {
+    let s = rect(10, 10, 340, 140, 'k-bg', 12) + line(24, 134, 340, 134, 'k-ln', 'fm') + line(24, 134, 24, 20, 'k-ln', 'fm') +
+      text(336, 128, 'الزمن', 'k-ts k-z10', 'end') + text(30, 30, 'الصعوبة', 'k-ts k-z10', 'start');
+    const d = 'M24 124 C50 110 60 96 80 104 C100 112 110 86 140 80 C160 76 170 98 190 90 C220 78 230 50 260 58 C280 64 290 40 330 30';
+    s += path('M24 124 L330 34', 'k-ln k-dash', '') + path(d, 'k-lS k-thick', '') + runner(d, 5, 'S', 5);
+    [['80', 104], ['190', 90]].forEach(([x, y]) => s += text(+x, y + 20, 'راحة', 'k-ts k-z10 k-cG'));
+    s += text(260, 78, 'ذروة', 'k-ts k-z10 k-cK');
+    const D = [['easy.tres', 'G', '0.7'], ['normal.tres', 'S', '1.0'], ['hard.tres', 'K', '1.4']];
+    D.forEach(([n, t, v], i) => {
+      const x = 14 + i * 116;
+      s += card(x, 160, 104, 50, t.toLowerCase(), 10) + text(x + 52, 180, n, 'k-tc k-z10') + text(x + 52, 198, 'speed × ' + v, 'k-tc k-z10', 'middle', '', {direction: 'ltr'});
+    });
+    return s;
+  })()};
+
+  return F;
+})());
+
+Object.assign(FIG_AT, {
+  u10l1: [['particles', 1]],
+  u10l2: [['lights', 1]],
+  u10l3: [['uv', 0]],
+  u10l4: [['shaders', 0]],
+  u10l5: [['juice', 0]],
+  u11l1: [['navpath', 2]],
+  u11l2: [['guard', 0]],
+  u11l3: [['vision', 0]],
+  u11l4: [['avoidance', 0]],
+  u11l5: [['difficulty', 0]]
+});
 
 </script>
 <script>
@@ -5190,7 +6278,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.8.1';
+const VERSION = '1.9.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
@@ -5839,8 +6927,10 @@ function renderLesson(id, el){
     <div class="kick"><span class="chip nile">${u.final ? 'مشروع التخرج' : 'الوحدة ' + ar(ui + 1)}</span>${S.done[id] ? `<span class="chip reed">${icon('check','i s')}مكتمل</span>` : ''}</div>
     <h2>${esc(l.title)}</h2>
     <div class="rmeta"><span>${icon('clock','i s')} ${ar(l.mins)} دقائق</span><span>${icon('star','i s')} ${ar(20 + l.quiz.length * 5)} XP</span></div>`;
-  const figAt = FIG_AT[id] || [];
-  const figHTML = f => { const g = FIGS[f]; return g ? `<figure class="fig"><svg viewBox="0 0 340 ${g.h}" role="img" aria-label="${esc(g.cap)}">${g.svg}</svg><figcaption>${g.cap}</figcaption></figure>` : ''; };
+  const figAt = (FIG_AT[id] || []).map(([f, w]) => [f, typeof w === 'number' ? w : Math.max(0, l.blocks.findIndex(b => JSON.stringify(b).includes(w)))]);
+  let fno = 0;
+  const figHTML = f => { const g = FIGS[f]; if (!g) return ''; fno++;
+    return `<figure class="${g.w ? 'fig' : 'fig fig-old'}"${g.still != null ? ` data-still="${g.still}"` : ''}><svg viewBox="0 0 ${g.w || 340} ${g.h}" role="img" aria-label="${esc(g.cap)}">${g.svg}</svg>${/<animate/.test(g.svg) ? `<button class="frep" data-frep aria-label="أعد الحركة">${icon('replay','i s')}</button>` : ''}<figcaption><b class="fno">شكل ${ar(fno)}</b><span>${g.cap}</span></figcaption></figure>`; };
   l.blocks.forEach((b, bi) => {
     switch (b.t){
       case 'fig': out += figHTML(b.f); break;
@@ -5868,10 +6958,24 @@ function renderLesson(id, el){
   });
   out += `<div class="card quiz" id="quiz"></div></article>`;
   el.innerHTML = out;
-  if (reduce()) $$(".fig svg", el).forEach(s => s.pauseAnimations && s.pauseAnimations());
+  setupFigs(el);
   Q = {x, i:0, score:0, answered:false, marks:[]};
   renderQ();
 }
+let FIG_IO = null;
+function setupFigs(el){
+  const svgs = $$('.fig svg', el).filter(s => s.pauseAnimations);
+  if (FIG_IO) { FIG_IO.disconnect(); FIG_IO = null; }
+  if (reduce()) { svgs.forEach(s => { s.pauseAnimations(); s.setCurrentTime(+s.parentNode.dataset.still || 0); }); return; }
+  if (!('IntersectionObserver' in window)) return;
+  FIG_IO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations()), {threshold:.2});
+  svgs.forEach(s => { s.pauseAnimations(); FIG_IO.observe(s); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-frep]'); if (!b) return;
+  const s = b.parentNode.querySelector('svg'); if (!s || !s.setCurrentTime) return;
+  s.setCurrentTime(0); s.unpauseAnimations(); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); buzz(8);
+});
 function renderQ(){
   const {x, i} = Q, l = x.l, q = l.quiz[i];
   const dots = l.quiz.map((_, k) => `<i class="${Q.marks[k] === true ? 'ok' : Q.marks[k] === false ? 'no' : k === i ? 'cur' : ''}"></i>`).join('');
