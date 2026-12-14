@@ -691,7 +691,7 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
    ====================================================== */
 const COURSE = {
   title: 'جيم نايل',
-  version: 'Godot 4.7',
+  version: 'Godot 4.8',
   units: [
   /* ================= الوحدة 1 ================= */
   {
@@ -725,7 +725,7 @@ const COURSE = {
       id: 'u1l2', title: 'التثبيت وإنشاء أول مشروع', mins: 7,
       blocks: [
         {t:'h', h:'على الحاسوب'},
-        {t:'p', h:'حمّل Godot من موقعه الرسمي <code>godotengine.org</code>. اختر آخر إصدار مستقر (هذا الكورس مكتوب على <b>Godot 4.7</b>)، والنسخة العادية <b>Standard</b> وليس نسخة .NET (تلك لمن يريد C#). البرنامج ملف واحد لا يحتاج تثبيتاً.'},
+        {t:'p', h:'حمّل Godot من موقعه الرسمي <code>godotengine.org</code>. اختر آخر إصدار مستقر (هذا الكورس مكتوب على <b>Godot 4.8</b>)، والنسخة العادية <b>Standard</b> وليس نسخة .NET (تلك لمن يريد C#). البرنامج ملف واحد لا يحتاج تثبيتاً.'},
         {t:'code', lang:'sh', cap:'على لينكس', c:
 `# فك الضغط ثم اجعل الملف قابلاً للتشغيل
 unzip Godot_v4.*_linux.x86_64.zip
@@ -766,12 +766,13 @@ chmod +x Godot_v4.*_linux.x86_64
           '<b>Node</b> بجانب Inspector: الإشارات والمجموعات (سنحتاجها في الوحدة 4).',
           'اللوحة السفلية: <b>Output</b> لرسائل <code>print</code> والأخطاء، و<b>Debugger</b>، و<b>Animation</b>.'
         ]},
-        {t:'info', h:'من Godot 4.6 تأتي الواجهة بثيم <b>Modern</b> الجديد، وتقدر تسحب أي لوحة (Dock) وتضعها في أي جهة أو تفصلها في نافذة. وفي أدوات الـ Viewport صار <b>Select</b> (مفتاح <b>V</b>) للتحديد فقط، و<b>Transform</b> (مفتاح <b>Q</b>) للتحريك والتدوير والتكبير معاً. وإذا رأيت صورة لواجهة قديمة فالأسماء نفسها، فقط الشكل تغيّر.'},
+        {t:'info', h:'من Godot 4.6 تأتي الواجهة بثيم <b>Modern</b> الجديد، وتقدر تسحب أي لوحة (Dock) وتضعها في أي جهة أو تفصلها في نافذة. وفي أدوات الـ Viewport صار <b>Select</b> (مفتاح <b>V</b>) للتحديد فقط، و<b>Transform</b> (مفتاح <b>Q</b>) للتحريك والتدوير والتكبير معاً. وإذا رأيت صورة لواجهة قديمة فالأسماء نفسها، فقط الشكل تغيّر. ومن Godot 4.8 صارت شاشات <b>2D</b> و<b>3D</b> و<b>Script</b> نفسها لوحات أيضاً: تقدر تفصل محرر الكود في نافذة مستقلة بزر أيمن على تبويبه، وهذا مريح مع شاشتين.'},
         {t:'h', h:'تشغيل اللعبة'},
         {t:'list', items:[
           '<b>F5</b> أو زر التشغيل أعلى اليمين: يشغّل المشروع من المشهد الرئيسي.',
           '<b>F6</b>: يشغّل المشهد المفتوح حالياً فقط، مفيد للتجربة السريعة.',
-          '<b>F8</b>: يوقف التشغيل.'
+          '<b>F8</b>: يوقف التشغيل.',
+          '<b>Alt+Enter</b> داخل اللعبة المشغّلة: ملء الشاشة أو الخروج منه. هذا الاختصار مدمج من Godot 4.8، وتغيّره من فعل <code>ui_toggle_fullscreen</code> في Input Map.'
         ]},
         {t:'info', h:'<code>res://</code> هو مجلد مشروعك (للقراءة في اللعبة المصدّرة). أما <code>user://</code> فمجلد خاص بالمستخدم تحفظ فيه بيانات اللاعب، وسنستخدمه في درس الحفظ.'}
       ],
@@ -1826,6 +1827,7 @@ func _on_body_entered(body: Node2D) -> void:
           '<code>GridContainer</code>: شبكة بعدد أعمدة تحدده.',
           '<code>PanelContainer</code>: خلفية للمحتوى (مثل البطاقة).'
         ]},
+        {t:'info', h:'جديد Godot 4.8: فعّل <code>auto_font_size</code> في Label وحدد <code>min_font_size</code> و<code>max_font_size</code>، فيصغّر الخط نفسه ليتسع النص في مكانه. مفيد جداً للنصوص العربية الطويلة على الشاشات الصغيرة. وفي المشاريع الجديدة صار التنقل بين الأزرار بلوحة المفاتيح ويد التحكم يختار الزر الأقرب في الاتجاه بذكاء أكثر.'},
         {t:'h', h:'قائمة رئيسية في دقيقتين'},
         {t:'tree', nodes:[
           ['MainMenu','Control',0],
@@ -2051,6 +2053,7 @@ func _set_volume(value: float, bus_name: String) -> void:
           'في FileSystem: زر أيمن ← <b>New Resource</b> ← <b>Theme</b>، واحفظه <code>ui_theme.tres</code>.',
           'في محرر الثيم أضف نوع <b>Button</b>، ومن تبويب StyleBox اختر <b>normal</b> ← <b>New StyleBoxFlat</b>. لوّنه واجعل Corner Radius حوالي 12.',
           'كرر لحالات <b>hover</b> و<b>pressed</b> و<b>focus</b> بدرجات أفتح وأغمق.',
+          'من Godot 4.8 يحمل الثيم أصواتاً أيضاً: ضع صوتاً قصيراً لضغط الزر وتبديل التبويب، فتسمعه كل أزرار اللعبة دون سطر كود.',
           'اسحب ملف خط عربي (مثلاً Cairo أو Tajawal بصيغة ttf) إلى <b>Default Font</b> في الثيم، وحدد <b>Default Font Size</b>.',
           'ضع الثيم في عقدة الجذر للواجهة، أو للمشروع كله من <b>Project Settings ← GUI ← Theme ← Custom</b>.'
         ]},
@@ -2335,8 +2338,8 @@ func _ready() -> void:
       blocks: [
         {t:'h', h:'التجهيز مرة واحدة'},
         {t:'steps', items:[
-          'ثبّت <b>OpenJDK 17</b> و<b>Android SDK</b> (أسهل طريق: Android Studio، أو أدوات سطر الأوامر فقط).',
-          'في Godot: <b>Editor ← Editor Settings ← Export ← Android</b>، وحدد مسار Java SDK ومسار Android SDK.',
+          'من Godot 4.8 افتح <b>Android SDK Manager</b> من قائمة <b>Project</b> أو من نافذة التصدير. هو ينزّل <b>Java</b> و<b>Android SDK</b> ويضبط مساراتهما بنفسه، فلا تحتاج Android Studio.',
+          'في نسخ أقدم من 4.8: ثبّت OpenJDK 17 وAndroid SDK بنفسك، ثم حدد مساريهما في <b>Editor ← Editor Settings ← Export ← Android</b>.',
           'نزّل قوالب التصدير لنفس إصدار محررك. من Godot 4.7 يعرض عليك نافذة التصدير تنزيل قالب أندرويد وحده بدل كل المنصات، وهذا أخف بكثير.'
         ]},
         {t:'h', h:'إعداد التصدير'},
@@ -2351,7 +2354,7 @@ func _ready() -> void:
         {t:'tip', h:'وصّل هاتفك بكابل USB مع تفعيل "تصحيح USB"، وستظهر أيقونة أندرويد أعلى المحرر: ضغطة واحدة تثبّت اللعبة وتشغّلها على هاتفك مباشرة.'},
         {t:'h', h:'نسخة المتجر: AAB موقّع'},
         {t:'list', items:[
-          'Google Play يطلب صيغة <b>AAB</b>. فعّل <b>Gradle Build ← Use Gradle Build</b> وثبّت القالب من <b>Project ← Install Android Build Template</b>، ثم اختر Export Format = AAB.',
+          'Google Play يطلب صيغة <b>AAB</b>. فعّل <b>Gradle Build ← Use Gradle Build</b> ثم اختر Export Format = AAB. من Godot 4.8 ينشئ المحرر مجلد البناء <code>android/build</code> ويحدّثه بنفسه عند الحاجة، وفي النسخ الأقدم ثبّته من <b>Project ← Install Android Build Template</b>.',
           'اصنع مفتاح توقيع خاصاً بك مرة واحدة واحفظه:'
         ]},
         {t:'code', lang:'sh', cap:'terminal', c:
@@ -2364,6 +2367,7 @@ func _ready() -> void:
       ],
       quiz: [
         {q:'أي صيغة يطلبها Google Play للنشر؟', o:['APK','AAB','ZIP'], a:1, e:'APK للتجربة، وAAB للمتجر.'},
+        {q:'في Godot 4.8، ما الأداة التي تنزّل Java وAndroid SDK من داخل المحرر؟', o:['Android SDK Manager','Asset Store','Project Manager'], a:0, e:'تفتحها من قائمة Project أو من نافذة التصدير.'},
         {q:'ماذا يحدث إذا ضاع مفتاح التوقيع؟', o:['لا شيء','لا تقدر تحدّث اللعبة المنشورة بنفس المفتاح','تُحذف اللعبة'], a:1, e:'احفظ المفتاح وكلمة المرور في مكان آمن دائماً.'},
         {q:'ما الذي يجب زيادته مع كل رفع جديد للمتجر؟', o:['Unique Name','Version Code','اسم اللعبة'], a:1, e:'المتجر يرفض رفع Version Code مكرر أو أقل.'}
       ]
@@ -2515,7 +2519,7 @@ func take_damage(amount: int) -> void:
 func _change_mode(new_mode: Mode) -> void:
     mode = new_mode`},
         {t:'tip', h:'الترتيب الرسمي: class_name ثم extends ثم الإشارات ثم enum ثم الثوابت ثم @export ثم المتغيرات ثم @onready ثم دوال Godot المدمجة ثم دوالك العامة ثم الخاصة. عندما يتبع كل ملف نفس الترتيب تقرأ أي سكربت بنظرة.'},
-        {t:'warn', h:'لا تنقل الملفات بمدير ملفات نظامك. انقلها من لوحة FileSystem داخل Godot ليحدّث كل المسارات التي تشير إليها، وإلا ستنكسر المشاهد.'}
+        {t:'warn', h:'لا تنقل الملفات بمدير ملفات نظامك. انقلها من لوحة FileSystem داخل Godot ليحدّث كل المسارات التي تشير إليها (ومن 4.8 يستطيع محرر السكربت أيضاً إعادة تسمية متغير أو دالة في المشروع كله، كميزة تجريبية)، وإلا ستنكسر المشاهد.'}
       ],
       quiz: [
         {q:'أي تنظيم أفضل لمشروع كبير؟', o:['مجلد لكل نوع: كل الصور معاً وكل السكربتات معاً','مجلد لكل ميزة: كل ما يخص العدو في مكان واحد','كل الملفات في res:// مباشرة'], a:1, e:'الترتيب حسب الميزة يجعل التعديل والحذف والبحث في مكان واحد.'},
@@ -3092,6 +3096,7 @@ func _start_invincibility() -> void:
           '<code>print_debug(x)</code>: مثل print لكن يضيف اسم الملف ورقم السطر.',
           'تبويب <b>Evaluator</b> في Debugger (من 4.4): وأنت متوقف اكتب أي تعبير مثل <code>velocity.length()</code> وشاهد نتيجته فوراً.',
           'من Godot 4.6 تقدر تبطئ سرعة اللعبة وهي تعمل من المحرر، فترى القفزة أو الضربة السريعة لقطة لقطة.',
+          'من Godot 4.8: في تبويب <b>Game</b> حدد عقدة 2D واللعبة تعمل، وحرّكها أو كبّرها أو دوّرها لتجرّب مكاناً أفضل، وتراجع بـ <b>Ctrl+Z</b>. وانقر مرتين على عنصر لتفتح مشهده في المحرر.',
           '<code>push_warning("...")</code> و<code>push_error("...")</code>: تظهر في تبويب Errors مع مكانها، ولا توقف اللعبة.',
           '<code>assert(health >= 0, "الصحة سالبة!")</code>: توقف اللعبة إذا كان الشرط خاطئاً. تعمل في نسخة التطوير فقط وتُحذف من النسخة النهائية.',
           'تبويب <b>Remote</b> أعلى لوحة Scene أثناء التشغيل: شجرة اللعبة الحية. حدد أي عقدة وعدّل خصائصها في المفتش والتشغيل مستمر.',
@@ -4423,6 +4428,7 @@ t.tween_callback(func(): door_label.text = "مفتوح")`},
  desc:'من Godot 4.5: حاوية بعنوان تنطوي وتنفتح عند الضغط، مناسبة للإعدادات الطويلة.',
  props:[['title','العنوان الظاهر'],['folded','هل هي مطوية الآن']],
  signals:[['folding_changed(is_folded)','انطوت أو انفتحت']]},
+{id:'t-sdkmanager', cat:'terms', title:'Android SDK Manager', ar:'مدير أدوات أندرويد', tags:'android sdk java تصدير 4.8', desc:'من Godot 4.8: نافذة تفتحها من قائمة Project تنزّل Java وAndroid SDK وتضبطهما، فتصدّر لأندرويد دون Android Studio.'},
 {id:'t-uid', cat:'terms', title:'UID', ar:'معرّف ثابت للملف', tags:'uid ملف .uid 4.4', desc:'من Godot 4.4 لكل سكربت ملف .uid بجانبه يحفظ معرّفه، فلا تنكسر الروابط إذا نقلت الملف. ارفعه مع المشروع في git.'},
 
 /* ---------------- العُقد ---------------- */
@@ -4499,7 +4505,7 @@ t.tween_callback(func(): door_label.text = "مفتوح")`},
  methods:[['grab_focus()','اجعله المحدد'],['get_global_rect()','مستطيله في الشاشة']]},
 {id:'n-label', cat:'nodes', title:'Label و RichTextLabel', group:'واجهة', tags:'نص كتابة text bbcode',
  desc:'عرض النصوص. RichTextLabel يدعم الألوان والصور.',
- props:[['text','النص'],['horizontal_alignment','المحاذاة'],['autowrap_mode','لف الأسطر'],['visible_ratio','لتأثير الآلة الكاتبة'],['bbcode_enabled','في RichTextLabel: [color=red]نص[/color]']]},
+ props:[['text','النص'],['horizontal_alignment','المحاذاة'],['autowrap_mode','لف الأسطر'],['visible_ratio','لتأثير الآلة الكاتبة'],['bbcode_enabled','في RichTextLabel: [color=red]نص[/color]'],['auto_font_size','من 4.8: يصغّر الخط ليتسع النص، بين min_font_size وmax_font_size']]},
 {id:'n-button', cat:'nodes', title:'Button', group:'واجهة', lesson:'u6l1', tags:'زر ضغط pressed',
  desc:'زر قابل للضغط.',
  props:[['text','النص'],['icon','أيقونة'],['disabled','معطل'],['toggle_mode','زر تشغيل وإيقاف']],
@@ -4927,7 +4933,7 @@ add_child.call_deferred(explosion)`},
 /* ---------------- الاختصارات ---------------- */
 {id:'k-run', cat:'keys', title:'تشغيل وإيقاف', tags:'تشغيل run f5 f6 f8 stop',
  desc:'أهم اختصارات التجربة.',
- keys:[['F5','تشغيل المشروع (المشهد الرئيسي)'],['F6','تشغيل المشهد الحالي'],['F7','إيقاف مؤقت للتشغيل'],['F8','إيقاف التشغيل'],['Ctrl+Shift+F5','تشغيل مشهد تختاره']]},
+ keys:[['F5','تشغيل المشروع (المشهد الرئيسي)'],['F6','تشغيل المشهد الحالي'],['F7','إيقاف مؤقت للتشغيل'],['F8','إيقاف التشغيل'],['Ctrl+Shift+F5','تشغيل مشهد تختاره'],['Alt+Enter','ملء الشاشة داخل اللعبة (من 4.8)']]},
 {id:'k-scene', cat:'keys', title:'المشاهد والملفات', tags:'حفظ save open new مشهد',
  desc:'الحفظ والفتح والبحث السريع.',
  keys:[['Ctrl+S','حفظ المشهد'],['Ctrl+Shift+S','حفظ المشهد باسم'],['Ctrl+N','مشهد جديد'],['Ctrl+O','فتح مشهد'],['Ctrl+Shift+O','فتح سريع لمشهد'],['Ctrl+Alt+O','فتح سريع لسكربت'],['Ctrl+Z / Ctrl+Y','تراجع وإعادة']]},
@@ -5159,8 +5165,8 @@ Object.assign(FIGS, (() => {
     return s;
   })()};
 
-  /* u1l3: واجهة المحرر (Godot 4.6+ بالسمة Modern) */
-  F.editor = {w: 360, h: 250, cap: 'محرر Godot 4.7: المشهد والملفات يساراً، العرض في الوسط، المفتش يميناً، والمخرجات أسفل', svg: (() => {
+  /* u1l3: واجهة المحرر (Godot 4.8 بالسمة Modern) */
+  F.editor = {w: 360, h: 250, cap: 'محرر Godot 4.8: المشهد والملفات يساراً، العرض في الوسط، المفتش يميناً، والمخرجات أسفل. وكل لوحة تقدر تنقلها أو تفصلها', svg: (() => {
     const zones = [
       [8, 40, 84, 96, 'n', 'المشهد', 'Scene'],
       [8, 142, 84, 100, 'g', 'الملفات', 'FileSystem'],
@@ -5816,8 +5822,8 @@ Object.assign(FIGS, (() => {
   })()};
 
   /* u7l5: خطوات التصدير لأندرويد */
-  F.export = {w: 360, h: 236, cap: 'التصدير: قوالب المنصة (تُحمَّل لكل منصة وحدها منذ 4.7)، ثم إعداد Android، ثم التوقيع، فينتج APK للتجربة أو AAB للمتجر', svg: (() => {
-    const S = [['قوالب التصدير', 'Export Templates', 'n'], ['إعداد Android', 'package + splash', 's'], ['التوقيع', 'release.keystore', 'p'], ['الناتج', 'APK / AAB', 'g']];
+  F.export = {w: 360, h: 236, cap: 'التصدير: Android SDK Manager ينزّل أدوات أندرويد (منذ 4.8) مع قالب المنصة، ثم إعداد Android، ثم التوقيع، فينتج APK للتجربة أو AAB للمتجر', svg: (() => {
+    const S = [['أدوات أندرويد', 'Android SDK Manager', 'n'], ['إعداد Android', 'package + splash', 's'], ['التوقيع', 'release.keystore', 'p'], ['الناتج', 'APK / AAB', 'g']];
     let s = '';
     S.forEach(([a, b, t], i) => {
       const y = 14 + i * 52;
@@ -5993,6 +5999,21 @@ Object.assign(FIGS, (() => {
     return s;
   })()};
 
+  /* u9l1: تعديل العقد أثناء اللعب في تبويب Game (جديد 4.8) */
+  F.gameedit = {w: 360, h: 236, cap: 'في Godot 4.8 تحدد عقدة 2D في تبويب Game واللعبة تعمل، فتحرّكها وتكبّرها حتى تجد المكان الصحيح، ثم تتراجع بـ Ctrl+Z', svg: (() => {
+    let s = win(10, 10, 340, 168, '');
+    const T = [['تحديد', 'k'], ['نقل', 'n'], ['تدوير', 's'], ['تكبير', 'g']];
+    T.forEach(([n, t], i) => s += pill(300 - i * 62, 42, n, t, {size: 10.5, h: 20}));
+    s += rect(22, 146, 316, 20, 'k-wall', 4) + rect(44, 122, 22, 24, 'k-K k-sh', 6);
+    const box = (kids) => g(kids + '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;60 -18;60 -18;0 0" keyTimes="0;.15;.45;.85;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>');
+    s += box(rect(150, 108, 64, 14, 'k-G k-sh', 4) + rect(146, 104, 72, 22, 'k-lS k-dash', 5, '', {fill: 'none'}) +
+      [[146, 104], [218, 104], [146, 126], [218, 126]].map(([x, y]) => rect(x - 3, y - 3, 6, 6, 'k-S', 1)).join('') +
+      path('M206 132 l10 10 l-4 0 l2 5 l-3 1 l-2 -5 l-3 3 z', 'k-ink'));
+    s += text(180, 196, 'منصة في مكان خاطئ؟ اسحبها واللعبة تعمل', 'k-ts k-z11');
+    s += code(110, 222, 'Ctrl+Z', 'k', {size: 10.5}) + pill(250, 222, 'نقرتان تفتحان المشهد', 'n', {size: 10.5, h: 20}) + pill(180, 10, 'جديد 4.8', 'S', {bold: true, size: 10.5, h: 18}).replace('k-ts k-ink', 'k-tw');
+    return s;
+  })()};
+
   /* u9l2: كيف تقرأ رسالة الخطأ */
   F.errors = {w: 360, h: 226, cap: 'رسالة الخطأ تخبرك بثلاثة أشياء: ماذا حدث، وفي أي ملف وسطر، ومن استدعى الدالة. ابدأ دائماً بأول سطر', svg: (() => {
     let s = card(10, 10, 340, 128, 'bg', 12) + rect(10, 10, 6, 128, 'k-K', 3) +
@@ -6066,7 +6087,7 @@ Object.assign(FIG_AT, {
   u8l4: [['eventbus', 0]],
   u8l5: [['inherit', 0]],
   u8l6: [['animtree', 1]],
-  u9l1: [['debugger', 2]],
+  u9l1: [['debugger', 2], ['gameedit', 'تبويب <b>Game</b> حدد']],
   u9l2: [['errors', 0]],
   u9l3: [['frame', 0]],
   u9l4: [['pool', 0]],
@@ -6278,7 +6299,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
