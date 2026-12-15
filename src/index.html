@@ -61,7 +61,7 @@ body.reading #app{padding-bottom:calc(var(--safe-b) + 24px)}
 .pad{padding:0 18px}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(10px + var(--safe-t)) 12px 10px;
-  background:var(--night);background:color-mix(in srgb,var(--night) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  background:var(--night)}
 .top.lined{box-shadow:0 1px 0 var(--line)}
 .top h1{flex:1;font-size:1.06em;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ibtn{width:44px;height:44px;border-radius:var(--r-m);display:grid;place-items:center;color:var(--ink)}
@@ -6319,7 +6319,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.10.1';
+const VERSION = '1.10.2';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
