@@ -40,14 +40,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 button:focus-visible,input:focus-visible{outline:2px solid var(--nile2);outline-offset:2px}
 h1,h2,h3,h4,p{margin:0}
 code{font-family:'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
-  background:color-mix(in srgb,var(--nile) 15%,transparent);color:var(--nile2);padding:.05em .4em;border-radius:6px;font-size:.86em}
+  background:color-mix(in srgb,var(--nile) 15%,transparent);color:var(--nile2);padding:.05em .4em;border-radius:6px;font-size:.86em;white-space:nowrap}
+code.long{white-space:normal;overflow-wrap:anywhere}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.i.s{width:17px;height:17px}
 .press{transition:transform .18s var(--ease)}
 .press:active{transform:scale(.97)}
 
 /* ============ الهيكل ============ */
-#app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 18px)}
+#app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 40px)}
+body.reading #app{padding-bottom:calc(var(--safe-b) + 24px)}
 .screen{display:none}
 .screen.on{display:block}
 .screen.in-fwd{animation:inFwd .38s var(--ease)}
@@ -71,6 +73,8 @@ svg.i.s{width:17px;height:17px}
 
 /* ============ الشريط السفلي ============ */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:0 10px calc(8px + var(--safe-b));pointer-events:none}
+.nav:before{content:"";position:absolute;left:0;right:0;bottom:0;top:-26px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--night) 92%,transparent) 42%,var(--night))}
 .nav .in{pointer-events:auto;position:relative;max-width:560px;margin:0 auto;height:var(--nav-h);display:flex;border-radius:24px;
   background:var(--deep);background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
@@ -150,7 +154,12 @@ body.reading .nav{transform:translateY(130%)}
 .ring .mid span{font-size:.66em;color:var(--muted);font-weight:700}
 .tstats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .tstat b{display:block;font-size:1.25em;font-weight:900;line-height:1.3}
-.tstat span{font-size:.76em;color:var(--muted);font-weight:700}
+.tstat{min-width:0}
+.tstat>span{display:block;font-size:.76em;color:var(--muted);font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstat b.lvb{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.tstat b .rk{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.55em;font-weight:800;line-height:1.7;white-space:nowrap;
+  color:var(--nile2);background:color-mix(in srgb,var(--nile) 16%,transparent)}
+@media (max-width:380px){.today{gap:12px;padding:14px}.today .ring{width:78px;height:78px}.tstats{gap:8px 10px}}
 .tstat.sand b{color:var(--sand)}
 
 .levels{display:flex;gap:8px;margin:0 16px}
@@ -245,7 +254,7 @@ body.reading .nav{transform:translateY(130%)}
 .reader{padding:18px 20px 36px;max-width:68ch;margin:0 auto}
 .reader .kick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .reader h2{font-size:1.6em;font-weight:900;line-height:1.4}
-.reader .rmeta{display:flex;gap:16px;color:var(--muted);font-size:.82em;font-weight:700;margin:8px 0 6px}
+.reader .rmeta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.82em;font-weight:700;margin:8px 0 6px}
 .reader .rmeta span{display:flex;align-items:center;gap:5px}
 .reader h3{font-size:1.16em;font-weight:900;margin:30px 0 8px}
 .reader p{margin:12px 0}
@@ -339,6 +348,8 @@ pre .ln:before{content:attr(data-n);display:inline-block;width:2.4em;padding-rig
 .shero .ring .mid b{font-size:1.7em}
 .shero h3{font-size:1.25em;font-weight:900}
 .shero p{color:var(--muted);font-size:.85em}
+.shero>div:last-child{min-width:0}
+@media (max-width:380px){.shero{gap:14px;padding:16px}.shero .ring{width:96px;height:96px}}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 0}
 .tile{padding:14px 16px}
 .tile .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px}
@@ -451,6 +462,9 @@ html.light .fig .k-i2{fill:#4a6bd8}html.light .fig .k-iu{fill:#2f9e47}html.light
 .search svg{color:var(--dim)}
 .rcats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
 .rcats::-webkit-scrollbar{display:none}
+.hs{scroll-behavior:smooth;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%)}
+.hs.fade-e{--ml:40px}.hs.fade-s{--mr:40px}
 .rcats button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--deep);border:1px solid var(--line);font-weight:700;font-size:.86em;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
 .rcats button .i{width:16px;height:16px}
 .rcats button.on{background:var(--nile);border-color:var(--nile);color:#fff}
@@ -519,7 +533,13 @@ kbd{display:inline-block;direction:ltr;padding:3px 8px;border-radius:7px;backgro
 .srow .tx span{display:block;font-size:.76em;color:var(--muted)}
 .srow.danger .ic{color:var(--clay)} .srow.danger b{color:var(--clay)}
 .seg{display:flex;background:var(--night);border-radius:12px;padding:3px;border:1px solid var(--line)}
-.seg button{padding:5px 12px;border-radius:9px;font-size:.84em;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
+.seg button{padding:6px 12px;border-radius:9px;font-size:.84em;font-weight:700;color:var(--muted);white-space:nowrap;text-align:center;transition:background .25s,color .25s,transform .18s var(--ease)}
+.seg button:active{transform:scale(.95)}
+.srow.stack{flex-wrap:wrap;row-gap:12px}
+.srow.stack .tx{flex:1 1 calc(100% - 50px)}
+.srow.stack .seg{flex:0 0 calc(100% - 50px);margin-right:50px}
+.srow.stack .seg button{flex:1}
+@media (min-width:560px){.srow.stack{flex-wrap:nowrap}.srow.stack .tx{flex:1 1 auto}.srow.stack .seg{flex:none;margin-right:0}.srow.stack .seg button{flex:none}}
 .seg button.on{background:var(--nile);color:#fff}
 .sw{position:relative;width:50px;height:30px;border-radius:99px;background:var(--line2);flex:none;transition:background .25s}
 .sw:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s var(--spring);box-shadow:0 2px 5px rgba(0,0,0,.25)}
@@ -573,7 +593,7 @@ input[type=range]{accent-color:var(--nile);width:100%}
 .foot{text-align:center;color:var(--dim);font-size:.76em;margin:26px 20px 8px}
 
 .toast{position:fixed;bottom:calc(var(--nav-h) + 26px + var(--safe-b));left:50%;transform:translate(-50%,20px);opacity:0;z-index:60;display:flex;align-items:center;gap:8px;
-  background:var(--ink);color:var(--night);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88em;transition:.3s var(--ease);pointer-events:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
+  background:var(--ink);color:var(--night);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88em;transition:.3s var(--ease);pointer-events:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 32px);text-align:center;line-height:1.6}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast svg{width:18px;height:18px;color:var(--sand)}
 body.reading .toast{bottom:calc(26px + var(--safe-b))}
@@ -6299,7 +6319,7 @@ const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
 const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.10.0';
+const VERSION = '1.10.1';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
@@ -6683,6 +6703,22 @@ function ringSVG(pct, color, size = 86, sw = 9){
   return `<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${r}" style="stroke-width:${sw}"/>
     <circle class="fg" cx="50" cy="50" r="${r}" style="stroke:${color};stroke-width:${sw};stroke-dasharray:${c};stroke-dashoffset:${c}" data-off="${c * (1 - Math.min(1, pct))}"/></svg>`;
 }
+/* كود مضمّن قصير لا ينكسر، والطويل يلتف بأمان */
+function tidyCode(root){
+  if (!root || !root.querySelectorAll) return;
+  const list = root.matches && root.matches('code') ? [root] : root.querySelectorAll('code:not(.cw)');
+  list.forEach(c => { c.classList.add('cw'); if (c.textContent.length > 26 && !c.closest('pre')) c.classList.add('long'); });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && tidyCode(n))))
+  .observe(document.documentElement, {childList:true, subtree:true});
+/* تلاشٍ ناعم على طرف الشريط الأفقي الذي فيه المزيد */
+function edgeFade(el){
+  if (!el) return;
+  const f = () => { const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft);
+    el.classList.toggle('fade-s', x > 4); el.classList.toggle('fade-e', max - x > 4); };
+  if (!el.dataset.fade){ el.dataset.fade = 1; el.addEventListener('scroll', f, {passive:true}); window.addEventListener('resize', f); }
+  requestAnimationFrame(f);
+}
 function animateIn(root){
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $$('.ring .fg', root).forEach(el => el.style.strokeDashoffset = el.dataset.off);
@@ -6838,7 +6874,7 @@ function renderHome(_, el){
     <div class="ring">${ringSVG(goalPct, 'var(--sand)')}<div class="mid"><div><b data-count="${todayXP}">0</b><br><span>من ${ar(S.goal)} XP</span></div></div></div>
     <div class="tstats">
       <div class="tstat sand"><b data-count="${liveStreak()}">0</b><span>أيام متتالية</span></div>
-      <div class="tstat"><b data-count="${lv}">0</b><span>المستوى: ${rank(lv)}</span></div>
+      <div class="tstat"><b class="lvb"><span data-count="${lv}">0</span><em class="rk">${rank(lv)}</em></b><span>المستوى</span></div>
       <div class="tstat"><b data-count="${doneCount}">0</b><span>درساً مكتملاً</span></div>
       <div class="tstat"><b data-count="${S.xp}">0</b><span>نقاط XP</span></div>
     </div></div>`;
@@ -6854,10 +6890,11 @@ function renderHome(_, el){
   out += `<div class="sect"><h3>نصيحة اليوم</h3></div><div class="card tipcard"><div class="h">${icon('bulb','i s')}من خبرة المطورين</div><p>${tip}</p></div>`;
   const got = ACH.filter(a => S.ach[a.id]).sort((a, b) => S.ach[b.id] - S.ach[a.id]).slice(0, 6);
   out += `<div class="sect"><h3>إنجازاتك</h3><button data-tab="stats">الكل (${ar(Object.keys(S.ach).length)}/${ar(ACH.length)})</button></div>`;
-  out += got.length ? `<div class="badges-row">${got.map(a => achHTML(a, true)).join('')}</div>`
+  out += got.length ? `<div class="badges-row hs">${got.map(a => achHTML(a, true)).join('')}</div>`
     : `<div class="card" style="margin:0 16px;padding:16px;display:flex;gap:12px;align-items:center">${icon('trophy')}<span class="muted" style="font-size:.9em">أكمل أول درس لتفتح أول إنجاز. أمامك ${ar(ACH.length)} إنجازاً.</span></div>`;
   out += `<div class="foot">جيم نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot</div>`;
   el.innerHTML = out;
+  edgeFade($('.badges-row', el));
 }
 const achHTML = (a, on) => `<div class="ach ${on ? '' : 'off'}"><div class="ic">${icon(on ? a.ic : 'lock')}</div><b>${a.t}</b><span>${a.d}</span></div>`;
 
@@ -7111,7 +7148,7 @@ const isLatin = t => /^[\x00-\x7F]+$/.test(t);
 
 function renderRef(_, el){
   el.innerHTML = mainTop('المرجع') + `<label class="search">${icon('search')}<input id="q" type="search" placeholder="ابحث: إشارة، قفز، null، Timer…" autocomplete="off" value="${esc(refQ)}"></label>
-    <div class="rcats" id="rcats"></div><div id="refbody"></div>`;
+    <div class="rcats hs" id="rcats"></div><div id="refbody"></div>`;
   fillRef();
 }
 function refChips(){
@@ -7119,6 +7156,9 @@ function refChips(){
   const chip = (id, label, ic, n) => `<button data-rcat="${id}" class="${refCat === id ? 'on' : ''}">${ic ? icon(ic, 'i') : ''}${label}${n != null ? ` <em>${ar(n)}</em>` : ''}</button>`;
   $('#rcats').innerHTML = chip('all', 'الكل', 'grid') + (favN ? chip('fav', 'المفضلة', 'star', favN) : '') +
     REF_CATS.map(c => chip(c.id, c.name, c.icon, REF.filter(r => r.cat === c.id).length)).join('');
+  const rc = $('#rcats'), onc = $('button.on', rc);
+  if (onc && rc.scrollWidth > rc.clientWidth) onc.scrollIntoView({inline:'nearest', block:'nearest'});
+  edgeFade(rc);
 }
 function fillRef(){
   refChips();
@@ -7174,6 +7214,7 @@ function toggleRef(id, force){
 }
 
 /* ============ الإعدادات ============ */
+const THEME_DESC = {dark:'داكن مريح للعين ليلاً', light:'فاتح وواضح في النهار', auto:'يتبع إعداد هاتفك'};
 function renderSet(_, el){
   const seg = (key, opts) => `<div class="seg">${opts.map(([v, t]) => `<button data-set="${key}" data-v="${v}" class="${String(S[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const sw = key => `<button class="sw ${S[key] ? 'on' : ''}" data-sw="${key}" role="switch" aria-checked="${!!S[key]}" aria-label="${key}"></button>`;
@@ -7184,14 +7225,14 @@ function renderSet(_, el){
   </div>` : ''}
   <div class="glabel">المظهر</div>
   <div class="card group">
-    <div class="srow"><span class="ic">${icon('sun','i s')}</span><span class="tx"><b>السمة</b><span>داكن مريح للعين ليلاً</span></span>${seg('theme', [['dark','داكن'],['light','فاتح'],['auto','تلقائي']])}</div>
+    <div class="srow stack"><span class="ic">${icon('sun','i s')}</span><span class="tx"><b>السمة</b><span id="thdesc">${THEME_DESC[S.theme] || THEME_DESC.dark}</span></span>${seg('theme', [['dark','داكن'],['light','فاتح'],['auto','تلقائي']])}</div>
     <div class="srow"><span class="ic">${icon('type','i s')}</span><span class="tx"><b>حجم الخط</b><span id="fsv">${ar(Math.round(S.fs * 100))}٪</span></span></div>
     <div class="fsprev"><input type="range" id="fs" min="0.9" max="1.3" step="0.05" value="${S.fs}" aria-label="حجم الخط"><p style="margin-top:6px">هكذا سيظهر نص الدروس: <code>func _ready()</code></p></div>
     <div class="srow"><span class="ic">${icon('wind','i s')}</span><span class="tx"><b>الحركة والانيميشن</b><span>أوقفها لتوفير البطارية</span></span>${sw('motion')}</div>
   </div>
   <div class="glabel">التعلّم</div>
   <div class="card group">
-    <div class="srow"><span class="ic">${icon('target','i s')}</span><span class="tx"><b>الهدف اليومي</b><span>نقاط XP في اليوم</span></span>${seg('goal', [[30,'٣٠'],[50,'٥٠'],[100,'١٠٠']])}</div>
+    <div class="srow stack"><span class="ic">${icon('target','i s')}</span><span class="tx"><b>الهدف اليومي</b><span>نقاط XP في اليوم</span></span>${seg('goal', [[30,'٣٠'],[50,'٥٠'],[100,'١٠٠']])}</div>
     <div class="srow"><span class="ic">${icon('vib','i s')}</span><span class="tx"><b>الاهتزاز</b><span>عند الإجابة والإنجاز</span></span>${sw('haptic')}</div>
   </div>
   <div class="glabel">بياناتك</div>
@@ -7253,7 +7294,7 @@ document.addEventListener('click', e => {
   if (d.lesson) return show('lesson', d.lesson);
   if (d.locked){ buzz(30); return toast('أكمل الدرس السابق أولاً', 'lock'); }
   if (d.opt != null) return answer(+d.opt);
-  if (d.set){ S[d.set] = isNaN(+d.v) ? d.v : +d.v; save(); applyPrefs(); $$(`[data-set="${d.set}"]`).forEach(b => b.classList.toggle('on', b === t)); buzz(8); return; }
+  if (d.set){ S[d.set] = isNaN(+d.v) ? d.v : +d.v; save(); applyPrefs(); if (d.set === 'theme' && $('#thdesc')) $('#thdesc').textContent = THEME_DESC[d.v]; $$(`[data-set="${d.set}"]`).forEach(b => b.classList.toggle('on', b === t)); buzz(8); return; }
   if (d.sw){ S[d.sw] = !S[d.sw]; save(); applyPrefs(); t.classList.toggle('on', S[d.sw]); t.setAttribute('aria-checked', S[d.sw]); buzz(8); return; }
   if (d.chal){
     const box = $('#ch-' + d.b);
