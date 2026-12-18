@@ -590,6 +590,11 @@ input[type=range]{accent-color:var(--nile);width:100%}
 .perks li{display:flex;gap:10px;align-items:flex-start}
 .perks li svg{color:var(--reed);flex:none;margin-top:3px}
 .sheet .fine{font-size:.78em;color:var(--dim);margin:12px 0 0}
+.sheet .fine .linkbtn.inl{display:inline;padding:0;margin:0 4px;font-size:1em;text-decoration:underline}
+.pricebox{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 10px;margin:4px 0 14px}
+.pricebox b{font-size:1.6em;font-weight:900;color:var(--sand)}
+.pricebox span{color:var(--dim)}
+.pricebox em{flex-basis:100%;text-align:center;font-style:normal;color:var(--reed);font-weight:700}
 .foot{text-align:center;color:var(--dim);font-size:.76em;margin:26px 20px 8px}
 
 .toast{position:fixed;bottom:calc(var(--nav-h) + 26px + var(--safe-b));left:50%;transform:translate(-50%,20px);opacity:0;z-index:60;display:flex;align-items:center;gap:8px;
@@ -631,9 +636,14 @@ html.still *,html.still *:before,html.still *:after{animation:none!important;tra
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4f86"/><stop offset=".55" stop-color="#0f2742"/><stop offset="1" stop-color="#081321"/></linearGradient>
+    <radialGradient id="lgglow" cx=".3" cy=".22" r=".75"><stop offset="0" stop-color="#5fb0ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fb0ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lggold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e39a2d"/></linearGradient>
+    <linearGradient id="lgnile" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#3d8fd6"/></linearGradient>
+    <linearGradient id="lgwh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e8fb"/></linearGradient>
     <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ea"/><stop offset="1" stop-color="#1f5d9e"/></linearGradient>
   </defs>
-  <symbol id="logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="26" fill="url(#gm)"/><path d="M14 70c10-6 18-6 26 0s16 6 26 0 14-5 18-3" fill="none" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="48" cy="22" r="8"/><circle cx="30" cy="50" r="7"/><circle cx="66" cy="50" r="7"/></g><path d="M48 22 30 50M48 22l18 28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></symbol>
+  <symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="278" fill="url(#lgbg)"/><rect width="1024" height="1024" rx="278" fill="url(#lgglow)"/><mask id="lgriv"><rect width="1024" height="1024" fill="#fff"/><path d="M200 640 C330 580 420 700 512 640 S700 580 830 640" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask><g transform="translate(512 548) scale(1.12) translate(-512 -540)"><path mask="url(#lgriv)" d="M352 360 h320 c84 0 132 62 148 162 l20 136 c12 82-62 118-114 66 l-74-74 h-280 l-74 74 c-52 52-126 16-114-66 l20-136 c16-100 64-162 148-162z" fill="url(#lgwh)"/><path d="M200 640 C330 580 420 700 512 640 S700 580 830 640" fill="none" stroke="url(#lgnile)" stroke-width="22" stroke-linecap="round"/><g fill="#0f2742"><rect x="342" y="422" width="40" height="120" rx="12"/><rect x="302" y="462" width="120" height="40" rx="12"/></g><circle cx="660" cy="450" r="28" fill="url(#lggold)"/><circle cx="718" cy="510" r="28" fill="#e0645f"/></g></symbol>
   <defs>
     <marker id="fa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-n"/></marker>
     <marker id="fs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5L2.5 5z" class="fam-s"/></marker>
@@ -6316,10 +6326,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
-const logo = cls => `<svg class="${cls}" viewBox="0 0 96 96"><use href="#logo"/></svg>`;
+const logo = cls => `<svg class="${cls}" viewBox="0 0 1024 1024"><use href="#logo"/></svg>`;
 const toTabs = c => c.replace(/^((?: {4})+)/gm, m => '\t'.repeat(m.length / 4));
 const ar = n => Number(n).toLocaleString('ar-EG');
-const VERSION = '1.10.2';
+const VERSION = '1.11.0';
 
 /* ============ الحالة ============ */
 const KEY = 'godotnile.v1';
@@ -6343,6 +6353,13 @@ const plug = n => CAP && CAP.Plugins ? CAP.Plugins[n] : null;
 const AUTH_ON = !!(CFG.firebase && CFG.firebase.apiKey && CFG.firebase.projectId);
 const PREMIUM_ON = !!(CFG.premium && CFG.sku);
 const ADS_ON = !!(CFG.ads && CFG.ads.on && CFG.ads.inter);
+// صفحات الويب المطلوبة في Google Play (سياسة الخصوصية وطلب حذف البيانات)
+const SITE = 'https://skfk86.github.io/godot-nile/';
+const POLICY_URL = SITE + 'privacy-policy.html', DELETE_URL = SITE + 'delete-account.html';
+function openExternal(url){
+  // في تطبيق أندرويد: Capacitor يفتح أي رابط خارجي في المتصفح، ويبقى التطبيق كما هو
+  if (NATIVE) location.href = url; else window.open(url, '_blank', 'noopener');
+}
 const FBV = '12.19.0';
 const PKEYS = ['done','quiz','proj','projXP','ch','ach','fav','xp','streak','best','lastDay','days','qa'];
 let fb = null, fbLoading = null, user = null, syncT = 0, syncState = '', acctMode = 'in', acctBusy = false;
@@ -6531,7 +6548,7 @@ function renderAcct(_, el, quiet){
 }
 
 /* ---------- اشتراك Google Play (برو) ---------- */
-let iap = null, proPrice = '';
+let iap = null, proPrice = '', proPeriod = '', proTrial = '';
 const isPro = () => !PREMIUM_ON || (S.proUntil || 0) > Date.now();
 const proLockedUnit = u => PREMIUM_ON && !u.soon && (u.lvl || 1) > CFG.freeLevel && !isPro();
 const proLockedLesson = id => { const x = READY.find(y => y.l.id === id); return !!(x && proLockedUnit(x.u)); };
@@ -6546,7 +6563,17 @@ async function iapInit(){
     store.when()
       .approved(t => t.verify())
       .verified(r => r.finish())
-      .productUpdated(p => { if (p.id === CFG.sku){ const o = p.getOffer && p.getOffer(); const ph = o && o.pricingPhases && o.pricingPhases[o.pricingPhases.length - 1]; proPrice = (ph && ph.price) || (p.pricing && p.pricing.price) || proPrice; } proCheck(); })
+      .productUpdated(p => {
+        if (p.id === CFG.sku){
+          const o = p.getOffer && p.getOffer(), phs = (o && o.pricingPhases) || [], ph = phs[phs.length - 1];
+          proPrice = (ph && ph.price) || (p.pricing && p.pricing.price) || proPrice;
+          proPeriod = periodAr((ph && ph.billingPeriod) || (p.pricing && p.pricing.period)) || proPeriod;
+          const fr = phs.find(x => x !== ph && x.priceMicros === 0);
+          proTrial = fr ? periodAr(fr.billingPeriod, true) : '';
+          if (cur && document.querySelector('.sheet .perks')) paywall();
+        }
+        proCheck();
+      })
       .receiptUpdated(proCheck);
     await store.initialize([Platform.GOOGLE_PLAY]);
     proCheck();
@@ -6560,6 +6587,14 @@ function proCheck(){
     if (!was){ toast('مرحباً بك في برو! فُتحت كل المستويات', 'crown'); if (cur && ['path','unit','home'].includes(cur.name)) show(cur.name, cur.arg, 'tab'); }
   }
 }
+// P1W / P1M / P3M / P1Y إلى نص عربي واضح
+function periodAr(iso, count){
+  const m = /^P(\d+)([DWMY])$/.exec(iso || ''); if (!m) return '';
+  const n = +m[1], u = {D:['يوم','يومين','أيام'], W:['أسبوع','أسبوعين','أسابيع'], M:['شهر','شهرين','أشهر'], Y:['سنة','سنتين','سنوات']}[m[2]];
+  if (n === 1) return count ? u[0] + ' واحد' : u[0];
+  if (n === 2) return u[1];
+  return ar(n) + ' ' + u[2];
+}
 function paywall(){
   const lv2 = UNITS.filter(u => (u.lvl || 1) > CFG.freeLevel);
   const ready = lv2.filter(u => !u.soon).reduce((n, u) => n + u.lessons.length, 0);
@@ -6572,13 +6607,15 @@ function paywall(){
     <h3>جيم نايل برو</h3><p>المستوى المبتدئ مجاني دائماً. اشترك لتكمل الطريق إلى الاحتراف.</p>
     <ul class="perks">
       <li>${icon('check','i s')}<span>المستويان المتوسط والمحترف: ${ar(lv2.length)} وحدات${ready ? `، منها ${ar(ready)} درساً جاهزاً الآن` : ''}</span></li>
-      <li>${icon('check','i s')}<span>مشروع التخرج: لعبة استراتيجية كاملة باسمك</span></li>
+      <li>${icon('check','i s')}<span>مشروع التخرج: لعبة استراتيجية كاملة باسمك${UNITS[UNITS.length - 1].soon ? ' (قيد الكتابة، يصلك فور نزوله)' : ''}</span></li>
       <li>${icon('check','i s')}<span>كل وحدة جديدة تصلك فور نزولها</span></li>
       ${ADS_ON ? `<li>${icon('check','i s')}<span>بدون إعلانات</span></li>` : ''}
     </ul>
-    <button class="btn" data-act="buy">${icon('crown','i s')}اشترك${proPrice ? ' · ' + esc(proPrice) : ''}</button>
+    ${proPrice ? `<div class="pricebox"><b>${esc(proPrice)}</b><span>${proPeriod ? 'كل ' + esc(proPeriod) : ''}</span>${proTrial ? `<em>تجربة مجانية لمدة ${esc(proTrial)}</em>` : ''}</div>` : ''}
+    <button class="btn" data-act="buy" ${iap && !proPrice ? 'disabled' : ''}>${icon('crown','i s')}${proPrice ? (proTrial ? 'ابدأ التجربة المجانية' : 'اشترك الآن') : (iap ? 'جاري تحميل السعر…' : 'اشترك')}</button>
     <button class="btn ghost" data-act="restorepro">استعادة اشتراك سابق</button>
-    <p class="fine">يتجدد تلقائياً عبر Google Play، ويمكنك إلغاؤه في أي وقت من حسابك في المتجر.</p>`);
+    <p class="fine">${proPrice ? `${proTrial ? `بعد التجربة المجانية يُخصم ${esc(proPrice)} ` : `يُخصم ${esc(proPrice)} `}${proPeriod ? 'كل ' + esc(proPeriod) + ' ' : ''}من حسابك في Google Play، ` : ''}ويتجدد الاشتراك تلقائياً حتى تلغيه. يمكنك الإلغاء في أي وقت من Google Play &gt; الدفعات والاشتراكات، ويبقى برو فعّالاً حتى نهاية المدة المدفوعة.
+      <button class="linkbtn inl" data-act="policy">سياسة الخصوصية</button></p>`);
 }
 async function buyPro(){
   if (!iap){ toast(NATIVE ? 'المتجر غير متاح الآن. تأكد من الإنترنت وحساب Google Play' : 'الاشتراك متاح في تطبيق أندرويد', 'alert'); return; }
@@ -6590,15 +6627,20 @@ async function buyPro(){
 }
 
 /* ---------- إعلانات AdMob (مطفأة افتراضياً) ---------- */
-let adReady = false, adCount = 0;
+let adReady = false, adCount = 0, adLast = Date.now(), adPrivacy = false, adCanRequest = true;
+const AD_GAP = 3 * 60 * 1000; // دقائق 3 على الأقل بين إعلانين، ولا إعلان في أول 3 دقائق من فتح التطبيق
 const adsActive = () => ADS_ON && NATIVE && !!plug('AdMob') && !(PREMIUM_ON && isPro());
 async function adsInit(){
   if (!adsActive()) return;
   const A = plug('AdMob');
   try {
     await A.initialize({initializeForTesting: !!CFG.ads.test});
-    try { const ci = await A.requestConsentInfo(); if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') await A.showConsentForm(); } catch (e) {}
-    prepAd();
+    try {
+      let ci = await A.requestConsentInfo();
+      if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') ci = (await A.showConsentForm()) || ci;
+      if (ci){ adPrivacy = ci.privacyOptionsRequirementStatus === 'REQUIRED'; if (ci.canRequestAds === false) adCanRequest = false; }
+    } catch (e) {}
+    if (adCanRequest) prepAd();
   } catch (e) {}
 }
 async function prepAd(){
@@ -6606,12 +6648,18 @@ async function prepAd(){
   try { await plug('AdMob').prepareInterstitial({adId: CFG.ads.inter, isTesting: !!CFG.ads.test}); adReady = true; } catch (e) {}
 }
 function maybeAd(){
-  if (!adsActive() || !adReady) return;
+  if (!adsActive() || !adReady || !adCanRequest) return;
   if (++adCount < (CFG.ads.every || 3)) return;
-  adCount = 0; adReady = false;
+  if (Date.now() - adLast < AD_GAP) return;
+  adCount = 0; adReady = false; adLast = Date.now();
   plug('AdMob').showInterstitial().catch(() => {}).finally(() => setTimeout(prepAd, 1500));
 }
 
+async function adPrivacyForm(){
+  const A = plug('AdMob');
+  try { if (A && A.showPrivacyOptionsForm) await A.showPrivacyOptionsForm(); else toast('خيارات الإعلانات غير متاحة الآن', 'info'); }
+  catch (e) { toast('تعذّر فتح خيارات الإعلانات. حاول بعد قليل', 'alert'); }
+}
 function cloudBoot(){
   if (AUTH_ON && S.uid && navigator.onLine) fbInit().catch(() => {});
   if (AUTH_ON) window.addEventListener('online', () => { if (S.uid) fbInit().then(() => user && push()).catch(() => {}); });
@@ -7241,6 +7289,12 @@ function renderSet(_, el){
     <button class="srow" data-act="restore"><span class="ic">${icon('restore','i s')}</span><span class="tx"><b>استعادة التقدّم</b><span>الصق رمز النسخة الاحتياطية</span></span>${icon('chev','i s')}</button>
     <button class="srow danger" data-act="reset"><span class="ic">${icon('trash','i s')}</span><span class="tx"><b>مسح التقدّم</b><span>يبدأ كل شيء من الصفر</span></span></button>
   </div>
+  <div class="glabel">الخصوصية</div>
+  <div class="card group">
+    <button class="srow" data-act="policy"><span class="ic">${icon('shield','i s')}</span><span class="tx"><b>سياسة الخصوصية</b><span>ماذا نحفظ ولماذا</span></span>${icon('chev','i s')}</button>
+    ${ADS_ON && adPrivacy ? `<button class="srow" data-act="adprivacy"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>خيارات خصوصية الإعلانات</b><span>غيّر موافقتك على الإعلانات المخصصة</span></span>${icon('chev','i s')}</button>` : ''}
+    ${AUTH_ON ? `<button class="srow" data-act="delweb"><span class="ic">${icon('trash','i s')}</span><span class="tx"><b>حذف الحساب والبيانات</b><span>${user ? 'من شاشة الحساب، أو بطلب من الموقع' : 'اطلب حذف حسابك حتى لو لم تعد تستخدم التطبيق'}</span></span>${icon('chev','i s')}</button>` : ''}
+  </div>
   <div class="glabel">التطبيق</div>
   <div class="card group">
     <button class="srow" data-go="about"><span class="ic">${icon('info','i s')}</span><span class="tx"><b>عن جيم نايل</b><span>الإصدار ${VERSION}</span></span>${icon('chev','i s')}</button>
@@ -7265,7 +7319,7 @@ function renderAbout(_, el){
     <div class="nums"><div><b data-count="${UNITS.length}">0</b><span>وحدة</span></div><div><b data-count="${READY.length}">0</b><span>درساً جاهزاً</span></div>
       <div><b data-count="${CHALLENGES.length}">0</b><span>تحدياً</span></div><div><b data-count="${codes}">0</b><span>مثال كود</span></div></div>
     <div class="card abox"><h4>${icon('route','i s')}كيف تتعلّم هنا</h4><p>اقرأ الدرس وجرّب كل كود في محرر Godot على حاسوبك أو هاتفك، ثم أجب الاختبار وحل التحدي. في آخر كل وحدة لعبة صغيرة تبنيها وتضيفها لمعرض أعمالك.</p></div>
-    <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>${privacyText()}</p></div>
+    <div class="card abox"><h4>${icon('shield','i s')}خصوصيتك</h4><p>${privacyText()}</p><button class="linkbtn strong" data-act="policy">اقرأ سياسة الخصوصية كاملة</button></div>
     <div class="card abox"><h4>${icon('heart','i s')}شكر</h4><p>محرك Godot مفتوح المصدر بترخيص MIT ويطوّره مجتمع ضخم من المتطوعين. جيم نايل محتوى تعليمي مستقل وغير تابع لمؤسسة Godot.</p></div>
     <div class="pad" style="margin-top:16px"><button class="btn" data-act="share">${icon('share','i s')}شارك التطبيق</button></div>
     <div class="foot">صُنع في السودان بحب للمطورين العرب</div>`;
@@ -7335,6 +7389,9 @@ document.addEventListener('click', e => {
     case 'buy': buyPro(); break;
     case 'restorepro': if (iap){ iap.restorePurchases().then(() => { proCheck(); toast(isPro() ? 'استُعيد اشتراكك' : 'لا يوجد اشتراك سابق على حساب Google Play هذا', isPro() ? 'crown' : 'info'); }); } else buyPro(); break;
     case 'manage': if (iap) iap.manageSubscriptions(); break;
+    case 'policy': openExternal(POLICY_URL); break;
+    case 'delweb': if (user) show('acct', null, 'fwd'); else openExternal(DELETE_URL); break;
+    case 'adprivacy': adPrivacyForm(); break;
     case 'closesheet': closeSheet(); break;
     case 'backup': {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));

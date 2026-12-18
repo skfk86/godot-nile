@@ -165,6 +165,14 @@ jobs:
           if-no-files-found: error
 
       # ---------- Release ----------
+      - name: Check store pages are ready
+        if: env.IS_RELEASE == 'true'
+        run: |
+          if grep -l CONTACT_EMAIL privacy-policy.html delete-account.html index.html; then
+            echo "::error::Put the developer contact email in privacy-policy.html, delete-account.html and index.html (replace CONTACT_EMAIL). Google Play rejects a privacy policy without a contact."
+            exit 1
+          fi
+
       - name: Check KS_PASS secret
         if: env.IS_RELEASE == 'true'
         env:

@@ -1,6 +1,6 @@
 {
   "name": "godot-nile",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "private": true,
   "description": "جيم نايل — تعلّم صناعة الألعاب بمحرك Godot 4 بالعربي",
   "dependencies": {

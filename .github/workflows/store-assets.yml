@@ -1,0 +1,43 @@
+name: Store assets
+
+# يلتقط صور متجر Google Play (7 صور 1080×1920 خام ومؤطّرة) وصورة الميزة 1024×500
+# النتيجة في فرع store-assets وفي Artifacts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['store/shots.cjs', 'src/index.html', 'assets/**', '.github/workflows/store-assets.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-assets
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install playwright-core (uses the runner's Google Chrome)
+        run: npm install --no-save --no-audit --no-fund playwright-core@1
+      - name: Take screenshots
+        run: node store/shots.cjs store-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-assets
+          path: store-out
+      - name: Publish to branch store-assets
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd store-out
+          git init -q -b store-assets
+          git add .
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "store assets from ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" store-assets

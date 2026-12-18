@@ -39,6 +39,8 @@
 المشتركون في برو لا يرون إعلانات.
 
 ## 4. قبل النشر
-- حدّث سياسة الخصوصية لتذكر: البريد والاسم (Firebase)، الاشتراك (Google Play)، معرّف الإعلانات (AdMob).
-- Data safety في Play Console: Email address، Name، App activity (التقدّم)، Device or other IDs (الإعلانات).
-- حذف الحساب متاح داخل التطبيق: الإعدادات > الحساب > حذف الحساب.
+- قائمة النشر الكاملة وتفاصيل صفحة المتجر في ملف `store/PLAY-CHECKLIST.md`.
+- صفحات الويب المطلوبة (سياسة الخصوصية، حذف الحساب) في جذر المستودع، وتُنشر عبر GitHub Pages:
+  `https://skfk86.github.io/godot-nile/privacy-policy.html` و `https://skfk86.github.io/godot-nile/delete-account.html`
+- بريد التواصل يُكتب مكان `CONTACT_EMAIL` في الصفحات الثلاث. البناء الموقّع يتوقف إن بقيت الكلمة.
+- صور المتجر وصورة الميزة: سير العمل Store assets يلتقطها ويضعها في فرع `store-assets`.
