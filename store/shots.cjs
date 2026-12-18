@@ -76,14 +76,14 @@ h1{font-size:76px;font-weight:900;margin:96px 60px 0;line-height:1.25}p{font-siz
   await fp.setViewportSize({width: 1024, height: 500});
   await fp.setContent(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=block" rel="stylesheet">
   <style>html,body{margin:0;width:1024px;height:500px;overflow:hidden}body{font-family:Cairo,sans-serif;color:#fff;background:radial-gradient(600px 420px at 80% 10%,rgba(95,176,255,.35),transparent 70%),linear-gradient(135deg,#1d4f86,#0f2742 55%,#081321);position:relative}
-  .t{position:absolute;right:64px;top:112px;width:520px}.t img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-  h1{font-size:72px;font-weight:900;margin:14px 0 0;line-height:1.1}p{font-size:30px;font-weight:600;color:#ffd27a;margin:10px 0 0}
-  .ph{position:absolute;left:96px;top:46px;width:250px;height:445px;border-radius:30px;padding:9px;background:#0a1420;transform:rotate(-6deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .ph2{left:300px;top:96px;transform:rotate(5deg);z-index:-0;opacity:.95}
+  .t{position:absolute;right:56px;top:92px;width:400px;z-index:2}.t img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  h1{font-size:72px;font-weight:900;margin:14px 0 0;line-height:1.1}p{font-size:28px;font-weight:600;color:#ffd27a;margin:8px 0 0;line-height:1.45}
+  .ph{position:absolute;left:56px;top:46px;width:250px;height:445px;border-radius:30px;padding:9px;background:#0a1420;transform:rotate(-6deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .ph2{left:250px;top:96px;transform:rotate(5deg);z-index:-0;opacity:.95}
   .ph img{width:100%;height:100%;border-radius:22px;object-fit:cover;object-position:top}
   .wave{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(90deg,#3fd0c9,#3d8fd6);opacity:.18;clip-path:path('M0 50 C170 10 340 10 512 50 S850 90 1024 50 V110 H0Z')}</style></head>
   <body><div class="wave"></div><div class="ph ph2"><img src="data:image/png;base64,${raws['2-path']}"></div><div class="ph"><img src="data:image/png;base64,${raws['3-lesson']}"></div>
-  <div class="t"><img src="data:image/png;base64,${icon}"><h1>جيم نايل</h1><p>تعلّم صناعة الألعاب بالعربي من الصفر حتى الاحتراف</p></div></body></html>`, {waitUntil: 'networkidle'});
+  <div class="t"><img src="data:image/png;base64,${icon}"><h1>جيم نايل</h1><p>تعلّم صناعة الألعاب بالعربي<br>من الصفر حتى تنشر لعبتك</p></div></body></html>`, {waitUntil: 'networkidle'});
   await fp.evaluate(() => document.fonts.ready);
   await fp.screenshot({path: path.join(OUT, 'feature-graphic-1024x500.png')});
   console.log('page errors:', errs.length ? errs : 'none');
